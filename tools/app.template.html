@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="吃什么">
+<meta name="theme-color" content="#c62a1f">
+<title>吃什么 What to Eat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quick, cheerful kitchen tool — one decision, one tap.
+   IDEA: the order ticket (点菜小票) a waiter tears off the pad.
+   PICTURE: the paper ticket, scalloped edges, the chosen dish printed huge.
+   COLOUR and TYPE: chili red field, white paper, mustard button; Archivo + Noto Sans SC.
+   LAYOUT: phone first — bar, ticket, buttons, where-to-go, filters; two columns from 900px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#c62a1f,#2a0e0b);--bg2:light-dark(#a92018,#1c0907);--on:#fff;--dim:light-dark(#ffd9d3,#d9b3ad);
+--paper:light-dark(#fffdf8,#f1ebe2);--ink:#1f1813;--mute:#7a6d62;--mus:#ffc93c;--mus2:#f2b400;--line:light-dark(rgba(255,255,255,.45),rgba(255,255,255,.28))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:16px/1.5 "Archivo","Noto Sans SC","PingFang SC","PingFang TC",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:12px max(4vw,14px) 40px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 0 14px}
+.brand{font:900 26px/1 "Noto Sans SC","Archivo",sans-serif;letter-spacing:.02em;margin:0;margin-right:auto}
+.brand small{font:700 13px "Archivo",sans-serif;opacity:.85;margin-left:6px;letter-spacing:0}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:transparent;font-size:14px;font-weight:700;white-space:nowrap;max-width:100%}
+.pill svg{flex:none}
+.pill .via{font-weight:500;opacity:.8}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:99px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:99px;min-height:34px;padding:4px 12px;font-size:14px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--mus);color:var(--ink)}
+.grid{display:grid;gap:22px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}.side{position:sticky;top:12px}}
+.ticket{position:relative;background:var(--paper);color:var(--ink);border-radius:4px;padding:30px 22px 26px;box-shadow:0 18px 40px rgba(0,0,0,.28);min-height:300px;display:flex;flex-direction:column}
+.ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:8px;background-size:16px 8px;background-repeat:repeat-x}
+.ticket::before{top:0;background-image:radial-gradient(circle at 50% 0,var(--bg) 6px,transparent 6.5px)}
+.ticket::after{bottom:0;background-image:radial-gradient(circle at 50% 100%,var(--bg) 6px,transparent 6.5px)}
+.thead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:700 12px/1.4 "Archivo",monospace;color:var(--mute);border-bottom:2px dashed #d8cfc4;padding-bottom:10px}
+.thead span{white-space:nowrap}
+.dish{flex:1;display:flex;flex-direction:column;justify-content:center;padding:22px 0 14px}
+.d1{font:900 clamp(40px,11vw,64px)/1.05 "Noto Sans SC","Archivo",sans-serif;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.d2{font-size:19px;color:var(--mute);margin-top:8px;font-weight:500}
+.ready .d1{font-size:clamp(28px,7vw,40px);color:#b9aea3}
+.tags{display:flex;flex-wrap:wrap;gap:6px;border-top:2px dashed #d8cfc4;padding-top:12px;min-height:44px}
+.tag{font-size:13px;font-weight:700;padding:3px 9px;border-radius:4px;background:#f3ece2;white-space:nowrap}
+.tag.hot{background:#ffe1dc;color:#b3241b}.tag.cu{background:var(--ink);color:#fff}
+.rolling .d1{color:#c3b8ad}
+.btns{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.big{min-height:58px;border-radius:14px;border:0;font-weight:900;font-size:19px}
+.go{background:var(--mus);color:var(--ink);box-shadow:0 4px 0 var(--mus2)}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--mus2)}
+.alt{background:transparent;border:2px solid var(--line);color:var(--on)}
+.mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mini button{min-height:40px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-size:14px;font-weight:700}
+.mini button:disabled,.alt:disabled{opacity:.45;cursor:default}
+.card{background:var(--bg2);border-radius:16px;padding:18px}
+h2{font-size:18px;margin:0 0 12px;font-weight:900;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.lk{display:flex;flex-direction:column;justify-content:center;min-height:62px;padding:10px 14px;border-radius:12px;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:900;font-size:17px}
+.lk small{font-weight:500;font-size:13px;color:var(--mute)}
+.lk[aria-disabled=true]{opacity:.5;pointer-events:none}
+.hint{font-size:14px;color:var(--dim);margin:10px 0 0}
+.fg{margin-top:14px}.fg:first-of-type{margin-top:0}
+.fl{font-size:13px;font-weight:700;color:var(--dim);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{min-height:40px;padding:6px 13px;border-radius:99px;border:1.5px solid var(--line);background:transparent;font-size:15px;font-weight:700;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--mus);border-color:var(--mus);color:var(--ink)}
+.count{font-size:14px;font-weight:700;color:var(--dim)}
+.reset{border:0;background:transparent;text-decoration:underline;font-weight:700;font-size:14px;min-height:40px;padding:0 4px}
+details{border-top:1.5px solid var(--line);margin-top:16px;padding-top:4px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:900;cursor:pointer}
+.list{list-style:none;margin:4px 0 0;padding:0}
+.list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list li span{flex:1}
+.list li small{color:var(--dim);white-space:nowrap}
+.list button{min-height:36px;padding:4px 10px;border-radius:8px;border:1.5px solid var(--line);background:transparent;font-size:13px;font-weight:700}
+.add{margin-top:8px;min-height:44px;padding:6px 14px;border-radius:10px;border:0;background:var(--mus);color:var(--ink);font-weight:900}
+.note{font-size:13px;color:var(--dim);margin-top:16px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:9;padding:12px}
+.sheet.on{display:flex}
+.pane{background:var(--paper);color:var(--ink);border-radius:18px;width:min(520px,100%);max-height:92vh;overflow:auto;padding:20px}
+.pane h3{margin:0 0 12px;font-size:20px}
+.pane label{display:block;font-size:14px;font-weight:700;margin-top:10px}
+.pane input[type=text],.pane select{width:100%;min-height:46px;font-size:16px;border:1.5px solid #cfc4b8;border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink);margin-top:4px}
+.cks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 10px;margin-top:6px}
+.cks label{display:flex;gap:8px;align-items:center;font-weight:500;margin:0;min-height:36px}
+.cks input{width:20px;height:20px;accent-color:#c62a1f}
+.prow{display:flex;gap:8px;margin-top:6px}
+.acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.acts button{flex:1;min-height:48px;border-radius:12px;font-weight:900;border:1.5px solid #cfc4b8;background:#fff;color:var(--ink)}
+.acts .ok{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-weight:700;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+@media(max-width:600px){.ticket{padding:28px 16px 22px}.big{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <h1 class="brand">吃什么<small>What to eat</small></h1>
+    <button class="pill" id="locBtn" type="button"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 0a6 6 0 0 0-6 6c0 4.5 6 10 6 10s6-5.5 6-10a6 6 0 0 0-6-6zm0 8.3A2.3 2.3 0 1 1 7 3.7a2.3 2.3 0 0 1 0 4.6z" fill="currentColor"/></svg><span id="locTxt">…</span><span class="via" id="locVia"></span></button>
+    <div class="seg" id="langSeg" role="group" aria-label="Language"></div>
+  </header>
+
+  <div class="grid">
+    <div>
+      <article class="ticket ready" id="ticket" aria-live="polite">
+        <div class="thead"><span id="tNo">No. 0000</span><span id="tMode"></span><span id="tTime"></span></div>
+        <div class="dish"><p class="d1" id="d1"></p><div class="d2" id="d2"></div></div>
+        <div class="tags" id="tags"></div>
+      </article>
+      <div class="btns">
+        <button class="big go" id="pickBtn" type="button"></button>
+        <button class="big alt" id="againBtn" type="button" disabled></button>
+      </div>
+      <div class="mini">
+        <button id="copyBtn" type="button" disabled></button>
+        <button id="editBtn" type="button" disabled></button>
+        <button id="hideBtn" type="button" disabled></button>
+      </div>
+      <section class="card" style="margin-top:20px">
+        <h2><span id="findH"></span><span class="seg" id="modeSeg" role="group"></span></h2>
+        <div class="links" id="links"></div>
+        <p class="hint" id="linkHint"></p>
+      </section>
+    </div>
+
+    <aside class="side card" id="filters">
+      <h2><span id="filtH"></span><span class="count" id="count"></span></h2>
+      <div class="fg"><div class="fl" id="lMeal"></div><div class="chips" id="fMeal"></div></div>
+      <div class="fg"><div class="fl" id="lSpice"></div><div class="chips" id="fSpice"></div></div>
+      <div class="fg"><div class="fl" id="lCui"></div><div class="chips" id="fCui"></div></div>
+      <div class="fg"><div class="fl" id="lDiet"></div><div class="chips" id="fDiet"></div></div>
+      <div class="fg"><div class="fl" id="lPrice"></div><div class="chips" id="fPrice"></div></div>
+      <button class="reset" id="resetBtn" type="button"></button>
+      <details id="dMine"><summary id="sMine"></summary><ul class="list" id="mineList"></ul><button class="add" id="addBtn" type="button"></button></details>
+      <details id="dHid"><summary id="sHid"></summary><ul class="list" id="hidList"></ul></details>
+      <details id="dHist"><summary id="sHist"></summary><ul class="list" id="histList"></ul></details>
+      <p class="note" id="note"></p>
+    </aside>
+  </div>
+</div>
+
+<div class="sheet" id="locSheet"><div class="pane" role="dialog" aria-modal="true" aria-labelledby="locH">
+  <h3 id="locH"></h3>
+  <button class="add" id="gpsBtn" type="button" style="width:100%"></button>
+  <label for="locSel" id="locSelL"></label>
+  <select id="locSel"></select>
+  <div class="acts"><button class="ok" id="locClose" type="button"></button></div>
+</div></div>
+
+<div class="sheet" id="edSheet"><div class="pane" role="dialog" aria-modal="true" aria-labelledby="edH">
+  <h3 id="edH"></h3>
+  <label for="eEn" id="lEn"></label><input type="text" id="eEn" autocomplete="off">
+  <label for="eZh" id="lZh"></label><input type="text" id="eZh" autocomplete="off">
+  <label for="eCu" id="lCu"></label><select id="eCu"></select>
+  <label id="lTg"></label><div class="cks" id="eTags"></div>
+  <label id="lPr"></label><div class="prow chips" id="ePr"></div>
+  <div class="acts"><button id="edCancel" type="button"></button><button id="edDel" type="button"></button><button class="ok" id="edSave" type="button"></button></div>
+</div></div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const DATA = __DATA__;
+
+const T = {
+ en:{pick:'Pick for me',again:'Not this',copy:'Copy name',edit:'Edit tags',hide:'Never show',dine:'Dine-in',deliv:'Delivery',find:'Where to get it',pickFirst:'Pick a dish first.',searches:'Searches “%s”',copies:'Copies “%s” — paste in search',filters:'Filters',meal:'Meal',any:'Any',bfast:'Breakfast',main:'Lunch & dinner',late:'Late-night',spice:'Spice',hot:'Spicy',mild:'Not spicy',cui:'Cuisine',diet:'Diet',price:'Price',reset:'Reset filters',match:'%n dishes match',none:'Nothing matches',noneSub:'Loosen a filter or reset them.',mine:'My dishes',add:'Add a dish',hidden:'Hidden dishes',unhide:'Show again',hist:'Recent picks',ready:'Tap the button — your dish prints here',readySub:'Filters on the right are remembered.',loc:'Location',gps:'Use my current location',locating:'Locating…',vGps:'GPS',vTz:'time zone',vMan:'set by you',auto:'Auto',locSel:'Or choose a place',done:'Done',locFail:'Location unavailable — using time zone',edAdd:'Add a dish',edEdit:'Edit dish',en:'English name',zh:'Chinese name 中文名',cuS:'Cuisine',tagsL:'Tags',prL:'Price',save:'Save',cancel:'Cancel',del:'Delete',copied:'Copied',empty:'Nothing here yet.',note:'Diet tags are a best guess — recipes vary by restaurant. Filters and your dishes are saved on this phone.',hiddenT:'Hidden. Undo under Hidden dishes.',nameReq:'Enter at least one name.',
+  cu:{cn:'Chinese',us:'American',mx:'Tex-Mex',jp:'Japanese',kr:'Korean',sea:'SE Asian',west:'Western & other'},
+  tg:{s:'Spicy',l:'Light',h:'Healthy',v:'Vegetarian',g:'Vegan',p:'High protein',m:'Halal-style',b:'Breakfast',n:'Late-night'}},
+ zhs:{pick:'帮我选',again:'换一个',copy:'复制菜名',edit:'改标签',hide:'不再推荐',dine:'堂食',deliv:'外卖',find:'去哪吃',pickFirst:'先选一道菜。',searches:'搜索“%s”',copies:'已复制“%s”，粘贴到搜索',filters:'筛选',meal:'餐段',any:'不限',bfast:'早餐',main:'正餐',late:'宵夜',spice:'辣度',hot:'要辣',mild:'不辣',cui:'菜系',diet:'饮食',price:'价位',reset:'重置筛选',match:'符合 %n 道',none:'没有符合的菜',noneSub:'放宽或重置筛选条件。',mine:'我的菜',add:'添加菜品',hidden:'已隐藏',unhide:'恢复',hist:'最近选过',ready:'点按钮，今天吃什么就印在这里',readySub:'右侧筛选会自动记住。',loc:'位置',gps:'使用当前位置',locating:'定位中…',vGps:'GPS',vTz:'按时区',vMan:'手动',auto:'自动',locSel:'或选择地点',done:'完成',locFail:'无法定位，按时区判断',edAdd:'添加菜品',edEdit:'编辑菜品',en:'英文名 English name',zh:'中文名',cuS:'菜系',tagsL:'标签',prL:'价位',save:'保存',cancel:'取消',del:'删除',copied:'已复制',empty:'暂无。',note:'饮食标签仅供参考，各店做法不同。筛选和你的菜保存在本机。',hiddenT:'已隐藏，可在“已隐藏”中恢复。',nameReq:'请至少填写一个名称。',
+  cu:{cn:'中餐',us:'美式',mx:'墨西哥',jp:'日料',kr:'韩餐',sea:'东南亚',west:'西餐及其他'},
+  tg:{s:'辣',l:'清淡',h:'健康',v:'素食',g:'纯素',p:'高蛋白',m:'清真',b:'早餐',n:'宵夜'}},
+ zht:{pick:'幫我選',again:'換一個',copy:'複製菜名',edit:'改標籤',hide:'不再推薦',dine:'堂食',deliv:'外賣',find:'去哪吃',pickFirst:'先選一道菜。',searches:'搜尋「%s」',copies:'已複製「%s」，貼到搜尋',filters:'篩選',meal:'餐段',any:'不限',bfast:'早餐',main:'正餐',late:'宵夜',spice:'辣度',hot:'要辣',mild:'不辣',cui:'菜系',diet:'飲食',price:'價位',reset:'重置篩選',match:'符合 %n 道',none:'沒有符合的菜',noneSub:'放寬或重置篩選條件。',mine:'我的菜',add:'新增菜品',hidden:'已隱藏',unhide:'恢復',hist:'最近選過',ready:'按一下，今天吃什麼就印在這裡',readySub:'右側篩選會自動記住。',loc:'位置',gps:'使用目前位置',locating:'定位中…',vGps:'GPS',vTz:'按時區',vMan:'手動',auto:'自動',locSel:'或選擇地點',done:'完成',locFail:'無法定位，按時區判斷',edAdd:'新增菜品',edEdit:'編輯菜品',en:'英文名 English name',zh:'中文名',cuS:'菜系',tagsL:'標籤',prL:'價位',save:'儲存',cancel:'取消',del:'刪除',copied:'已複製',empty:'暫無。',note:'飲食標籤僅供參考，各店做法不同。篩選和你的菜儲存在本機。',hiddenT:'已隱藏，可在「已隱藏」中恢復。',nameReq:'請至少填寫一個名稱。',
+  cu:{cn:'中餐',us:'美式',mx:'墨西哥',jp:'日料',kr:'韓餐',sea:'東南亞',west:'西餐及其他'},
+  tg:{s:'辣',l:'清淡',h:'健康',v:'素食',g:'純素',p:'高蛋白',m:'清真',b:'早餐',n:'宵夜'}}
+};
+
+const E = encodeURIComponent;
+const dpId = c=>({shanghai:1,'上海':1,beijing:2,'北京':2,guangzhou:4,'广州':4,shenzhen:7,'深圳':7})[(c||'').toLowerCase().replace(/ ?(city|shi|市)$/,'')];
+const A = {
+ gmaps:{n:'Google Maps',u:q=>'https://www.google.com/maps/search/?api=1&query='+E(q)},
+ amaps:{n:'Apple Maps',u:q=>'https://maps.apple.com/?q='+E(q)},
+ yelp:{n:'Yelp',u:(q,c)=>'https://www.yelp.com/search?find_desc='+E(q)+(c?'&find_loc='+E(c):'')},
+ dd:{n:'DoorDash',u:q=>'https://www.doordash.com/search/store/'+E(q)+'/'},
+ ue:{n:'Uber Eats',u:q=>'https://www.ubereats.com/search?q='+E(q)},
+ dp:{n:'大众点评',u:(q,c)=>{const id=dpId(c);return id?'https://www.dianping.com/search/keyword/'+id+'/0_'+E(q):'https://m.dianping.com/'},only:c=>!dpId(c)},
+ amap:{n:'高德地图',u:q=>'https://uri.amap.com/search?keyword='+E(q)+'&callnative=1'},
+ mt:{n:'美团外卖',u:()=>'https://h5.waimai.meituan.com/',only:1},
+ ele:{n:'饿了么',u:()=>'https://h5.ele.me/',only:1},
+ or:{n:'OpenRice',u:q=>'https://www.openrice.com/zh/hongkong/restaurants?what='+E(q)},
+ fphk:{n:'foodpanda',u:()=>'https://www.foodpanda.hk/',only:1},
+ keeta:{n:'Keeta',u:()=>'https://apps.apple.com/hk/app/id1662451643',only:1},
+ fptw:{n:'foodpanda',u:()=>'https://www.foodpanda.com.tw/',only:1},
+ tabe:{n:'Tabelog',u:q=>'https://tabelog.com/rstLst/?sw='+E(q)},
+ demae:{n:'出前館',u:()=>'https://demae-can.com/',only:1},
+ naver:{n:'Naver Map',u:q=>'https://map.naver.com/p/search/'+E(q)},
+ baemin:{n:'배달의민족',u:()=>'https://www.baemin.com/',only:1},
+ coup:{n:'Coupang Eats',u:()=>'https://www.coupangeats.com/',only:1},
+ droo:{n:'Deliveroo',u:()=>'https://deliveroo.co.uk/',only:1},
+ je:{n:'Just Eat',u:()=>'https://www.just-eat.co.uk/',only:1}
+};
+const REG = {
+ US:{cur:'$',l:'en',dine:['gmaps','amaps','yelp'],deliv:['dd','ue']},
+ CA:{cur:'$',l:'en',dine:['gmaps','yelp'],deliv:['dd','ue']},
+ AU:{cur:'$',l:'en',dine:['gmaps','amaps'],deliv:['ue','dd']},
+ CN:{cur:'¥',l:'zhs',dine:['dp','amap','amaps'],deliv:['mt','ele']},
+ HK:{cur:'$',l:'zht',dine:['or','gmaps'],deliv:['fphk','keeta']},
+ TW:{cur:'$',l:'zht',dine:['gmaps','amaps'],deliv:['fptw','ue']},
+ JP:{cur:'¥',l:'en',dine:['tabe','gmaps'],deliv:['ue','demae']},
+ KR:{cur:'₩',l:'en',dine:['naver','gmaps'],deliv:['baemin','coup']},
+ GB:{cur:'£',l:'en',dine:['gmaps','amaps'],deliv:['droo','ue','je']},
+ XX:{cur:'$',l:'en',dine:['gmaps','amaps'],deliv:['ue']}
+};
+const CC = {US:'US',CA:'CA',AU:'AU',CN:'CN',HK:'HK',MO:'HK',TW:'TW',JP:'JP',KR:'KR',GB:'GB',IE:'GB'};
+const PRESETS = [['Houston','US'],['Shanghai','CN'],['Beijing','CN'],['Hong Kong','HK'],['Taipei','TW'],['Tokyo','JP'],['Seoul','KR'],['London','GB'],['Toronto','CA'],['Sydney','AU'],['Other','XX']];
+const CITY_ZH = {Houston:'休斯顿',Shanghai:'上海',Beijing:'北京','Hong Kong':'香港',Taipei:'台北',Tokyo:'东京',Seoul:'首尔',London:'伦敦',Toronto:'多伦多',Sydney:'悉尼',Other:'其他地区'};
+const CN_NAME = {US:'United States',CA:'Canada',AU:'Australia',CN:'China',HK:'Hong Kong',TW:'Taiwan',JP:'Japan',KR:'Korea',GB:'United Kingdom',XX:'Elsewhere'};
+
+const KEY = 'wte-v1';
+const DEF = {loc:'auto',lang:'auto',mode:'dine',meal:'any',spice:'any',cui:[],diet:[],price:[],hidden:[],mine:[],over:{},hist:[],no:0,geo:null};
+let S = {...DEF};
+try{const j = JSON.parse(localStorage.getItem(KEY)||'null'); if(j) S = {...DEF,...j};}catch(e){}
+const save = ()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const $ = id=>document.getElementById(id);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let geo = {cc:'XX',city:'',via:'tz'};
+let cur = null, rolling = false, geoBusy = false;
+
+function tzRegion(){
+  let tz=''; try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  const m = {'Asia/Shanghai':'CN','Asia/Chongqing':'CN','Asia/Urumqi':'CN','Asia/Harbin':'CN','Asia/Hong_Kong':'HK','Asia/Macau':'HK','Asia/Taipei':'TW','Asia/Tokyo':'JP','Asia/Seoul':'KR','Europe/London':'GB','Europe/Dublin':'GB'};
+  if(m[tz]) return m[tz];
+  if(/^Australia\//.test(tz)) return 'AU';
+  if(/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Montreal|Regina|St_Johns)/.test(tz)) return 'CA';
+  if(/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana|Kentucky|North_Dakota|Juneau|Menominee|Nome|Sitka)|^Pacific\/Honolulu/.test(tz)) return 'US';
+  const lg=(navigator.language||'').toLowerCase();
+  if(lg==='zh-cn'||lg==='zh-hans-cn') return 'CN';
+  if(lg==='zh-tw') return 'TW'; if(lg==='zh-hk') return 'HK';
+  return 'XX';
+}
+function boxRegion(la,lo){
+  const B=[['HK',22.15,22.6,113.8,114.45],['TW',21.8,25.4,119.9,122.1],['KR',33,38.7,124.5,131],['JP',24,46,128.5,146],['CN',18,54,73,135],['US',24,49.5,-125,-66],['US',51,72,-170,-129],['US',18.8,22.4,-160.5,-154.6],['GB',49.8,59,-8.7,1.9]];
+  for(const b of B) if(la>=b[1]&&la<=b[2]&&lo>=b[3]&&lo<=b[4]) return b[0];
+  return 'XX';
+}
+function applyLoc(){
+  if(S.loc!=='auto'){const p=PRESETS.find(x=>x[0]===S.loc)||PRESETS[10]; geo={cc:p[1],city:p[0]==='Other'?'':p[0],via:'man'}; return;}
+  if(S.geo && Date.now()-S.geo.t<6*3600e3){geo={cc:S.geo.cc,city:S.geo.city,via:'gps'};return;}
+  geo={cc:tzRegion(),city:'',via:'tz'};
+}
+function locate(manual){
+  if(geoBusy) return; geoBusy=true; $('locVia').textContent='· '+L().locating;
+  const fail=()=>{geoBusy=false; if(S.loc==='auto'&&geo.via!=='gps'){geo={cc:tzRegion(),city:'',via:'tz'}} render(); if(manual) toast(L().locFail);};
+  try{
+    if(!navigator.geolocation) return fail();
+    navigator.geolocation.getCurrentPosition(async pos=>{
+      const la=pos.coords.latitude, lo=pos.coords.longitude;
+      let cc=boxRegion(la,lo), city='';
+      try{
+        const r=await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+la+'&longitude='+lo+'&localityLanguage=en');
+        const j=await r.json(); if(j.countryCode) cc=CC[j.countryCode]||'XX'; city=j.city||j.locality||'';
+      }catch(e){}
+      S.geo={cc,city,t:Date.now()}; S.loc='auto'; save(); geoBusy=false; applyLoc(); render();
+    },fail,{timeout:9000,maximumAge:1800e3,enableHighAccuracy:false});
+  }catch(e){fail()}
+}
+
+const R = ()=>REG[geo.cc]||REG.XX;
+const lang = ()=> S.lang==='auto' ? R().l : S.lang==='zh' ? (geo.cc==='HK'||geo.cc==='TW'?'zht':'zhs') : 'en';
+const L = ()=>T[lang()];
+const zhOf = d => (lang()==='zht'||geo.cc==='HK'||geo.cc==='TW') ? (d.zt||d.zs) : (d.zs||d.zt);
+const qOf = d => (geo.cc==='CN') ? (d.zs||d.en) : (geo.cc==='HK'||geo.cc==='TW') ? (d.zt||d.zs||d.en) : (d.en||d.zs);
+const cityLabel = ()=>{const c=geo.city; if(lang()!=='en'&&CITY_ZH[c]) return CITY_ZH[c]; return c || (lang()==='en'?CN_NAME[geo.cc]:({US:'美国',CA:'加拿大',AU:'澳大利亚',CN:'中国',HK:'香港',TW:'台湾',JP:'日本',KR:'韩国',GB:'英国',XX:'其他地区'})[geo.cc]);};
+
+function all(){
+  const base = DATA.map(r=>{const d={id:r[0],en:r[0],zs:r[1],zt:r[2],c:r[3],t:r[4],p:r[5]}; const o=S.over[d.id]; return o?{...d,...o}:d;});
+  const mine = S.mine.map(m=>({...m,id:'m:'+m.k,zt:m.zs,mine:1}));
+  return base.concat(mine);
+}
+function pool(){
+  return all().filter(d=>{
+    if(S.hidden.includes(d.id)) return false;
+    const t=d.t;
+    if(S.meal==='bfast'&&!/[bB]/.test(t)) return false;
+    if(S.meal==='main'&&t.includes('B')) return false;
+    if(S.meal==='late'&&!t.includes('n')) return false;
+    if(S.spice==='hot'&&!t.includes('s')) return false;
+    if(S.spice==='mild'&&t.includes('s')) return false;
+    if(S.cui.length&&!S.cui.includes(d.c)) return false;
+    for(const k of S.diet) if(!t.includes(k)) return false;
+    if(S.price.length&&!S.price.includes(d.p)) return false;
+    return true;
+  });
+}
+const byId = id=>all().find(d=>d.id===id);
+
+function nameParts(d){const z=zhOf(d), e=d.en; return lang()==='en' ? [e||z, z&&e?z:''] : [z||e, z&&e?e:''];}
+
+function pick(){
+  if(rolling) return;
+  const P=pool();
+  if(!P.length){cur=null; renderTicket(true); return;}
+  const recent=S.hist.slice(0,6).map(h=>h.id);
+  let C=P.filter(d=>!recent.includes(d.id)); if(!C.length) C=P.filter(d=>!cur||d.id!==cur.id); if(!C.length) C=P;
+  const win=C[Math.floor(Math.random()*C.length)];
+  const finish=()=>{rolling=false; $('ticket').classList.remove('rolling'); cur=win; S.no=(S.no||0)+1; S.hist.unshift({id:win.id,at:Date.now()}); S.hist=S.hist.slice(0,10); save(); render();};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+  rolling=true; $('ticket').classList.add('rolling'); $('ticket').classList.remove('ready');
+  let n=0; const iv=setInterval(()=>{const d=P[Math.floor(Math.random()*P.length)]; $('d1').textContent=nameParts(d)[0]; $('d2').textContent=''; if(++n>11){clearInterval(iv); finish();}},70);
+}
+
+function toast(m){const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove('on'),1800);}
+async function copy(txt){try{await navigator.clipboard.writeText(txt); toast(L().copied+' · '+txt); return true;}catch(e){toast(txt); return false;}}
+
+function renderTicket(empty){
+  const l=L(), tk=$('ticket');
+  $('tNo').textContent='No. '+String(S.no||0).padStart(4,'0');
+  $('tMode').textContent=(S.mode==='dine'?l.dine:l.deliv)+' · '+cityLabel();
+  $('tTime').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  tk.classList.toggle('ready',!cur);
+  if(!cur){
+    $('d1').textContent=empty?l.none:l.ready; $('d2').textContent=empty?l.noneSub:l.readySub; $('tags').innerHTML='';
+  } else {
+    const [a,b]=nameParts(cur); $('d1').textContent=a; $('d2').textContent=b;
+    const t=cur.t, tg=[];
+    tg.push('<span class="tag cu">'+esc(l.cu[cur.c]||cur.c)+'</span>');
+    tg.push('<span class="tag">'+esc(R().cur.repeat(cur.p))+'</span>');
+    if(t.includes('s')) tg.push('<span class="tag hot">'+esc(l.tg.s)+'</span>');
+    for(const k of 'lhvgpm') if(t.includes(k)&&!(k==='v'&&t.includes('g'))) tg.push('<span class="tag">'+esc(l.tg[k])+'</span>');
+    if(/[bB]/.test(t)) tg.push('<span class="tag">'+esc(l.tg.b)+'</span>');
+    if(t.includes('n')) tg.push('<span class="tag">'+esc(l.tg.n)+'</span>');
+    $('tags').innerHTML=tg.join('');
+  }
+  for(const id of ['againBtn','copyBtn','editBtn','hideBtn']) $(id).disabled=!cur;
+}
+
+function renderLinks(){
+  const l=L(), q=cur?qOf(cur):'';
+  $('links').innerHTML=R()[S.mode].map(k=>{const a=A[k]; const on=typeof a.only==='function'?a.only(geo.city):a.only; const sub=!cur?'':(on?l.copies:l.searches).replace('%s',q);
+    return '<a class="lk" data-k="'+k+'" target="_blank" rel="noopener" href="'+esc(cur?a.u(q,geo.city):'#')+'" aria-disabled="'+(!cur)+'">'+esc(a.n)+(sub?'<small>'+esc(sub)+'</small>':'')+'</a>';}).join('');
+  $('linkHint').textContent=cur?'':l.pickFirst;
+}
+
+function segBtns(el,opts,val,fn){el.innerHTML=opts.map(o=>'<button type="button" data-v="'+o[0]+'" aria-pressed="'+(o[0]===val)+'">'+esc(o[1])+'</button>').join(''); el.onclick=e=>{const b=e.target.closest('button'); if(b) fn(b.dataset.v);};}
+function chips(el,opts,isOn,fn){el.innerHTML=opts.map(o=>'<button type="button" class="chip" data-v="'+o[0]+'" aria-pressed="'+isOn(o[0])+'">'+esc(o[1])+'</button>').join(''); el.onclick=e=>{const b=e.target.closest('button'); if(b){fn(b.dataset.v); save(); render();}};}
+const tog=(arr,v)=>arr.includes(v)?arr.filter(x=>x!==v):arr.concat(v);
+
+function renderFilters(){
+  const l=L();
+  $('filtH').textContent=l.filters; $('count').textContent=l.match.replace('%n',pool().length);
+  $('lMeal').textContent=l.meal; $('lSpice').textContent=l.spice; $('lCui').textContent=l.cui; $('lDiet').textContent=l.diet; $('lPrice').textContent=l.price;
+  chips($('fMeal'),[['any',l.any],['bfast',l.bfast],['main',l.main],['late',l.late]],v=>S.meal===v,v=>S.meal=v);
+  chips($('fSpice'),[['any',l.any],['hot',l.hot],['mild',l.mild]],v=>S.spice===v,v=>S.spice=v);
+  chips($('fCui'),Object.keys(l.cu).map(k=>[k,l.cu[k]]),v=>S.cui.includes(v),v=>S.cui=tog(S.cui,v));
+  chips($('fDiet'),'lhvgpm'.split('').map(k=>[k,l.tg[k]]),v=>S.diet.includes(v),v=>S.diet=tog(S.diet,v));
+  chips($('fPrice'),[1,2,3].map(n=>[String(n),R().cur.repeat(n)]),v=>S.price.includes(+v),v=>S.price=tog(S.price.map(String),v).map(Number));
+  $('resetBtn').textContent=l.reset;
+}
+
+function renderLists(){
+  const l=L(), nm=d=>esc(nameParts(d)[0])+(nameParts(d)[1]?' <small>'+esc(nameParts(d)[1])+'</small>':'');
+  $('sMine').textContent=l.mine+' ('+S.mine.length+')'; $('addBtn').textContent=l.add;
+  $('mineList').innerHTML=S.mine.length?S.mine.map(m=>{const d={...m,id:'m:'+m.k,zt:m.zs}; return '<li><span>'+nm(d)+'</span><button type="button" data-ed="'+esc(d.id)+'">'+esc(l.edit)+'</button></li>';}).join(''):'<li><span>'+esc(l.empty)+'</span></li>';
+  const H=S.hidden.map(byId).filter(Boolean);
+  $('sHid').textContent=l.hidden+' ('+H.length+')';
+  $('hidList').innerHTML=H.length?H.map(d=>'<li><span>'+nm(d)+'</span><button type="button" data-un="'+esc(d.id)+'">'+esc(l.unhide)+'</button></li>').join(''):'<li><span>'+esc(l.empty)+'</span></li>';
+  $('sHist').textContent=l.hist;
+  const hs=S.hist.map(h=>({h,d:byId(h.id)})).filter(x=>x.d);
+  $('histList').innerHTML=hs.length?hs.map(x=>'<li><span>'+nm(x.d)+'</span><small>'+esc(new Date(x.h.at).toLocaleString([], {month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))+'</small></li>').join(''):'<li><span>'+esc(l.empty)+'</span></li>';
+  $('note').textContent=l.note;
+}
+
+function render(){
+  const l=L(), lg=lang();
+  document.documentElement.lang = lg==='en'?'en':lg==='zht'?'zh-Hant':'zh-Hans';
+  $('locTxt').textContent=cityLabel(); if(!geoBusy) $('locVia').textContent='· '+(geo.via==='gps'?l.vGps:geo.via==='man'?l.vMan:l.vTz);
+  segBtns($('langSeg'),[['auto',l.auto],['zh','中'],['en','EN']],S.lang,v=>{S.lang=v; save(); render();});
+  segBtns($('modeSeg'),[['dine',l.dine],['deliv',l.deliv]],S.mode,v=>{S.mode=v; save(); render();});
+  $('pickBtn').textContent=l.pick; $('againBtn').textContent=l.again; $('copyBtn').textContent=l.copy; $('editBtn').textContent=l.edit; $('hideBtn').textContent=l.hide; $('findH').textContent=l.find;
+  if(cur) cur=byId(cur.id)||null;
+  if(!rolling) renderTicket(); renderLinks(); renderFilters(); renderLists();
+}
+
+/* location sheet */
+function openLoc(){
+  const l=L(); $('locH').textContent=l.loc; $('gpsBtn').textContent=l.gps; $('locSelL').textContent=l.locSel; $('locClose').textContent=l.done;
+  $('locSel').innerHTML='<option value="auto">'+esc(l.auto+' (GPS / '+l.vTz+')')+'</option>'+PRESETS.map(p=>'<option value="'+esc(p[0])+'">'+esc(lang()==='en'?p[0]:CITY_ZH[p[0]])+'</option>').join('');
+  $('locSel').value=S.loc; $('locSheet').classList.add('on');
+}
+$('locBtn').onclick=openLoc;
+$('locClose').onclick=()=>$('locSheet').classList.remove('on');
+$('locSel').onchange=e=>{S.loc=e.target.value; save(); applyLoc(); render(); if(S.loc==='auto') locate(false);};
+$('gpsBtn').onclick=()=>{S.loc='auto'; S.geo=null; save(); $('locSheet').classList.remove('on'); applyLoc(); render(); locate(true);};
+
+/* editor */
+let edId=null;
+function openEd(id){
+  const l=L(); edId=id; const d=id?byId(id):{en:'',zs:'',c:'cn',t:'',p:1};
+  const builtin=id&&!d.mine;
+  $('edH').textContent=id?l.edEdit:l.edAdd; $('lEn').textContent=l.en; $('lZh').textContent=l.zh; $('lCu').textContent=l.cuS; $('lTg').textContent=l.tagsL; $('lPr').textContent=l.prL;
+  $('eEn').value=d.en||''; $('eZh').value=(builtin?zhOf(d):d.zs)||''; $('eEn').disabled=$('eZh').disabled=!!builtin;
+  $('eCu').innerHTML=Object.keys(l.cu).map(k=>'<option value="'+k+'">'+esc(l.cu[k])+'</option>').join(''); $('eCu').value=d.c;
+  $('eTags').innerHTML='slhvgpmbn'.split('').map(k=>'<label><input type="checkbox" value="'+k+'"'+((k==='b'?/[bB]/.test(d.t):d.t.includes(k))?' checked':'')+'>'+esc(l.tg[k])+'</label>').join('');
+  $('ePr').innerHTML=[1,2,3].map(n=>'<button type="button" class="chip" data-v="'+n+'" aria-pressed="'+(d.p===n)+'" style="color:var(--ink);border-color:#cfc4b8">'+esc(R().cur.repeat(n))+'</button>').join('');
+  $('ePr').onclick=e=>{const b=e.target.closest('button'); if(b) for(const x of $('ePr').children) x.setAttribute('aria-pressed',x===b);};
+  $('edCancel').textContent=l.cancel; $('edSave').textContent=l.save; $('edDel').textContent=l.del; $('edDel').style.display=(id&&d.mine)?'':'none';
+  $('edSheet').classList.add('on');
+}
+$('edCancel').onclick=()=>$('edSheet').classList.remove('on');
+$('edSave').onclick=()=>{
+  const d=edId?byId(edId):null;
+  let t=[...$('eTags').querySelectorAll('input:checked')].map(i=>i.value).join('');
+  if(t.includes('g')&&!t.includes('v')) t+='v';
+  if(d&&d.t.includes('B')&&t.includes('b')) t=t.replace('b','B');
+  const p=+(($('ePr').querySelector('[aria-pressed=true]')||{}).dataset||{}).v||1, c=$('eCu').value;
+  if(d&&!d.mine){S.over[d.id]={c,t,p};}
+  else{
+    const en=$('eEn').value.trim(), zs=$('eZh').value.trim();
+    if(!en&&!zs){toast(L().nameReq); return;}
+    if(d){const m=S.mine.find(x=>'m:'+x.k===d.id); Object.assign(m,{en,zs,c,t,p});}
+    else S.mine.push({k:Date.now().toString(36),en,zs,c,t,p});
+  }
+  save(); $('edSheet').classList.remove('on'); render();
+};
+$('edDel').onclick=()=>{S.mine=S.mine.filter(x=>'m:'+x.k!==edId); if(cur&&cur.id===edId) cur=null; save(); $('edSheet').classList.remove('on'); render();};
+
+/* actions */
+$('pickBtn').onclick=pick; $('againBtn').onclick=pick;
+$('copyBtn').onclick=()=>cur&&copy(qOf(cur));
+$('editBtn').onclick=()=>cur&&openEd(cur.id);
+$('hideBtn').onclick=()=>{if(!cur) return; S.hidden=S.hidden.concat(cur.id); cur=null; save(); render(); toast(L().hiddenT);};
+$('resetBtn').onclick=()=>{S.meal='any';S.spice='any';S.cui=[];S.diet=[];S.price=[]; save(); render();};
+$('addBtn').onclick=()=>openEd(null);
+$('mineList').onclick=e=>{const b=e.target.closest('[data-ed]'); if(b) openEd(b.dataset.ed);};
+$('hidList').onclick=e=>{const b=e.target.closest('[data-un]'); if(b){S.hidden=S.hidden.filter(x=>x!==b.dataset.un); save(); render();}};
+$('links').addEventListener('click',e=>{const a=e.target.closest('a.lk'); if(!a||!cur) return; const x=A[a.dataset.k]; if(typeof x.only==='function'?x.only(geo.city):x.only) copy(qOf(cur));});
+for(const s of ['locSheet','edSheet']) $(s).addEventListener('click',e=>{if(e.target.id===s) $(s).classList.remove('on');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') for(const s of ['locSheet','edSheet']) $(s).classList.remove('on');});
+
+applyLoc(); render();
+if(S.loc==='auto' && geo.via!=='gps') locate(false);
+}
+</script>
+</body>
+</html>
