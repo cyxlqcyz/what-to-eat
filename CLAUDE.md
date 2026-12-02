@@ -1,0 +1,69 @@
+# 吃什么 · What to Eat — project notes for Claude
+
+Personal iPhone web app by the repo owner, built for someone who moves between China and the US.
+It picks a **dish** (not a restaurant), then opens the right map or delivery app for wherever the user is.
+
+- Repo: https://github.com/cyxlqcyz/what-to-eat
+
+## Files
+
+| File | Role |
+|---|---|
+| `index.html` | The whole app: one self-contained page (HTML + CSS + JS + dish data). **Generated, don't hand-edit the data in it.** |
+| `tools/app.template.html` | Source of the page; `__DATA__` is replaced with the dish JSON |
+| `tools/dishes.py` | Dish list (`RAW` block) + validation + Simplified→Traditional conversion |
+| `tools/dishes.json` | Build output (gitignored) |
+
+## Rebuild after any change
+
+```
+pip install opencc-python-reimplemented
+cd tools && python3 dishes.py
+python3 -c "s=open('app.template.html').read().replace('__DATA__',open('dishes.json').read());open('../index.html','w').write(s)"
+```
+
+## Dish data format (`tools/dishes.py`)
+
+`English | 简体 | cuisine | tags | price`
+
+| Field | Values |
+|---|---|
+| cuisine | `cn` Chinese · `us` American · `mx` Tex-Mex · `jp` Japanese · `kr` Korean · `sea` SE Asian · `west` Western & other |
+| tags | `s` spicy · `l` light 清淡 · `h` healthy · `v` vegetarian · `g` vegan (must also have `v`) · `p` high protein · `m` halal-style · `b` good for breakfast · `B` breakfast only · `n` late-night 宵夜 |
+| price | `1` cheap · `2` normal · `3` treat |
+
+- English and Chinese names must both be unique (script asserts this).
+- Traditional names come from OpenCC `s2tw` plus manual fixes in the script (面→麵, 幹炒→乾炒, 總彙→總匯, 卷→捲). **Check new Traditional names by eye.**
+- Diet tags are conservative: when a common version contains meat or lard (e.g. 麻婆豆腐, 鱼香茄子), it is not tagged vegetarian.
+- Current count: 247 dishes (cn 144, us 36, sea 15, mx 14, jp 14, west 14, kr 10).
+
+## Agreed functions
+
+1. Location from GPS → reverse geocode (BigDataCloud client API) → region; offline bounding-box fallback; then time-zone fallback; manual city picker. Any city works.
+2. Language follows location: CN → 简体, HK/TW → 繁體, elsewhere → English. Both names always shown; manual Auto / 中 / EN toggle.
+3. Filters: meal, spice, cuisine (multi), diet (multi, AND), price (multi). Saved in localStorage, so they act as "always on" defaults.
+4. Pick with short shuffle animation; "Not this" re-roll; no repeats of last 6 picks.
+5. Dine-in / Delivery buttons per region (`REG` and `A` objects in the template):
+
+| Region | Dine-in | Delivery | Search language |
+|---|---|---|---|
+| US | Google Maps · Apple Maps · Yelp | DoorDash · Uber Eats | English |
+| CN | 大众点评 (search if city is SH/BJ/GZ/SZ, else copy) · 高德 · Apple Maps | 美团外卖 · 饿了么 (copy name, paste) | 简体 |
+| HK | OpenRice · Google Maps | foodpanda · Keeta (copy) | 繁體 |
+| TW | Google Maps · Apple Maps | foodpanda (copy) · Uber Eats | 繁體 |
+| JP | Tabelog · Google Maps | Uber Eats · 出前館 (copy) | English |
+| KR | Naver Map · Google Maps | 배달의민족 · Coupang Eats (copy) | English |
+| GB | Google Maps · Apple Maps | Deliveroo · Uber Eats · Just Eat | English |
+| CA / AU | Google Maps + Yelp / Apple Maps | DoorDash · Uber Eats | English |
+| Other | Google Maps · Apple Maps | Uber Eats | English |
+
+6. Copy name, Edit tags (overrides stored per dish), Never show (hidden list with undo), My dishes (add/edit/delete), History (last 10).
+
+## Design
+
+Order-ticket idea (点菜小票): chili-red field, white scalloped paper ticket with the dish printed large, mustard "Pick" button. Fonts Archivo + Noto Sans SC. Light and dark themes. Phone-first; two columns from 900px.
+
+## Open items
+
+- GitHub Pages: repo is private; free Pages needs it public (or GitHub Pro). Then Settings → Pages → `main` / root.
+- Meituan / Ele.me links can't carry a search keyword, so they copy the dish name instead.
