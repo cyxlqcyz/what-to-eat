@@ -110,11 +110,14 @@ The app uses no third-party services: Core Location → Apple's geocoder (works 
 |---|---|---|
 | **CI** (`ci.yml`) | Every push and pull request (not docs-only) | Dish-data tests · web smoke test · Swift tests on macOS · iOS Simulator build · universal Mac Release build |
 | **Mac app** (`macos.yml`) | Run it from the Actions tab, or push a tag `mac-vX.Y` | Universal Mac app, ad-hoc signed, zipped. With a version (or tag) it publishes a GitHub Release `mac-vX.Y`; without, the zip is a downloadable build artifact |
+| **Release** (`release.yml`) | Run it from the Actions tab with a version (e.g. `1.2`) | Builds both apps and publishes one GitHub Release `v1.2` with the Mac zip, Windows installer, `.msi` and portable `.exe` |
 | **Windows app** (`windows.yml`) | Run it from the Actions tab, or push a tag `win-vX.Y.Z` | Windows `setup.exe` + `.msi` + `WhatToEat-portable.exe`. With a tag it publishes a GitHub Release; from the Actions tab the files are a build artifact |
 
 ### Releasing
 
-- **Mac:** Actions → **Mac app** → Run workflow → type the version (e.g. `1.1`). It builds, tags `mac-v1.1` and publishes the Release.
-- **Windows:** bump `version` in `apps/windows/src-tauri/tauri.conf.json` and `apps/windows/package.json`, then push a tag: `git tag win-v1.0.1 && git push origin win-v1.0.1`.
+1. Bump the version everywhere: `MARKETING_VERSION` in the Xcode project, and `version` (as `X.Y.0`) in `apps/windows/package.json`, `apps/windows/src-tauri/tauri.conf.json` and `apps/windows/src-tauri/Cargo.toml`. Push.
+2. Actions → **Release** → Run workflow → type the version (e.g. `1.2`). It checks the versions match, builds Mac and Windows, and publishes Release `v1.2` with all the files.
+
+Single-platform builds still work: **Mac app** with a version publishes `mac-vX.Y`; a `win-vX.Y.Z` tag publishes a Windows-only release.
 
 The Mac build isn't notarized and the Windows build isn't code-signed, so both show a first-launch warning (see Install). Notarized Mac and TestFlight builds come with the Apple Developer Program.
