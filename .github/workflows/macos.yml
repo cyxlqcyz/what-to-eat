@@ -31,7 +31,7 @@ jobs:
   build:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Work out the version
         id: v
@@ -67,7 +67,7 @@ jobs:
           ditto -c -k --keepParent $APP "out/WhatToEat-macOS-$V.zip"
           ls -l out
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: WhatToEat-macOS-${{ steps.v.outputs.version }}
           path: out/*.zip
