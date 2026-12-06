@@ -1,1 +1,5 @@
 tools/dishes.json
+xcuserdata/
+DerivedData/
+*.xcuserstate
+build/

@@ -271,3 +271,7 @@ from collections import Counter
 print(Counter(d[3] for d in out))
 print({t: sum(t in d[4] for d in out) for t in 'bBnslhvgpm'})
 open('dishes.json','w').write(json.dumps(out, ensure_ascii=False, separators=(',',':')))
+# Same data for the native app (bundled resource, tracked in git)
+import os
+app = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'apps', 'WhatToEat', 'dishes.json')
+open(app,'w').write(json.dumps(out, ensure_ascii=False, separators=(',',':')))

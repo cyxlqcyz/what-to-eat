@@ -1,6 +1,6 @@
 # 吃什么 · What to Eat — project notes for Claude
 
-Personal iPhone web app by the repo owner, built for someone who moves between China and the US.
+Personal app (native SwiftUI for macOS, iOS, iPadOS, plus the original one-page web version) by the repo owner, built for someone who moves between China and the US.
 It picks a **dish** (not a restaurant), then opens the right map or delivery app for wherever the user is.
 
 - Repo: https://github.com/cyxlqcyz/what-to-eat
@@ -13,6 +13,9 @@ It picks a **dish** (not a restaurant), then opens the right map or delivery app
 | `tools/app.template.html` | Source of the page; `__DATA__` is replaced with the dish JSON |
 | `tools/dishes.py` | Dish list (`RAW` block) + validation + Simplified→Traditional conversion |
 | `tools/dishes.json` | Build output (gitignored) |
+| `apps/WhatToEat.xcodeproj` | Native app, one multiplatform SwiftUI target (iOS 17+, iPadOS, macOS 14+). Folder-synced group: new files in `apps/WhatToEat/` are picked up automatically |
+| `apps/WhatToEat/dishes.json` | Same dish data, written by `dishes.py`, bundled into the app (tracked in git) |
+| `apps/WhatToEat/*.swift` | `Model` (dish + saved state), `Regions` (region table, link apps, tz/bbox fallback), `Strings` (EN/简/繁 UI text), `AppModel` (logic, CoreLocation + CLGeocoder), `ContentView`/`Sheets`/`Theme` (UI) |
 
 ## Rebuild after any change
 
@@ -21,6 +24,16 @@ pip install opencc-python-reimplemented
 cd tools && python3 dishes.py
 python3 -c "s=open('app.template.html').read().replace('__DATA__',open('dishes.json').read());open('../index.html','w').write(s)"
 ```
+
+`dishes.py` writes both `tools/dishes.json` (web) and `apps/WhatToEat/dishes.json` (app), so one edit feeds both. Commit the app copy.
+
+## Native app
+
+- Open `apps/WhatToEat.xcodeproj` in Xcode, pick a destination (My Mac / iPhone / iPad), Run.
+- Signing: Automatic. The owner chose the paid Apple Developer Program (TestFlight, long-lived installs). Set the team in Signing & Capabilities (`DEVELOPMENT_TEAM` is empty in git). Bundle id `com.cyxlqcyz.whattoeat`.
+- No third-party network services: region uses CoreLocation → Apple `CLGeocoder` (works in mainland China) → offline bounding boxes → time zone → manual picker. Saved state is UserDefaults key `wte-v1` (same shape as the web localStorage).
+- Fonts are system (SF / PingFang), so it works offline; the web's Archivo/Noto from Google Fonts are not bundled.
+- CLI build check: `xcodebuild -project apps/WhatToEat.xcodeproj -scheme WhatToEat -destination 'platform=macOS' build` (and `'generic/platform=iOS Simulator'`).
 
 ## Dish data format (`tools/dishes.py`)
 
@@ -65,5 +78,6 @@ Order-ticket idea (点菜小票): chili-red field, white scalloped paper ticket 
 
 ## Open items
 
-- GitHub Pages: repo is private; free Pages needs it public (or GitHub Pro). Then Settings → Pages → `main` / root.
+- 2026-12: the owner dropped web hosting. The native app is the main target; `index.html` stays as a local/preview build.
+- Distribution: enroll in the Apple Developer Program, set the team, then Archive → TestFlight for iPhone/iPad; Mac can run locally or via TestFlight for macOS.
 - Meituan / Ele.me links can't carry a search keyword, so they copy the dish name instead.

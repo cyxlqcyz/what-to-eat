@@ -1,6 +1,6 @@
 # 吃什么 · What to Eat
 
-A one-page iPhone web app that picks a dish for you, then opens the right map or delivery app for where you are.
+An app for Mac, iPhone and iPad (SwiftUI, in `apps/`) and a one-page web version (`index.html`) that picks a dish for you, then opens the right map or delivery app for where you are.
 
 - **247 dishes** at dish level (烤鱼, Buffalo Wings, 小笼包, Brisket…) in English, 简体 and 繁體
 - **Location-aware**: GPS picks your region and language (US, China, Hong Kong, Taiwan, Japan, Korea, UK, Canada, Australia, plus a default for anywhere else); falls back to time zone
@@ -8,13 +8,13 @@ A one-page iPhone web app that picks a dish for you, then opens the right map or
 - **Filters**: meal, spice, cuisine, diet (light, healthy, vegetarian, vegan, high protein, halal-style), price
 - Re-roll, no repeats of your last 6 picks, hide dishes, add your own, edit tags, history. Everything is saved on your phone.
 
-## Use it on iPhone
-1. Open the GitHub Pages link in Safari.
-2. Share → **Add to Home Screen**.
-3. Allow location when asked.
+## Run the app
+1. Open `apps/WhatToEat.xcodeproj` in Xcode.
+2. Signing & Capabilities → pick your team.
+3. Choose My Mac, an iPhone or an iPad, then Run. Allow location when asked.
 
 ## Edit the dish list
-Dishes live in `tools/dishes.py`. After editing, rebuild `index.html`:
+Dishes live in `tools/dishes.py`. After editing, rebuild (this also refreshes `apps/WhatToEat/dishes.json` for the app):
 
 ```
 pip install opencc-python-reimplemented
