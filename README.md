@@ -123,3 +123,16 @@ The app uses no third-party services: Core Location → Apple's geocoder (works 
 Single-platform builds still work: **Mac app** with a version publishes `mac-vX.Y`; a `win-vX.Y.Z` tag publishes a Windows-only release.
 
 The Mac build isn't notarized and the Windows build isn't code-signed, so both show a first-launch warning (see Install). Notarized Mac and TestFlight builds come with the Apple Developer Program.
+
+## Privacy
+
+No accounts, no analytics, no server of its own. Filters, history and your dishes stay on your device. Location is used only to pick the region and language:
+
+- **Mac / iPhone / iPad:** Core Location and Apple's geocoder.
+- **Web page and Windows app:** the browser's location, sent as coordinates to [BigDataCloud](https://www.bigdatacloud.com/)'s free reverse-geocoding API to get the city; it falls back to offline bounding boxes and the time zone. The web page also loads the Archivo and Noto Sans SC fonts from Google Fonts (SIL Open Font License); the native apps use system fonts.
+
+Opening a map or delivery link takes you to that service, with its own privacy terms.
+
+## Trademarks
+
+Google Maps, Apple Maps, Yelp, DoorDash, Uber Eats, 大众点评, 高德, 美团, 饿了么, OpenRice, foodpanda, Keeta, Tabelog, 出前館, Naver, 배달의민족, Coupang Eats, Deliveroo and Just Eat are trademarks of their owners. This project isn't affiliated with or endorsed by any of them; it only links to their public search pages, and uses no logos.

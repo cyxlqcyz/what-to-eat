@@ -106,3 +106,4 @@ Order-ticket idea (点菜小票): chili-red field, white scalloped paper ticket 
 - 2026-12: the owner dropped web hosting. The native app is the main target; `index.html` stays as a local/preview build.
 - Distribution: enroll in the Apple Developer Program, set the team, then Archive → TestFlight for iPhone/iPad; Mac can run locally or via TestFlight for macOS.
 - Meituan / Ele.me links can't carry a search keyword, so they copy the dish name instead.
+
