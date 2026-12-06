@@ -83,10 +83,10 @@ python3 -m unittest discover -s tools/tests -v   # data tests; must pass before 
 
 | Region | Dine-in | Delivery | Search language |
 |---|---|---|---|
-| US | Google Maps · Apple Maps · Yelp | DoorDash · Uber Eats | English |
+| US | Yelp · Google Maps | DoorDash · Uber Eats | English |
 | CA | Google Maps · Yelp | DoorDash · Uber Eats | English |
 | AU | Google Maps · Apple Maps | Uber Eats · DoorDash | English |
-| CN | 大众点评 (search if city is SH/BJ/GZ/SZ, else copy) · 高德 · Apple Maps · Google Maps | 美团外卖 · 饿了么 (copy name, paste) · DoorDash · Uber Eats | 简体 |
+| CN | 大众点评 (search if city is SH/BJ/GZ/SZ, else copy) · 高德 | 美团外卖 · 淘宝闪购 (copy name, paste) | 简体 |
 | HK | OpenRice · Google Maps | foodpanda · Keeta (copy) · DoorDash · Uber Eats | 繁體 |
 | TW | Google Maps · Apple Maps | foodpanda (copy) · Uber Eats · DoorDash | 繁體 |
 | JP | Tabelog · Google Maps | Uber Eats · 出前館 (copy) · DoorDash | English |
@@ -94,7 +94,7 @@ python3 -m unittest discover -s tools/tests -v   # data tests; must pass before 
 | GB | Google Maps · Apple Maps | Deliveroo · Uber Eats · Just Eat · DoorDash | English |
 | Other | Google Maps · Apple Maps | Uber Eats · DoorDash | English |
 
-2026-12-06 (owner decision): every region offers Google Maps (dine-in) and DoorDash + Uber Eats (delivery), appended after the local apps. Tests enforce it.
+2026-12-06 (owner decision, later the same day): China shows exactly 大众点评 · 高德 | 美团外卖 · 淘宝闪购 (饿了么 renamed itself 淘宝闪购; key stays `ele`, copy-only link h5.ele.me). US shows exactly Yelp · Google Maps | DoorDash · Uber Eats. Every other region keeps Google Maps + DoorDash + Uber Eats after its local apps. Tests enforce all of this.
 
 6. Copy name, Edit tags (overrides stored per dish), Never show (hidden list with undo), My dishes (add/edit/delete), History (last 10).
 

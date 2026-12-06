@@ -26,10 +26,10 @@ final class RegionsTests: XCTestCase {
     func testRegionTableMatchesSpec() {
         // The table in CLAUDE.md.
         let spec: [String: (Lang, [String], [String])] = [
-            "US": (.en, ["Google Maps", "Apple Maps", "Yelp"], ["DoorDash", "Uber Eats"]),
+            "US": (.en, ["Yelp", "Google Maps"], ["DoorDash", "Uber Eats"]),
             "CA": (.en, ["Google Maps", "Yelp"], ["DoorDash", "Uber Eats"]),
             "AU": (.en, ["Google Maps", "Apple Maps"], ["Uber Eats", "DoorDash"]),
-            "CN": (.zhs, ["大众点评", "高德地图", "Apple Maps", "Google Maps"], ["美团外卖", "饿了么", "DoorDash", "Uber Eats"]),
+            "CN": (.zhs, ["大众点评", "高德地图"], ["美团外卖", "淘宝闪购"]),
             "HK": (.zht, ["OpenRice", "Google Maps"], ["foodpanda", "Keeta", "DoorDash", "Uber Eats"]),
             "TW": (.zht, ["Google Maps", "Apple Maps"], ["foodpanda", "Uber Eats", "DoorDash"]),
             "JP": (.en, ["Tabelog", "Google Maps"], ["Uber Eats", "出前館", "DoorDash"]),
@@ -45,15 +45,20 @@ final class RegionsTests: XCTestCase {
         }
     }
 
-    func testEveryRegionOffersGoogleMapsDoorDashAndUberEats() {
-        for (cc, r) in Regions.regions {
+    func testChinaAndUSShowExactlyEthansApps() {
+        XCTAssertEqual(Regions.regions["CN"]!.dine, ["dp", "amap"])
+        XCTAssertEqual(Regions.regions["CN"]!.deliv, ["mt", "ele"])
+        XCTAssertEqual(Regions.apps["ele"]!.name, "淘宝闪购", "饿了么 was renamed")
+        XCTAssertEqual(Regions.regions["US"]!.dine, ["yelp", "gmaps"])
+        XCTAssertEqual(Regions.regions["US"]!.deliv, ["dd", "ue"])
+    }
+
+    func testOtherRegionsOfferGoogleMapsDoorDashAndUberEats() {
+        for (cc, r) in Regions.regions where cc != "CN" {
             XCTAssertTrue(r.dine.contains("gmaps"), cc)
             XCTAssertTrue(r.deliv.contains("dd"), cc)
             XCTAssertTrue(r.deliv.contains("ue"), cc)
         }
-        // Local apps come first in mainland China, where Google is blocked.
-        XCTAssertEqual(Regions.regions["CN"]!.dine.first, "dp")
-        XCTAssertEqual(Regions.regions["CN"]!.deliv.prefix(2), ["mt", "ele"])
     }
 
     func testCountryMap() {

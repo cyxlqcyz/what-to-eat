@@ -22,10 +22,10 @@ It picks a **dish**, not a restaurant: 269 Chinese, American, Tex-Mex, Japanese,
 
 | Region | Dine-in | Delivery | Searches in |
 |---|---|---|---|
-| US | Google Maps · Apple Maps · Yelp | DoorDash · Uber Eats | English |
+| US | Yelp · Google Maps | DoorDash · Uber Eats | English |
 | Canada | Google Maps · Yelp | DoorDash · Uber Eats | English |
 | Australia | Google Maps · Apple Maps | Uber Eats · DoorDash | English |
-| China | 大众点评 · 高德 · Apple Maps · Google Maps | 美团外卖 · 饿了么 · DoorDash · Uber Eats | 简体 |
+| China | 大众点评 · 高德 | 美团外卖 · 淘宝闪购 (formerly 饿了么) | 简体 |
 | Hong Kong | OpenRice · Google Maps | foodpanda · Keeta · DoorDash · Uber Eats | 繁體 |
 | Taiwan | Google Maps · Apple Maps | foodpanda · Uber Eats · DoorDash | 繁體 |
 | Japan | Tabelog · Google Maps | Uber Eats · 出前館 · DoorDash | English |
@@ -33,9 +33,9 @@ It picks a **dish**, not a restaurant: 269 Chinese, American, Tex-Mex, Japanese,
 | UK | Google Maps · Apple Maps | Deliveroo · Uber Eats · Just Eat · DoorDash | English |
 | Elsewhere | Google Maps · Apple Maps | Uber Eats · DoorDash | English |
 
-Every region offers Google Maps, DoorDash and Uber Eats; local apps come first (Google is blocked in mainland China, and DoorDash / Uber Eats don't deliver there, but they're kept for planning ahead).
+China and the US show just the four apps above. Every other region also offers Google Maps, DoorDash and Uber Eats after its local apps.
 
-Apps that can't take a search keyword (美团, 饿了么, foodpanda and others) copy the dish name so you can paste it.
+Apps that can't take a search keyword (美团, 淘宝闪购, foodpanda and others) copy the dish name so you can paste it.
 
 ## Install
 
@@ -101,7 +101,7 @@ The app uses no third-party services: Core Location → Apple's geocoder (works 
 
 | Suite | Checks | Run |
 |---|---|---|
-| Dish data (`tools/tests/test_dishes.py`) | Unique English / 简体 / 繁體 names, valid cuisine and tags; 繁體 fully converted (麵, not 面); no meat in vegetarian dishes, no egg or dairy in vegan, no pork in halal-style; `index.html` and the app's `dishes.json` match the source; web and app region tables agree; every region has Google Maps, DoorDash and Uber Eats | `python3 -m unittest discover -s tools/tests -v` |
+| Dish data (`tools/tests/test_dishes.py`) | Unique English / 简体 / 繁體 names, valid cuisine and tags; 繁體 fully converted (麵, not 面); no meat in vegetarian dishes, no egg or dairy in vegan, no pork in halal-style; `index.html` and the app's `dishes.json` match the source; web and app region tables agree; China and US app lists are exact; other regions have Google Maps, DoorDash and Uber Eats | `python3 -m unittest discover -s tools/tests -v` |
 | Web page (`tools/tests/web.test.mjs`) | `index.html` loads offline, picks a real dish, shows the right language and apps for the US, China and Taiwan, filters count and persist | `npm install --prefix tools/tests && npx --prefix tools/tests playwright install chromium && npm test --prefix tools/tests` |
 | Swift (`apps/WhatToEatTests/`) | Region from location and time zone, language rules, search keywords and links per region, every filter, no-repeat picking, history, hiding, editing and saved settings | ⌘U in Xcode, or `xcodebuild test` above |
 
@@ -134,7 +134,7 @@ Opening a map or delivery link takes you to that service, with its own privacy t
 
 ## Trademarks
 
-Google Maps, Apple Maps, Yelp, DoorDash, Uber Eats, 大众点评, 高德, 美团, 饿了么, OpenRice, foodpanda, Keeta, Tabelog, 出前館, Naver, 배달의민족, Coupang Eats, Deliveroo and Just Eat are trademarks of their owners. This project isn't affiliated with or endorsed by any of them; it only links to their public search pages, and uses no logos.
+Google Maps, Apple Maps, Yelp, DoorDash, Uber Eats, 大众点评, 高德, 美团, 淘宝闪购 (饿了么), OpenRice, foodpanda, Keeta, Tabelog, 出前館, Naver, 배달의민족, Coupang Eats, Deliveroo and Just Eat are trademarks of their owners. This project isn't affiliated with or endorsed by any of them; it only links to their public search pages, and uses no logos.
 
 ## License
 

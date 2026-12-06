@@ -250,8 +250,16 @@ class WebAndAppAgree(unittest.TestCase):
         self.assertGreater(len(web), 15)
         self.assertEqual(web, swift)
 
-    def test_every_region_offers_google_maps_doordash_and_uber_eats(self):
+    def test_china_and_us_show_exactly_ethans_apps(self):
+        r = self.web_regions()
+        self.assertEqual(r['CN'][1:], (['dp', 'amap'], ['mt', 'ele']))
+        self.assertEqual(r['US'][1:], (['yelp', 'gmaps'], ['dd', 'ue']))
+        self.assertIn("ele:{n:'淘宝闪购'", self.web)  # 饿了么 was renamed
+
+    def test_other_regions_offer_google_maps_doordash_and_uber_eats(self):
         for cc, (_, dine, deliv) in self.web_regions().items():
+            if cc == 'CN':
+                continue
             self.assertIn('gmaps', dine, cc)
             self.assertIn('dd', deliv, cc)
             self.assertIn('ue', deliv, cc)

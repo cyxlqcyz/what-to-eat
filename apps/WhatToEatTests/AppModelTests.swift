@@ -108,16 +108,16 @@ final class AppModelTests: XCTestCase {
     func testLinksFollowRegionAndMode() {
         m.setLocation("Shanghai")
         m.s.mode = "dine"
-        XCTAssertEqual(m.links().map(\.id), ["dp", "amap", "amaps", "gmaps"])
+        XCTAssertEqual(m.links().map(\.id), ["dp", "amap"])
         XCTAssertTrue(m.links().allSatisfy { $0.url == nil }, "no URLs before a dish is picked")
         m.s.mode = "deliv"
-        XCTAssertEqual(m.links().map(\.id), ["mt", "ele", "dd", "ue"])
+        XCTAssertEqual(m.links().map(\.id), ["mt", "ele"])
 
         m.setLocation("Houston")
         m.s.mode = "deliv"
         XCTAssertEqual(m.links().map(\.id), ["dd", "ue"])
         m.s.mode = "dine"
-        XCTAssertEqual(m.links().map(\.id), ["gmaps", "amaps", "yelp"])
+        XCTAssertEqual(m.links().map(\.id), ["yelp", "gmaps"])
     }
 
     func testLinksAfterPick() {

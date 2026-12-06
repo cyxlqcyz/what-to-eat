@@ -192,7 +192,7 @@ const A = {
  dp:{n:'大众点评',u:(q,c)=>{const id=dpId(c);return id?'https://www.dianping.com/search/keyword/'+id+'/0_'+E(q):'https://m.dianping.com/'},only:c=>!dpId(c)},
  amap:{n:'高德地图',u:q=>'https://uri.amap.com/search?keyword='+E(q)+'&callnative=1'},
  mt:{n:'美团外卖',u:()=>'https://h5.waimai.meituan.com/',only:1},
- ele:{n:'饿了么',u:()=>'https://h5.ele.me/',only:1},
+ ele:{n:'淘宝闪购',u:()=>'https://h5.ele.me/',only:1},
  or:{n:'OpenRice',u:q=>'https://www.openrice.com/zh/hongkong/restaurants?what='+E(q)},
  fphk:{n:'foodpanda',u:()=>'https://www.foodpanda.hk/',only:1},
  keeta:{n:'Keeta',u:()=>'https://apps.apple.com/hk/app/id1662451643',only:1},
@@ -206,10 +206,10 @@ const A = {
  je:{n:'Just Eat',u:()=>'https://www.just-eat.co.uk/',only:1}
 };
 const REG = {
- US:{l:'en',dine:['gmaps','amaps','yelp'],deliv:['dd','ue']},
+ US:{l:'en',dine:['yelp','gmaps'],deliv:['dd','ue']},
  CA:{l:'en',dine:['gmaps','yelp'],deliv:['dd','ue']},
  AU:{l:'en',dine:['gmaps','amaps'],deliv:['ue','dd']},
- CN:{l:'zhs',dine:['dp','amap','amaps','gmaps'],deliv:['mt','ele','dd','ue']},
+ CN:{l:'zhs',dine:['dp','amap'],deliv:['mt','ele']},
  HK:{l:'zht',dine:['or','gmaps'],deliv:['fphk','keeta','dd','ue']},
  TW:{l:'zht',dine:['gmaps','amaps'],deliv:['fptw','ue','dd']},
  JP:{l:'en',dine:['tabe','gmaps'],deliv:['ue','demae','dd']},

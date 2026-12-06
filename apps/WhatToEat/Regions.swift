@@ -46,7 +46,7 @@ enum Regions {
         }, copyOnly: { c in dianpingId(c) == nil }),
         "amap": LinkApp(name: "高德地图", url: { q, _ in u("https://uri.amap.com/search?keyword=" + enc(q) + "&callnative=1") }, copyOnly: never),
         "mt": LinkApp(name: "美团外卖", url: { _, _ in u("https://h5.waimai.meituan.com/") }, copyOnly: always),
-        "ele": LinkApp(name: "饿了么", url: { _, _ in u("https://h5.ele.me/") }, copyOnly: always),
+        "ele": LinkApp(name: "淘宝闪购", url: { _, _ in u("https://h5.ele.me/") }, copyOnly: always),
         "or": LinkApp(name: "OpenRice", url: { q, _ in u("https://www.openrice.com/zh/hongkong/restaurants?what=" + enc(q)) }, copyOnly: never),
         "fphk": LinkApp(name: "foodpanda", url: { _, _ in u("https://www.foodpanda.hk/") }, copyOnly: always),
         "keeta": LinkApp(name: "Keeta", url: { _, _ in u("https://apps.apple.com/hk/app/id1662451643") }, copyOnly: always),
@@ -61,10 +61,10 @@ enum Regions {
     ]
 
     static let regions: [String: Region] = [
-        "US": Region(lang: .en, dine: ["gmaps", "amaps", "yelp"], deliv: ["dd", "ue"]),
+        "US": Region(lang: .en, dine: ["yelp", "gmaps"], deliv: ["dd", "ue"]),
         "CA": Region(lang: .en, dine: ["gmaps", "yelp"], deliv: ["dd", "ue"]),
         "AU": Region(lang: .en, dine: ["gmaps", "amaps"], deliv: ["ue", "dd"]),
-        "CN": Region(lang: .zhs, dine: ["dp", "amap", "amaps", "gmaps"], deliv: ["mt", "ele", "dd", "ue"]),
+        "CN": Region(lang: .zhs, dine: ["dp", "amap"], deliv: ["mt", "ele"]),
         "HK": Region(lang: .zht, dine: ["or", "gmaps"], deliv: ["fphk", "keeta", "dd", "ue"]),
         "TW": Region(lang: .zht, dine: ["gmaps", "amaps"], deliv: ["fptw", "ue", "dd"]),
         "JP": Region(lang: .en, dine: ["tabe", "gmaps"], deliv: ["ue", "demae", "dd"]),
