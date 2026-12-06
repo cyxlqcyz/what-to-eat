@@ -136,3 +136,7 @@ Opening a map or delivery link takes you to that service, with its own privacy t
 ## Trademarks
 
 Google Maps, Apple Maps, Yelp, DoorDash, Uber Eats, 大众点评, 高德, 美团, 饿了么, OpenRice, foodpanda, Keeta, Tabelog, 出前館, Naver, 배달의민족, Coupang Eats, Deliveroo and Just Eat are trademarks of their owners. This project isn't affiliated with or endorsed by any of them; it only links to their public search pages, and uses no logos.
+
+## License
+
+[MIT](LICENSE). Third-party fonts (Archivo, Noto Sans SC) are under the SIL Open Font License and are loaded from Google Fonts, not included here.
