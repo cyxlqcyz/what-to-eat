@@ -40,6 +40,8 @@ for (const [tz, locale, region, firstLink, nameIsZh] of [
       const d1 = (await page.textContent('#d1')).trim();
       assert.ok(names.has(d1), `ticket shows a real dish: ${d1}`);
       assert.equal(/[一-鿿]/.test(d1), nameIsZh, `main name language for ${region}: ${d1}`);
+      await page.click('#d1');
+      await page.waitForFunction(t => document.querySelector('#toast').textContent.includes(t), d1, { timeout: 2000 });
       const links = await page.textContent('#links');
       assert.ok(links.includes(firstLink), `${region} links include ${firstLink}: ${links}`);
       assert.deepEqual(errors, []);

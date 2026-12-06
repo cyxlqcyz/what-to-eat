@@ -17,6 +17,7 @@ It picks a **dish**, not a restaurant: 269 Chinese, American, Tex-Mex, Japanese,
 - **Speaks your language.** China → 简体, Hong Kong / Taiwan → 繁體, elsewhere → English. Both names are always shown, with an Auto / 中 / EN switch.
 - **Filters that stick:** meal (breakfast, lunch & dinner, late-night 宵夜), spice, cuisine, and diet (vegetarian, vegan, light, healthy, high protein, halal-style). They're saved, so they act as your defaults.
 - **No repeats** of your last 6 picks; "Not this" re-rolls.
+- **Tap the dish name to copy it** (in the language shown), ready to paste into any app.
 - **Make it yours:** edit any dish's tags, hide dishes you never want, add your own dishes, see your last 10 picks.
 - **Where to get it,** by region:
 

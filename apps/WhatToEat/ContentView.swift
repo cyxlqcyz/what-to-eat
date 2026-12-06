@@ -161,12 +161,17 @@ struct TicketView: View {
                         .lineLimit(2).minimumScaleFactor(0.5)
                 } else if let d = cur {
                     let parts = m.nameParts(d)
+                    // Tap a name to copy it (in the language it's shown in).
                     Text(parts.0).font(.system(size: 56, weight: .black)).foregroundStyle(Theme.ink)
                         .lineLimit(3).minimumScaleFactor(0.45)
-                        .textSelection(.enabled)
+                        .contentShape(Rectangle())
+                        .onTapGesture { m.copy(parts.0) }
+                        .accessibilityAddTraits(.isButton)
                     if !parts.1.isEmpty {
                         Text(parts.1).font(.system(size: 19, weight: .medium)).foregroundStyle(Theme.mute)
-                            .textSelection(.enabled)
+                            .contentShape(Rectangle())
+                            .onTapGesture { m.copy(parts.1) }
+                            .accessibilityAddTraits(.isButton)
                     }
                 } else {
                     Text(empty ? L["none"] : L["ready"]).font(.system(size: 32, weight: .black))

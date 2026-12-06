@@ -96,7 +96,7 @@ python3 -m unittest discover -s tools/tests -v   # data tests; must pass before 
 
 2026-12-06 (owner decision, later the same day): China shows exactly 大众点评 · 高德 | 美团外卖 · 淘宝闪购 (饿了么 renamed itself 淘宝闪购; key stays `ele`, copy-only link h5.ele.me). US shows exactly Yelp · Google Maps | DoorDash · Uber Eats. Every other region keeps Google Maps + DoorDash + Uber Eats after its local apps. Tests enforce all of this.
 
-6. Copy name, Edit tags (overrides stored per dish), Never show (hidden list with undo), My dishes (add/edit/delete), History (last 10).
+6. Copy name (button, or tap either name on the ticket to copy that name), Edit tags (overrides stored per dish), Never show (hidden list with undo), My dishes (add/edit/delete), History (last 10).
 
 ## Design
 
