@@ -444,6 +444,8 @@ $('addBtn').onclick=()=>openEd(null);
 $('mineList').onclick=e=>{const b=e.target.closest('[data-ed]'); if(b) openEd(b.dataset.ed);};
 $('hidList').onclick=e=>{const b=e.target.closest('[data-un]'); if(b){S.hidden=S.hidden.filter(x=>x!==b.dataset.un); save(); render();}};
 $('links').addEventListener('click',e=>{const a=e.target.closest('a.lk'); if(!a||!cur) return; const x=A[a.dataset.k]; if(typeof x.only==='function'?x.only(geo.city):x.only) copy(qOf(cur));});
+// Windows app (Tauri): open web links in the default browser instead of a new in-app window.
+if(window.__TAURI__&&window.__TAURI__.opener) document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]'); if(!a) return; e.preventDefault(); window.__TAURI__.opener.openUrl(a.href).catch(()=>{});});
 for(const s of ['locSheet','edSheet']) $(s).addEventListener('click',e=>{if(e.target.id===s) $(s).classList.remove('on');});
 document.addEventListener('keydown',e=>{if(e.key==='Escape') for(const s of ['locSheet','edSheet']) $(s).classList.remove('on');});
 

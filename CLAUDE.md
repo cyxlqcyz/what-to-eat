@@ -1,6 +1,6 @@
 # 吃什么 · What to Eat — project notes for Claude
 
-Personal app (native SwiftUI for macOS, iOS, iPadOS, plus the original one-page web version) by the repo owner, built for someone who moves between China and the US.
+Personal app (native SwiftUI for macOS, iOS, iPadOS; a Windows desktop app; plus the original one-page web version) by the repo owner, built for someone who moves between China and the US.
 It picks a **dish** (not a restaurant), then opens the right map or delivery app for wherever the user is.
 
 - Repo: https://github.com/cyxlqcyz/what-to-eat
@@ -14,6 +14,7 @@ It picks a **dish** (not a restaurant), then opens the right map or delivery app
 | `tools/dishes.py` | Dish list (`RAW` block) + validation + Simplified→Traditional conversion |
 | `tools/dishes.json` | Build output (gitignored) |
 | `apps/WhatToEat.xcodeproj` | Native app, one multiplatform SwiftUI target (iOS 17+, iPadOS, macOS 14+). Folder-synced group: new files in `apps/WhatToEat/` are picked up automatically |
+| `apps/windows/` | Windows app: Tauri 2 shell around `index.html` (`npm run build` copies it to `dist/`). Built only by `.github/workflows/windows.yml` on a `windows-latest` runner |
 | `apps/WhatToEat/dishes.json` | Same dish data, written by `dishes.py`, bundled into the app (tracked in git) |
 | `apps/WhatToEat/*.swift` | `Model` (dish + saved state), `Regions` (region table, link apps, tz/bbox fallback), `Strings` (EN/简/繁 UI text), `AppModel` (logic, CoreLocation + CLGeocoder), `ContentView`/`Sheets`/`Theme` (UI) |
 
@@ -34,6 +35,15 @@ python3 -c "s=open('app.template.html').read().replace('__DATA__',open('dishes.j
 - No third-party network services: region uses CoreLocation → Apple `CLGeocoder` (works in mainland China) → offline bounding boxes → time zone → manual picker. Saved state is UserDefaults key `wte-v1` (same shape as the web localStorage).
 - Fonts are system (SF / PingFang), so it works offline; the web's Archivo/Noto from Google Fonts are not bundled.
 - CLI build check: `xcodebuild -project apps/WhatToEat.xcodeproj -scheme WhatToEat -destination 'platform=macOS' build` (and `'generic/platform=iOS Simulator'`).
+
+## Windows app
+
+- Tauri 2 (WebView2) wrapping the generated `index.html`, so it gets dish edits automatically: rebuild `index.html`, then release.
+- Release: push a tag `win-vX.Y.Z` (bump `version` in `apps/windows/src-tauri/tauri.conf.json` and `package.json` first). The workflow builds the NSIS `setup.exe` (per-user, no admin) + `.msi` and attaches them to a GitHub Release. Manual run from the Actions tab gives the files as a build artifact only.
+- Not code-signed: SmartScreen shows "Windows protected your PC" → More info → Run anyway.
+- Location: `navigator.geolocation` via WebView2 → Windows location service (needs Settings → Privacy → Location on, incl. desktop apps), then the page's own bbox / time-zone / manual fallbacks. Origin is `https://tauri.localhost` (`useHttpsScheme`), so localStorage is separate from any browser copy.
+- External links: the template has a small hook that sends `http(s)` links to the default browser via `window.__TAURI__.opener` (only active inside the app).
+- The owner has only a Mac, so it can't be run locally; the Linux cloud container can't compile it either (no WebKitGTK). CI is the build check.
 
 ## Dish data format (`tools/dishes.py`)
 

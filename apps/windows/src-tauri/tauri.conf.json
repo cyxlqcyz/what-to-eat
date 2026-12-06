@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "What to Eat",
+  "mainBinaryName": "WhatToEat",
+  "version": "1.0.0",
+  "identifier": "com.cyxlqcyz.whattoeat",
+  "build": {
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "吃什么 · What to Eat",
+        "width": 1100,
+        "height": 800,
+        "minWidth": 380,
+        "minHeight": 560,
+        "useHttpsScheme": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "publisher": "cyxlqcyz",
+    "shortDescription": "Pick a dish, then find it nearby",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": { "type": "downloadBootstrapper" },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["English", "SimpChinese", "TradChinese"],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}
