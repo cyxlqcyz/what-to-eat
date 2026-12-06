@@ -51,7 +51,7 @@ python3 -m unittest discover -s tools/tests -v   # data tests; must pass before 
 ## Windows app
 
 - Tauri 2 (WebView2) wrapping the generated `index.html`, so it gets dish edits automatically: rebuild `index.html`, then release.
-- Release: push a tag `win-vX.Y.Z` (bump `version` in `apps/windows/src-tauri/tauri.conf.json` and `package.json` first). The workflow builds the NSIS `setup.exe` (per-user, no admin) + `.msi` and attaches them to a GitHub Release. Manual run from the Actions tab gives the files as a build artifact only.
+- Release: push a tag `win-vX.Y.Z` (bump `version` in `apps/windows/src-tauri/tauri.conf.json` and `package.json` first). The workflow builds the NSIS `setup.exe` (per-user, no admin) + `.msi` + `WhatToEat-portable.exe` (the raw release binary, page embedded; needs WebView2 Runtime) and attaches them to a GitHub Release. Manual run from the Actions tab gives the files as a build artifact only.
 - Not code-signed: SmartScreen shows "Windows protected your PC" → More info → Run anyway.
 - Location: `navigator.geolocation` via WebView2 → Windows location service (needs Settings → Privacy → Location on, incl. desktop apps), then the page's own bbox / time-zone / manual fallbacks. Origin is `https://tauri.localhost` (`useHttpsScheme`), so localStorage is separate from any browser copy.
 - External links: the template has a small hook that sends `http(s)` links to the default browser via `window.__TAURI__.opener` (only active inside the app).
