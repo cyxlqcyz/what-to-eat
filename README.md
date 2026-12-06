@@ -2,7 +2,7 @@
 
 Can't decide what to eat? Tap **Pick** and it prints one dish on an order ticket (点菜小票). Then it opens the right map or delivery app for wherever you are, searching in the right language.
 
-It picks a **dish**, not a restaurant: 247 Chinese, American, Tex-Mex, Japanese, Korean, SE Asian and Western dishes, each with English, 简体 and 繁體 names.
+It picks a **dish**, not a restaurant: 269 Chinese, American, Tex-Mex, Japanese, Korean, SE Asian and Western dishes, each with English, 简体 and 繁體 names.
 
 | | |
 |---|---|
