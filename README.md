@@ -1,28 +1,118 @@
 # 吃什么 · What to Eat
 
-An app for Mac, iPhone and iPad (SwiftUI, in `apps/`), Windows (Tauri, in `apps/windows/`) and a one-page web version (`index.html`) that picks a dish for you, then opens the right map or delivery app for where you are.
+Can't decide what to eat? Tap **Pick** and it prints one dish on an order ticket (点菜小票). Then it opens the right map or delivery app for wherever you are, searching in the right language.
 
-- **247 dishes** at dish level (烤鱼, Buffalo Wings, 小笼包, Brisket…) in English, 简体 and 繁體
-- **Location-aware**: GPS picks your region and language (US, China, Hong Kong, Taiwan, Japan, Korea, UK, Canada, Australia, plus a default for anywhere else); falls back to time zone
-- **Dine-in / Delivery** buttons: Google Maps, Apple Maps, Yelp, DoorDash, Uber Eats in the US; 大众点评, 高德, 美团, 饿了么 in China; and local apps elsewhere
-- **Filters**: meal, spice, cuisine, diet (light, healthy, vegetarian, vegan, high protein, halal-style), price
-- Re-roll, no repeats of your last 6 picks, hide dishes, add your own, edit tags, history. Everything is saved on your phone.
+It picks a **dish**, not a restaurant: 247 Chinese, American, Tex-Mex, Japanese, Korean, SE Asian and Western dishes, each with English, 简体 and 繁體 names.
 
-## Run the app
-1. Open `apps/WhatToEat.xcodeproj` in Xcode.
-2. Signing & Capabilities → pick your team.
-3. Choose My Mac, an iPhone or an iPad, then Run. Allow location when asked.
+| | |
+|---|---|
+| **Apps** | Mac · iPhone / iPad (SwiftUI) · Windows (Tauri) · one-page web build |
+| **Download** | [Releases](https://github.com/cyxlqcyz/what-to-eat/releases) (Mac zip, Windows installer) |
+| **Status** | [![CI](https://github.com/cyxlqcyz/what-to-eat/actions/workflows/ci.yml/badge.svg)](https://github.com/cyxlqcyz/what-to-eat/actions/workflows/ci.yml) |
 
-## Windows
-Download the `setup.exe` from [Releases](https://github.com/cyxlqcyz/what-to-eat/releases) and run it. It isn't code-signed, so Windows SmartScreen warns the first time: **More info → Run anyway**. To publish a new build, push a tag such as `win-v1.0.1`; GitHub Actions builds the installer on Windows and attaches it to the release.
+## What it does
 
-## Edit the dish list
-Dishes live in `tools/dishes.py`. After editing, rebuild (this also refreshes `apps/WhatToEat/dishes.json` for the app):
+- **Knows where you are.** GPS → city and country → region; offline bounding boxes and then your time zone as fallbacks; or pick a city by hand.
+- **Speaks your language.** China → 简体, Hong Kong / Taiwan → 繁體, elsewhere → English. Both names are always shown, with an Auto / 中 / EN switch.
+- **Filters that stick:** meal (breakfast, lunch & dinner, late-night 宵夜), spice, cuisine, diet (vegetarian, vegan, light, healthy, high protein, halal-style) and price. They're saved, so they act as your defaults.
+- **No repeats** of your last 6 picks; "Not this" re-rolls.
+- **Make it yours:** edit any dish's tags, hide dishes you never want, add your own dishes, see your last 10 picks.
+- **Where to get it,** by region:
 
-```
+| Region | Dine-in | Delivery | Searches in |
+|---|---|---|---|
+| US | Google Maps · Apple Maps · Yelp | DoorDash · Uber Eats | English |
+| China | 大众点评 · 高德 · Apple Maps | 美团外卖 · 饿了么 | 简体 |
+| Hong Kong | OpenRice · Google Maps | foodpanda · Keeta | 繁體 |
+| Taiwan | Google Maps · Apple Maps | foodpanda · Uber Eats | 繁體 |
+| Japan | Tabelog · Google Maps | Uber Eats · 出前館 | English |
+| Korea | Naver Map · Google Maps | 배달의민족 · Coupang Eats | English |
+| UK | Google Maps · Apple Maps | Deliveroo · Uber Eats · Just Eat | English |
+| Canada / Australia | Google Maps · Yelp / Apple Maps | DoorDash · Uber Eats | English |
+| Elsewhere | Google Maps · Apple Maps | Uber Eats | English |
+
+Apps that can't take a search keyword (美团, 饿了么, foodpanda and others) copy the dish name so you can paste it.
+
+## Install
+
+**Mac** (macOS 14+, Apple silicon or Intel): download `WhatToEat-macOS-*.zip` from [Releases](https://github.com/cyxlqcyz/what-to-eat/releases), unzip, move to Applications. It isn't notarized yet, so the first time go to System Settings → Privacy & Security → **Open Anyway**.
+
+**Windows** (10 / 11): download the `…_x64-setup.exe` from [Releases](https://github.com/cyxlqcyz/what-to-eat/releases) and run it (per-user, no admin). It isn't code-signed, so SmartScreen says "Windows protected your PC": click **More info → Run anyway**. For location, turn on Settings → Privacy & security → Location, including desktop apps.
+
+**iPhone / iPad**: build from Xcode for now (below). TestFlight comes once the Apple Developer Program membership is active.
+
+## Repository
+
+| Path | What |
+|---|---|
+| `tools/dishes.py` | The dish list (`RAW` block) and the build script |
+| `tools/app.template.html` | Source of the web page; `__DATA__` becomes the dish JSON |
+| `index.html` | **Generated** one-page app (HTML + CSS + JS + data). Don't edit by hand |
+| `apps/WhatToEat/` | SwiftUI app for macOS, iOS, iPadOS (`apps/WhatToEat.xcodeproj`) |
+| `apps/WhatToEat/dishes.json` | **Generated** dish data bundled into the app |
+| `apps/WhatToEatTests/` | Swift unit tests |
+| `apps/windows/` | Windows app: Tauri 2 shell around `index.html` |
+| `tools/tests/` | Dish-data tests (Python) and web smoke test (Playwright) |
+| `.github/workflows/` | CI and release builds |
+
+### Add or change a dish
+
+Each line in `RAW` is `English | 简体 | cuisine | tags | price`:
+
+| Field | Values |
+|---|---|
+| cuisine | `cn` Chinese · `us` American · `mx` Tex-Mex · `jp` Japanese · `kr` Korean · `sea` SE Asian · `west` Western & other |
+| tags | `s` spicy · `l` light 清淡 · `h` healthy · `v` vegetarian · `g` vegan (also needs `v`) · `p` high protein · `m` halal-style · `b` good for breakfast · `B` breakfast only · `n` late-night 宵夜 |
+| price | `1` cheap · `2` normal · `3` treat |
+
+Traditional names are made with OpenCC (`s2tw`) plus a few fixes (面→麵 and others): check them by eye. Diet tags are conservative: if the common version has meat or lard (麻婆豆腐, 鱼香茄子), it isn't vegetarian.
+
+Then rebuild everything (web page, app data) and run the tests:
+
+```sh
 pip install opencc-python-reimplemented
-cd tools && python3 dishes.py
-python3 -c "s=open('app.template.html').read().replace('__DATA__',open('dishes.json').read());open('../index.html','w').write(s)"
+python3 tools/dishes.py                            # writes index.html and apps/WhatToEat/dishes.json
+python3 -m unittest discover -s tools/tests -v     # data checks
 ```
 
-Diet tags are a best guess; recipes vary by restaurant.
+Commit `index.html` and `apps/WhatToEat/dishes.json` with the change. Update the dish count in `CLAUDE.md` too (a test checks it).
+
+### Mac / iPhone / iPad app
+
+Open `apps/WhatToEat.xcodeproj` in Xcode 16 or later, pick My Mac, an iPhone or an iPad, and Run. **⌘U** runs the unit tests. Set your team under Signing & Capabilities to run on a device (`DEVELOPMENT_TEAM` is empty in git).
+
+From the command line:
+
+```sh
+xcodebuild test  -project apps/WhatToEat.xcodeproj -scheme WhatToEat -destination 'platform=macOS'
+xcodebuild build -project apps/WhatToEat.xcodeproj -scheme WhatToEat -destination 'generic/platform=iOS Simulator'
+```
+
+The app uses no third-party services: Core Location → Apple's geocoder (works in mainland China) → offline bounding boxes → time zone → manual picker. Settings are saved in UserDefaults.
+
+### Windows app
+
+`apps/windows/` wraps the generated `index.html` in Tauri 2 (WebView2), so it gets dish changes automatically. It's built on GitHub's Windows runners only (see below). Locally on Windows: `cd apps/windows && npm ci && npm run build`.
+
+## Tests
+
+| Suite | Checks | Run |
+|---|---|---|
+| Dish data (`tools/tests/test_dishes.py`) | Unique English / 简体 / 繁體 names, valid cuisine, tags and price; 繁體 fully converted (麵, not 面); no meat in vegetarian dishes, no egg or dairy in vegan, no pork in halal-style; `index.html` and the app's `dishes.json` match the source; web and app region tables agree | `python3 -m unittest discover -s tools/tests -v` |
+| Web page (`tools/tests/web.test.mjs`) | `index.html` loads offline, picks a real dish, shows the right language and apps for the US, China and Taiwan, filters count and persist | `npm install --prefix tools/tests && npx --prefix tools/tests playwright install chromium && npm test --prefix tools/tests` |
+| Swift (`apps/WhatToEatTests/`) | Region from location and time zone, language rules, search keywords and links per region, every filter, no-repeat picking, history, hiding, editing and saved settings | ⌘U in Xcode, or `xcodebuild test` above |
+
+## GitHub Actions
+
+| Workflow | When | Does |
+|---|---|---|
+| **CI** (`ci.yml`) | Every push and pull request (not docs-only) | Dish-data tests · web smoke test · Swift tests on macOS · iOS Simulator build · universal Mac Release build |
+| **Mac app** (`macos.yml`) | Run it from the Actions tab, or push a tag `mac-vX.Y` | Universal Mac app, ad-hoc signed, zipped. With a version (or tag) it publishes a GitHub Release `mac-vX.Y`; without, the zip is a downloadable build artifact |
+| **Windows app** (`windows.yml`) | Run it from the Actions tab, or push a tag `win-vX.Y.Z` | Windows `setup.exe` + `.msi`. With a tag it publishes a GitHub Release; from the Actions tab the files are a build artifact |
+
+### Releasing
+
+- **Mac:** Actions → **Mac app** → Run workflow → type the version (e.g. `1.1`). It builds, tags `mac-v1.1` and publishes the Release.
+- **Windows:** bump `version` in `apps/windows/src-tauri/tauri.conf.json` and `apps/windows/package.json`, then push a tag: `git tag win-v1.0.1 && git push origin win-v1.0.1`.
+
+The Mac build isn't notarized and the Windows build isn't code-signed, so both show a first-launch warning (see Install). Notarized Mac and TestFlight builds come with the Apple Developer Program.

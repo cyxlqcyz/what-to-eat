@@ -11,22 +11,34 @@ It picks a **dish** (not a restaurant), then opens the right map or delivery app
 |---|---|
 | `index.html` | The whole app: one self-contained page (HTML + CSS + JS + dish data). **Generated, don't hand-edit the data in it.** |
 | `tools/app.template.html` | Source of the page; `__DATA__` is replaced with the dish JSON |
-| `tools/dishes.py` | Dish list (`RAW` block) + validation + Simplified→Traditional conversion |
+| `tools/dishes.py` | Dish list (`RAW` block) + validation + Simplified→Traditional conversion + writes all generated files |
 | `tools/dishes.json` | Build output (gitignored) |
 | `apps/WhatToEat.xcodeproj` | Native app, one multiplatform SwiftUI target (iOS 17+, iPadOS, macOS 14+). Folder-synced group: new files in `apps/WhatToEat/` are picked up automatically |
 | `apps/windows/` | Windows app: Tauri 2 shell around `index.html` (`npm run build` copies it to `dist/`). Built only by `.github/workflows/windows.yml` on a `windows-latest` runner |
 | `apps/WhatToEat/dishes.json` | Same dish data, written by `dishes.py`, bundled into the app (tracked in git) |
+| `apps/WhatToEatTests/` | Swift unit tests (Regions, AppModel) |
+| `tools/tests/` | Dish-data tests (Python) + web smoke test (Playwright) |
+| `README.md` | User-facing overview, install, release steps |
 | `apps/WhatToEat/*.swift` | `Model` (dish + saved state), `Regions` (region table, link apps, tz/bbox fallback), `Strings` (EN/简/繁 UI text), `AppModel` (logic, CoreLocation + CLGeocoder), `ContentView`/`Sheets`/`Theme` (UI) |
 
 ## Rebuild after any change
 
 ```
 pip install opencc-python-reimplemented
-cd tools && python3 dishes.py
-python3 -c "s=open('app.template.html').read().replace('__DATA__',open('dishes.json').read());open('../index.html','w').write(s)"
+python3 tools/dishes.py                          # writes index.html, tools/dishes.json, apps/WhatToEat/dishes.json
+python3 -m unittest discover -s tools/tests -v   # data tests; must pass before pushing
 ```
 
-`dishes.py` writes both `tools/dishes.json` (web) and `apps/WhatToEat/dishes.json` (app), so one edit feeds both. Commit the app copy.
+`dishes.py` feeds the web page, the Windows app (it wraps `index.html`) and the native app from one edit. Commit `index.html` and the app copy of `dishes.json`.
+
+## Tests and CI
+
+- `tools/tests/test_dishes.py` (stdlib unittest): unique EN/简/繁 names, valid fields, 繁體 fully converted (s2tw idempotent, 麵 not 面), diet tags conservative (meat words vs `v`, egg/dairy vs `g`, pork vs `m`, known lard/meat dishes like 麻婆豆腐 not `v`), generated files in sync, the "Current count" line below matches, and the web template's REG/A/CC/PRESETS tables equal `Regions.swift`. When adding a dish trips a word-list false positive (e.g. 希腊 contains 腊), add the phrase to the `*_OK` list.
+- `tools/tests/web.test.mjs`: Playwright smoke test of `index.html` (offline, US/CN/TW). `npm install --prefix tools/tests && npm test --prefix tools/tests`.
+- `apps/WhatToEatTests/` (XCTest, hosted in the app, folder-synced): Regions + AppModel logic. `AppModel(defaults:)` takes a throwaway UserDefaults suite in tests.
+- `.github/workflows/ci.yml`: all three suites + iOS Simulator build + universal Mac Release build, on every push/PR (macos-latest, ad-hoc signing via `CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=`; tests also need `ENABLE_HARDENED_RUNTIME=NO`).
+- `.github/workflows/macos.yml`: Mac zip. Run from the Actions tab with a version (e.g. 1.1) to publish Release `mac-v1.1` (the workflow creates the tag), or empty for an artifact only. Tag pushes `mac-v*` also work. The cloud container can't push tags (proxy 403), so use workflow_dispatch (`gh api -X POST repos/cyxlqcyz/what-to-eat/actions/workflows/macos.yml/dispatches -f ref=main -f inputs[version]=1.1`).
+- Repo is private: macOS runner minutes count 10x against the free quota, so CI skips docs-only pushes.
 
 ## Native app
 
