@@ -242,7 +242,7 @@ Wuhan Hot Dry Noodles|热干面|cn|b
 Spicy Braised Duck Neck|卤鸭脖|cn|s n
 Tomato Hot Pot|番茄火锅|cn|l
 Spiced Braised Beef|酱牛肉|cn|p
-Beijing Barbecue|北京烤肉|cn|n p
+Griddle Barbecue|炙子烤肉|cn|n p
 Braised Pork Knuckle|酱肘子|cn|p
 Fried Dough Twists|麻花|cn|
 Dragon Beard Noodles|龙须面|cn|l
@@ -257,10 +257,10 @@ Sesame Cake|麻饼|cn|
 Shaobing|烧饼|cn|b
 Zongzi|粽子|cn|b
 Buddha Jumps Over the Wall|佛跳墙|cn|p
-Dezhou Braised Chicken|德州扒鸡|cn|p
+Braised Whole Chicken|扒鸡|cn|p
 Hu La Tang|胡辣汤|cn|s b
 Soup-Filled Buns|灌汤包|cn|b
-Zhongning Haozi Noodles|中宁蒿子面|cn|
+Haozi Noodles|蒿子面|cn|
 Hand-Grabbed Mutton|手抓羊肉|cn|m p
 Nang Flatbread|馕|cn|b m
 Texas Hot Links|德州烟熏香肠|us|p
