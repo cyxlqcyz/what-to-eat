@@ -37,8 +37,14 @@ final class AppModel: NSObject, ObservableObject {
     private static let key = "wte-v1"
     private static let gpsMaxAge: TimeInterval = 6 * 3600
 
-    override init() {
-        if let data = UserDefaults.standard.data(forKey: Self.key),
+    private let defaults: UserDefaults
+
+    override convenience init() { self.init(defaults: .standard) }
+
+    /// `defaults` is injectable so tests can use a throwaway suite.
+    init(defaults: UserDefaults) {
+        self.defaults = defaults
+        if let data = defaults.data(forKey: Self.key),
            let saved = try? JSONDecoder().decode(Settings.self, from: data) {
             s = saved
         } else {
@@ -49,7 +55,7 @@ final class AppModel: NSObject, ObservableObject {
     }
 
     private func save() {
-        if let data = try? JSONEncoder().encode(s) { UserDefaults.standard.set(data, forKey: Self.key) }
+        if let data = try? JSONEncoder().encode(s) { defaults.set(data, forKey: Self.key) }
     }
 
     // MARK: Location

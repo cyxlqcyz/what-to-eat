@@ -1,0 +1,11 @@
+{
+  "name": "what-to-eat-web-tests",
+  "private": true,
+  "description": "Smoke test for the generated index.html (web + Windows app). Run: npm test --prefix tools/tests",
+  "scripts": {
+    "test": "node --test web.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0"
+  }
+}

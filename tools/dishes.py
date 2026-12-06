@@ -251,27 +251,72 @@ Bulgogi|韩式烤牛肉|kr|p|2
 Samgyetang|参鸡汤|kr|l h p|2
 """
 import json
-from opencc import OpenCC
-cc = OpenCC('s2tw')
-out = []
-for line in RAW.strip().splitlines():
-    en, zh, cu, tg, pr = [x.strip() for x in line.split('|')]
-    tags = tg.replace(' ', '')
-    assert set(tags) <= set('bBnslhvgpm'), line
-    assert cu in {'cn','us','mx','jp','kr','sea','west'}, line
-    if 'g' in tags: assert 'v' in tags, line
-    t = cc.convert(zh)
-    for a,b in [('面','麵'),('幹炒','乾炒'),('總彙','總匯'),('蝦卷','蝦捲'),('子卷','子捲')]: t=t.replace(a,b)
-    out.append([en, zh, t, cu, tags, int(pr)])
-ens = [d[0] for d in out]
-assert len(ens) == len(set(ens)), 'dup'
-zs=[d[1] for d in out]; assert len(zs)==len(set(zs)), [z for z in zs if zs.count(z)>1]
-print(len(out))
-from collections import Counter
-print(Counter(d[3] for d in out))
-print({t: sum(t in d[4] for d in out) for t in 'bBnslhvgpm'})
-open('dishes.json','w').write(json.dumps(out, ensure_ascii=False, separators=(',',':')))
-# Same data for the native app (bundled resource, tracked in git)
 import os
-app = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'apps', 'WhatToEat', 'dishes.json')
-open(app,'w').write(json.dumps(out, ensure_ascii=False, separators=(',',':')))
+from collections import Counter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+WEB_JSON = os.path.join(HERE, 'dishes.json')
+APP_JSON = os.path.join(ROOT, 'apps', 'WhatToEat', 'dishes.json')
+TEMPLATE = os.path.join(HERE, 'app.template.html')
+INDEX = os.path.join(ROOT, 'index.html')
+
+CUISINES = ('cn', 'us', 'mx', 'jp', 'kr', 'sea', 'west')
+TAGS = 'bBnslhvgpm'
+# OpenCC s2tw misses these food words; applied after conversion.
+TRAD_FIXES = [('面', '麵'), ('幹炒', '乾炒'), ('總彙', '總匯'), ('蝦卷', '蝦捲'), ('子卷', '子捲')]
+
+
+def to_trad(zh, cc=None):
+    if cc is None:
+        from opencc import OpenCC
+        cc = OpenCC('s2tw')
+    t = cc.convert(zh)
+    for a, b in TRAD_FIXES:
+        t = t.replace(a, b)
+    return t
+
+
+def build():
+    """Parse RAW into rows [English, 简体, 繁體, cuisine, tags, price], validating as we go."""
+    from opencc import OpenCC
+    cc = OpenCC('s2tw')
+    out = []
+    for line in RAW.strip().splitlines():
+        en, zh, cu, tg, pr = [x.strip() for x in line.split('|')]
+        tags = tg.replace(' ', '')
+        assert set(tags) <= set(TAGS), line
+        assert cu in CUISINES, line
+        if 'g' in tags: assert 'v' in tags, line
+        out.append([en, zh, to_trad(zh, cc), cu, tags, int(pr)])
+    ens = [d[0] for d in out]
+    assert len(ens) == len(set(ens)), 'dup'
+    zs = [d[1] for d in out]; assert len(zs) == len(set(zs)), [z for z in zs if zs.count(z) > 1]
+    return out
+
+
+def to_json(rows):
+    return json.dumps(rows, ensure_ascii=False, separators=(',', ':'))
+
+
+def render_index(rows):
+    """The one-page web app (also the Windows app): template with the dish JSON filled in."""
+    with open(TEMPLATE, encoding='utf-8') as f:
+        return f.read().replace('__DATA__', to_json(rows))
+
+
+def main():
+    out = build()
+    print(len(out))
+    print(Counter(d[3] for d in out))
+    print({t: sum(t in d[4] for d in out) for t in TAGS})
+    data = to_json(out)
+    open(WEB_JSON, 'w', encoding='utf-8').write(data)
+    # Same data for the native app (bundled resource, tracked in git)
+    open(APP_JSON, 'w', encoding='utf-8').write(data)
+    # The web page / Windows app
+    open(INDEX, 'w', encoding='utf-8').write(render_index(out))
+
+
+if __name__ == '__main__':
+    main()

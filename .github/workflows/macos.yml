@@ -1,0 +1,77 @@
+name: Mac app
+
+# Builds the Mac app (universal, ad-hoc signed, not notarized) as a zip.
+#  - Actions tab → "Mac app" → Run workflow: leave version empty for a test build
+#    (download it from the run's artifacts), or type a version like 1.1 to also
+#    publish a GitHub Release tagged mac-v1.1.
+#  - Or push a tag mac-vX.Y from your Mac.
+on:
+  push:
+    tags: ["mac-v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version for a GitHub Release (e.g. 1.1). Empty = build only."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Work out the version
+        id: v
+        env:
+          INPUT: ${{ inputs.version }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/mac-v* ]]; then V="${GITHUB_REF#refs/tags/mac-v}"; REL=1
+          elif [[ -n "$INPUT" ]]; then V="${INPUT#v}"; REL=1
+          else V="$(grep -m1 'MARKETING_VERSION' apps/WhatToEat.xcodeproj/project.pbxproj | sed -E 's/.*= ([^;]+);/\1/')-${GITHUB_SHA::7}"; REL=0
+          fi
+          [[ "$V" =~ ^[0-9A-Za-z.+-]+$ ]] || { echo "Bad version: $V"; exit 1; }
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "release=$REL" >> "$GITHUB_OUTPUT"
+          echo "Version $V (release: $REL)"
+
+      - name: Build (Release, arm64 + x86_64, ad-hoc signed)
+        env:
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          xcodebuild -version
+          # Marketing version only for real releases; build-only runs keep the project's.
+          VER_ARG=""
+          if [[ "${{ steps.v.outputs.release }}" == 1 ]]; then VER_ARG="MARKETING_VERSION=$V"; fi
+          xcodebuild build -project apps/WhatToEat.xcodeproj -scheme WhatToEat -configuration Release \
+            -destination 'generic/platform=macOS' -derivedDataPath build \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} $VER_ARG > build.log 2>&1 || { tail -120 build.log; exit 1; }
+          APP=build/Build/Products/Release/WhatToEat.app
+          lipo -info $APP/Contents/MacOS/WhatToEat
+          codesign -dv $APP 2>&1 | head -5
+          mkdir -p out
+          ditto -c -k --keepParent $APP "out/WhatToEat-macOS-$V.zip"
+          ls -l out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WhatToEat-macOS-${{ steps.v.outputs.version }}
+          path: out/*.zip
+
+      - name: Publish GitHub Release
+        if: steps.v.outputs.release == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          TAG="mac-v$V"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            # Creates the tag on this commit when it doesn't exist yet.
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "What to Eat for Mac $V" --notes-file apps/RELEASE_NOTES_MAC.md
+          fi
+          gh release upload "$TAG" out/*.zip --clobber
