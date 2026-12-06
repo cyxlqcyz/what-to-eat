@@ -6,7 +6,8 @@ It picks a **dish**, not a restaurant: 247 Chinese, American, Tex-Mex, Japanese,
 
 | | |
 |---|---|
-| **Apps** | Mac · iPhone / iPad (SwiftUI) · Windows (Tauri) · one-page web build |
+| **Try it** | **[cyxlqcyz.github.io/what-to-eat](https://cyxlqcyz.github.io/what-to-eat/)**: the web version, nothing to install |
+| **Apps** | Mac · iPhone / iPad (SwiftUI) · Windows (Tauri) · web page |
 | **Download** | [Releases](https://github.com/cyxlqcyz/what-to-eat/releases) (Mac zip, Windows exe) |
 | **Status** | [![CI](https://github.com/cyxlqcyz/what-to-eat/actions/workflows/ci.yml/badge.svg)](https://github.com/cyxlqcyz/what-to-eat/actions/workflows/ci.yml) |
 

@@ -3,7 +3,8 @@
 Personal app (native SwiftUI for macOS, iOS, iPadOS; a Windows desktop app; plus the original one-page web version) by the repo owner, built for someone who moves between China and the US.
 It picks a **dish** (not a restaurant), then opens the right map or delivery app for wherever the user is.
 
-- Repo: https://github.com/cyxlqcyz/what-to-eat
+- Repo: https://github.com/cyxlqcyz/what-to-eat (public)
+- Live web version: https://cyxlqcyz.github.io/what-to-eat/ (GitHub Pages, main / root, serves `index.html`)
 
 ## Files
 
@@ -103,7 +104,7 @@ Order-ticket idea (点菜小票): chili-red field, white scalloped paper ticket 
 
 ## Open items
 
-- 2026-12: the owner dropped web hosting. The native app is the main target; `index.html` stays as a local/preview build.
+- 2026-12-06: repo went public and GitHub Pages is on (main / root), so `index.html` is live at the URL above; every push to main that rebuilds it updates the site. The native apps are still the main target.
 - Distribution: enroll in the Apple Developer Program, set the team, then Archive → TestFlight for iPhone/iPad; Mac can run locally or via TestFlight for macOS.
 - Meituan / Ele.me links can't carry a search keyword, so they copy the dish name instead.
 
