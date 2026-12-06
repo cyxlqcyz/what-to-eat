@@ -38,7 +38,7 @@ python3 -m unittest discover -s tools/tests -v   # data tests; must pass before 
 - `apps/WhatToEatTests/` (XCTest, hosted in the app, folder-synced): Regions + AppModel logic. `AppModel(defaults:)` takes a throwaway UserDefaults suite in tests.
 - `.github/workflows/ci.yml`: all three suites + iOS Simulator build + universal Mac Release build, on every push/PR (macos-latest, ad-hoc signing via `CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=`; tests also need `ENABLE_HARDENED_RUNTIME=NO`).
 - `.github/workflows/macos.yml`: Mac zip. Run from the Actions tab with a version (e.g. 1.1) to publish Release `mac-v1.1` (the workflow creates the tag), or empty for an artifact only. Tag pushes `mac-v*` also work. The cloud container can't push tags (proxy 403), so use workflow_dispatch (`gh api -X POST repos/cyxlqcyz/what-to-eat/actions/workflows/macos.yml/dispatches -f ref=main -f inputs[version]=1.1`).
-- `.github/workflows/release.yml`: the normal release. Dispatch with version X.Y → checks Mac MARKETING_VERSION == X.Y and Windows version == X.Y.0, calls macos.yml + windows.yml (workflow_call) and publishes one Release `vX.Y` (tag made server-side) with Mac zip, setup.exe, .msi, portable exe. v1.1 (2026-12-06) was the first.
+- `.github/workflows/release.yml`: the normal release. Dispatch with version X.Y → checks Mac MARKETING_VERSION == X.Y and Windows version == X.Y.0, calls macos.yml + windows.yml (workflow_call) and publishes one Release `vX.Y` (tag made server-side) with Mac zip, setup.exe, .msi, portable exe. Releases before v1.3 were deleted on 2026-12-06 when history was rewritten for going public; v1.3 is the oldest.
 - CI skips docs-only pushes (macOS runners are slow; minutes are free once the repo is public).
 
 ## Native app
