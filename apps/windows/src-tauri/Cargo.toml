@@ -1,6 +1,6 @@
 [package]
 name = "what-to-eat"
-version = "1.7.0"
+version = "1.6.1"
 description = "吃什么 · What to Eat"
 edition = "2021"
 

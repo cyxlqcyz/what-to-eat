@@ -44,7 +44,7 @@ Apps that can't take a search keyword (美团, 淘宝闪购, foodpanda and other
 
 **Windows** (10 / 11): download `WhatToEat-portable.exe` from [Releases](https://github.com/cyxlqcyz/what-to-eat/releases) and double-click it. There's no installer; keep it anywhere (Desktop, a USB stick). It isn't code-signed, so SmartScreen says "Windows protected your PC": click **More info → Run anyway**. For location, turn on Settings → Privacy & security → Location, including desktop apps. It needs the Microsoft Edge WebView2 Runtime, which Windows 11 and up-to-date Windows 10 already have; if it doesn't open, install the runtime from [Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/). Your filters and history are kept in `%LOCALAPPDATA%\com.cyxlqcyz.whattoeat`, not next to the exe.
 
-**iPhone / iPad**: build from Xcode for now (below). TestFlight comes once the Apple Developer Program membership is active.
+**iPhone / iPad**: no App Store or TestFlight build yet; build it from Xcode (below).
 
 ## Repository
 
@@ -58,7 +58,7 @@ Apps that can't take a search keyword (美团, 淘宝闪购, foodpanda and other
 | `apps/WhatToEatTests/` | Swift unit tests |
 | `apps/windows/` | Windows app: Tauri 2 shell around `index.html` |
 | `tools/tests/` | Dish-data tests (Python) and web smoke test (Playwright) |
-| `.github/workflows/` | CI and release builds |
+| `.github/workflows/` | CI and release builds (GitHub Actions) |
 
 ### Add or change a dish
 
@@ -79,7 +79,7 @@ python3 tools/dishes.py                            # writes index.html and apps/
 python3 -m unittest discover -s tools/tests -v     # data checks
 ```
 
-Commit `index.html` and `apps/WhatToEat/dishes.json` with the change. Update the dish count in `CLAUDE.md` too (a test checks it).
+Commit `index.html` and `apps/WhatToEat/dishes.json` with the change, and update the dish count in `CLAUDE.md` (a test checks it).
 
 ### Mac / iPhone / iPad app
 
@@ -96,7 +96,7 @@ The app uses no third-party services: Core Location → Apple's geocoder (works 
 
 ### Windows app
 
-`apps/windows/` wraps the generated `index.html` in Tauri 2 (WebView2), so it gets dish changes automatically. It's built on GitHub's Windows runners only (see below). Locally on Windows: `cd apps/windows && npm ci && npm run build`.
+`apps/windows/` wraps the generated `index.html` in Tauri 2 (WebView2), so it gets dish changes automatically. To build it on Windows: `cd apps/windows && npm ci && npm run build`.
 
 ## Tests
 
@@ -106,23 +106,13 @@ The app uses no third-party services: Core Location → Apple's geocoder (works 
 | Web page (`tools/tests/web.test.mjs`) | `index.html` loads offline, picks a real dish, shows the right language and apps for the US, China and Taiwan, filters count and persist | `npm install --prefix tools/tests && npx --prefix tools/tests playwright install chromium && npm test --prefix tools/tests` |
 | Swift (`apps/WhatToEatTests/`) | Region from location and time zone, language rules, search keywords and links per region, every filter, no-repeat picking, history, hiding, editing and saved settings | ⌘U in Xcode, or `xcodebuild test` above |
 
-## GitHub Actions
+## CI and releases
 
-| Workflow | When | Does |
-|---|---|---|
-| **CI** (`ci.yml`) | Every push and pull request (not docs-only) | Dish-data tests · web smoke test · Swift tests on macOS · iOS Simulator build · universal Mac Release build |
-| **Mac app** (`macos.yml`) | Run it from the Actions tab, or push a tag `mac-vX.Y` | Universal Mac app, ad-hoc signed, zipped. With a version (or tag) it publishes a GitHub Release `mac-vX.Y`; without, the zip is a downloadable build artifact |
-| **Release** (`release.yml`) | Run it from the Actions tab with a version (e.g. `1.2`) | Builds both apps and publishes one GitHub Release `v1.2` with the Mac zip and `WhatToEat-portable.exe` |
-| **Windows app** (`windows.yml`) | Run it from the Actions tab, or push a tag `win-vX.Y.Z` | `WhatToEat-portable.exe`. With a tag it publishes a GitHub Release; from the Actions tab the files are a build artifact |
+Every push and pull request runs the dish-data tests, the web smoke test, the Swift tests, an iOS Simulator build and a universal Mac build ([`ci.yml`](.github/workflows/ci.yml)). Releases are built by GitHub Actions too; each one has the Mac zip and `WhatToEat-portable.exe`.
 
-### Releasing
+Versions are **X.Y.Z**: fixes and non-functional changes (CI, docs, dependencies) bump Z, new or changed features bump Y, and X is kept for big breaking changes.
 
-1. Bump the version everywhere: `MARKETING_VERSION` in the Xcode project, and `version` (as `X.Y.0`) in `apps/windows/package.json`, `apps/windows/src-tauri/tauri.conf.json` and `apps/windows/src-tauri/Cargo.toml`. Push.
-2. Actions → **Release** → Run workflow → type the version (e.g. `1.2`). It checks the versions match, builds Mac and Windows, and publishes Release `v1.2` with all the files.
-
-Single-platform builds still work: **Mac app** with a version publishes `mac-vX.Y`; a `win-vX.Y.Z` tag publishes a Windows-only release.
-
-The Mac build isn't notarized and the Windows build isn't code-signed, so both show a first-launch warning (see Install). Notarized Mac and TestFlight builds come with the Apple Developer Program.
+The Mac build isn't notarized and the Windows build isn't code-signed, so both show a first-launch warning (see Install).
 
 ## Privacy
 
