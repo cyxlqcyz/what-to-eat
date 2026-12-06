@@ -27,7 +27,7 @@ Wontons|馄饨|cn|b n l
 Jianbing|煎饼果子|cn|B
 Congee|粥|cn|b n l h
 Soy Milk & Youtiao|豆浆油条|cn|B v g
-Scallion Pancake|葱油饼|cn|b v
+Scallion Pancake|葱油饼|cn|b
 Dim Sum|广式早茶|cn|b
 Rice Noodle Rolls|肠粉|cn|b l
 Char Siu Rice|叉烧饭|cn|
@@ -53,7 +53,7 @@ Beef & Broccoli|西兰花炒牛肉|cn|h p
 Luosifen|螺蛳粉|cn|s n
 Guilin Rice Noodles|桂林米粉|cn|s
 Crossing-the-Bridge Noodles|过桥米线|cn|l
-Hainanese Chicken Rice|海南鸡饭|cn|l h p
+Hainanese Chicken Rice|海南鸡饭|sea|l h p
 Braised Beef Noodles|红烧牛肉面|cn|p
 Braised Pork Rice|卤肉饭|cn|
 Hairy Crab|大闸蟹|cn|l p
@@ -80,11 +80,11 @@ Nashville Hot Chicken|纳什维尔辣炸鸡|us|s
 Chicken Tenders|炸鸡柳|us|n
 Mac & Cheese|芝士通心粉|us|v
 Chicken-Fried Steak|乡村炸牛排|us|
-Philly Cheesesteak|费城芝士牛肉堡|us|
+Philly Cheesesteak|费城芝士牛肉三明治|us|
 Hot Dog|热狗|us|n
 Ribeye Steak|肋眼牛排|us|p
 Pancakes|美式松饼|us|B v
-Biscuits & Gravy|饼干配肉汁|us|B
+Biscuits & Gravy|美式司康配肉汁|us|B
 Chicken & Waffles|炸鸡配华夫饼|us|b
 Bagel & Lox|三文鱼贝果|us|B
 Kolaches|捷克馅饼|us|B
@@ -111,7 +111,7 @@ Breakfast Tacos|早餐塔可|mx|B
 Cheese Enchiladas|芝士恩奇拉达|mx|v
 Queso & Chips|芝士酱玉米片|mx|n v
 Burrito|墨西哥卷饼|mx|n
-Bean & Rice Burrito|豆子米饭卷饼|mx|v
+Bean & Rice Burrito|豆子米饭卷饼|mx|
 Cheese Quesadilla|墨西哥芝士薄饼|mx|n v
 Burrito Bowl|墨西哥饭碗|mx|h p
 Carne Asada|墨西哥烤牛排|mx|p
@@ -140,8 +140,8 @@ Naengmyeon|韩式冷面|kr|l
 Pho|越南河粉|sea|b n l h
 Banh Mi|越南法棍三明治|sea|b
 Viet-Cajun Crawfish|越式卡津小龙虾|sea|s
-Vermicelli Bowl|越南米线拌|sea|l h
-Fresh Spring Rolls|越南春卷|sea|l h
+Vermicelli Bowl|越南拌米粉|sea|l h
+Fresh Spring Rolls|越南鲜春卷|sea|l h
 Pad Thai|泰式炒河粉|sea|
 Tom Yum Soup|冬阴功汤|sea|s l
 Green Curry|泰式绿咖喱|sea|s
@@ -154,7 +154,7 @@ Spaghetti Bolognese|肉酱意面|west|
 Carbonara|培根蛋酱意面|west|
 Margherita Pizza|玛格丽特披萨|west|v
 Lasagna|意式千层面|west|
-Mushroom Risotto|蘑菇烩饭|west|v
+Mushroom Risotto|蘑菇烩饭|west|
 Pasta Primavera|时蔬意面|west|l v
 Fish & Chips|炸鱼薯条|west|
 Greek Salad|希腊沙拉|west|l h v
@@ -163,7 +163,7 @@ Lamb Kebab Plate|烤羊肉卡巴布|west|m p
 Falafel Wrap|鹰嘴豆丸子卷|west|h v g
 Hummus Plate|鹰嘴豆泥拼盘|west|l h v g
 Butter Chicken|印度黄油鸡|west|
-Chana Masala|印度咖喱鹰嘴豆|west|s v g
+Chana Masala|印度咖喱鹰嘴豆|west|s v
 Chongqing Spicy Chicken|辣子鸡|cn|s p
 Fuqi Feipian|夫妻肺片|cn|s p
 Maoxuewang|毛血旺|cn|s
@@ -185,14 +185,14 @@ Cured Pork with Garlic Sprouts|蒜苗炒腊肉|cn|s
 Shrimp Dumplings|虾饺|cn|b l
 Siu Mai|烧卖|cn|b
 Char Siu Bao|叉烧包|cn|b
-Egg Tarts|蛋挞|cn|b v
+Egg Tarts|蛋挞|cn|b
 Salt & Pepper Shrimp|椒盐虾|cn|p
 Crispy Roast Pork|脆皮烧肉|cn|p
 Soy Sauce Chicken|豉油鸡|cn|p
 Beef Brisket Noodles|牛腩面|cn|p
 Cantonese Slow-Cooked Soup|广式老火汤|cn|l h
 Steamed Ribs with Black Bean|豉汁蒸排骨|cn|b
-Pineapple Bun & Milk Tea|菠萝包配奶茶|cn|B v
+Pineapple Bun & Milk Tea|菠萝包配奶茶|cn|B
 Baked Pork Chop Rice|焗猪扒饭|cn|
 Typhoon Shelter Crab|避风塘炒蟹|cn|s p
 Braised Lion's Head Meatballs|红烧狮子头|cn|
@@ -242,12 +242,12 @@ Wuhan Hot Dry Noodles|热干面|cn|b
 Spicy Braised Duck Neck|卤鸭脖|cn|s n
 Tomato Hot Pot|番茄火锅|cn|l
 Spiced Braised Beef|酱牛肉|cn|p
-Griddle Barbecue|烤肉|cn|n p
+Beijing Barbecue|北京烤肉|cn|n p
 Braised Pork Knuckle|酱肘子|cn|p
 Fried Dough Twists|麻花|cn|
-Dragon Whisker Noodles|龙须面|cn|l
+Dragon Beard Noodles|龙须面|cn|l
 Minjian Noodles|抿尖面|cn|
-Cat's Ear Pasta|猫耳朵|cn|
+Cat's Ear Noodles|猫耳朵|cn|
 Taigu Cake|太谷饼|cn|b
 Mooncake|月饼|cn|
 Soy-Braised Pork|酱肉|cn|p
@@ -257,11 +257,11 @@ Sesame Cake|麻饼|cn|
 Shaobing|烧饼|cn|b
 Zongzi|粽子|cn|b
 Buddha Jumps Over the Wall|佛跳墙|cn|p
-Braised Whole Chicken|扒鸡|cn|p
+Dezhou Braised Chicken|德州扒鸡|cn|p
 Hu La Tang|胡辣汤|cn|s b
 Soup-Filled Buns|灌汤包|cn|b
-Haozi Noodles|蒿子面|cn|
-Hand-Held Mutton|手抓羊肉|cn|m p
+Zhongning Haozi Noodles|中宁蒿子面|cn|
+Hand-Grabbed Mutton|手抓羊肉|cn|m p
 Nang Flatbread|馕|cn|b m
 Texas Hot Links|德州烟熏香肠|us|p
 Breakfast Burrito|早餐卷饼|mx|B

@@ -52,7 +52,8 @@ PORK = ['猪', '叉烧', '培根', '火腿', '腊肠', 'pork', 'bacon', 'ham', '
         'pepperoni', 'tonkotsu']
 
 # Common versions use meat or lard, so they must stay untagged (see CLAUDE.md).
-KNOWN_NOT_VEG = ['麻婆豆腐', '鱼香茄子', '干煸四季豆', '家常豆腐', '麻辣香锅']
+KNOWN_NOT_VEG = ['麻婆豆腐', '鱼香茄子', '干煸四季豆', '家常豆腐', '麻辣香锅',
+                 '葱油饼', '蛋挞', '菠萝包配奶茶', '豆子米饭卷饼', '蘑菇烩饭']
 
 
 def has_word(name, words):
