@@ -46,6 +46,7 @@ button{cursor:pointer}
 .dish{flex:1;display:flex;flex-direction:column;justify-content:center;padding:22px 0 14px}
 .d1{font:900 clamp(40px,11vw,64px)/1.05 "Noto Sans SC","Archivo",sans-serif;margin:0;text-wrap:balance;overflow-wrap:anywhere}
 .d2{font-size:19px;color:var(--mute);margin-top:8px;font-weight:500}
+.has .d1,.has .d2{cursor:copy}
 .ready .d1{font-size:clamp(28px,7vw,40px);color:#b9aea3}
 .tags{display:flex;flex-wrap:wrap;gap:6px;border-top:2px dashed #d8cfc4;padding-top:12px;min-height:44px}
 .tag{font-size:13px;font-weight:700;padding:3px 9px;border-radius:4px;background:#f3ece2;white-space:nowrap}
@@ -323,7 +324,7 @@ function renderTicket(empty){
   $('tNo').textContent='No. '+String(S.no||0).padStart(4,'0');
   $('tMode').textContent=(S.mode==='dine'?l.dine:l.deliv)+' · '+cityLabel();
   $('tTime').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-  tk.classList.toggle('ready',!cur);
+  tk.classList.toggle('ready',!cur); tk.classList.toggle('has',!!cur);
   if(!cur){
     $('d1').textContent=empty?l.none:l.ready; $('d2').textContent=empty?l.noneSub:l.readySub; $('tags').innerHTML='';
   } else {
@@ -429,6 +430,8 @@ $('edDel').onclick=()=>{S.mine=S.mine.filter(x=>'m:'+x.k!==edId); if(cur&&cur.id
 /* actions */
 $('pickBtn').onclick=pick; $('againBtn').onclick=pick;
 $('copyBtn').onclick=()=>cur&&copy(qOf(cur));
+/* tap a dish name to copy it, in the language shown */
+for(const id of ['d1','d2']) $(id).onclick=()=>{const t=$(id).textContent.trim(); if(cur&&!rolling&&t) copy(t);};
 $('editBtn').onclick=()=>cur&&openEd(cur.id);
 $('hideBtn').onclick=()=>{if(!cur) return; S.hidden=S.hidden.concat(cur.id); cur=null; save(); render(); toast(L().hiddenT);};
 $('resetBtn').onclick=()=>{S.meal='any';S.spice='any';S.cui=[];S.diet=[]; save(); render();};

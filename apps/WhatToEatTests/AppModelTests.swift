@@ -229,6 +229,12 @@ final class AppModelTests: XCTestCase {
         XCTAssertTrue(m.pool.contains { $0.id == id })
     }
 
+    func testCopyingANameShowsCopied() {
+        m.setLocation("Shanghai")
+        m.copy("麻婆豆腐")
+        XCTAssertEqual(m.toast, "已复制 · 麻婆豆腐")
+    }
+
     // MARK: Editing
 
     func testEditBuiltInStoresOverride() {
