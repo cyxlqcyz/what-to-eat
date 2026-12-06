@@ -22,8 +22,8 @@ jobs:
     name: Dish data
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install opencc-python-reimplemented
@@ -34,8 +34,8 @@ jobs:
     name: Web page smoke test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
       - run: npm install --prefix tools/tests
@@ -51,7 +51,7 @@ jobs:
       # No team in git and no certificates on the runner: sign ad hoc ("-").
       SIGN: CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: xcodebuild -version
       - name: Unit tests (macOS)
         run: |
