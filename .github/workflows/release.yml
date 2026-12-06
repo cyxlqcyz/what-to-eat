@@ -1,14 +1,17 @@
 name: Release
 
 # One GitHub Release with the Mac and Windows apps.
-# Actions tab → "Release" → Run workflow → version (e.g. 1.1).
-# Before running, set the Windows version to match (X.Y.0) in apps/windows/package.json
-# and apps/windows/src-tauri/tauri.conf.json, and MARKETING_VERSION in the Xcode project.
+# Actions tab → "Release" → Run workflow → version X.Y.Z (e.g. 1.6.1).
+# Versioning: X.Y.Z. Fixes and non-functional changes (CI, docs, dependencies) bump Z;
+# new or changed features bump Y (Z back to 0); X is for big breaking changes.
+# Before running, set the same X.Y.Z as MARKETING_VERSION in the Xcode project and as
+# version in apps/windows/package.json, package-lock.json, src-tauri/tauri.conf.json,
+# src-tauri/Cargo.toml and Cargo.lock.
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version, e.g. 1.1 (the release is tagged v1.1)"
+        description: "Version X.Y.Z, e.g. 1.6.1 (the release is tagged v1.6.1)"
         required: true
 
 permissions:
@@ -27,11 +30,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V="${INPUT#v}"
-          [[ "$V" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]] || { echo "Bad version: $INPUT"; exit 1; }
+          [[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Version must be X.Y.Z, got: $INPUT"; exit 1; }
           WIN=$(node -p "require('./apps/windows/src-tauri/tauri.conf.json').version")
           MAC=$(grep -m1 'MARKETING_VERSION' apps/WhatToEat.xcodeproj/project.pbxproj | sed -E 's/.*= ([^;]+);/\1/')
           echo "Release $V · Windows $WIN · Mac $MAC"
-          [[ "$WIN" == "$V" || "$WIN" == "$V.0" ]] || { echo "Windows version is $WIN; bump it to match $V first"; exit 1; }
+          [[ "$WIN" == "$V" ]] || { echo "Windows version is $WIN; bump it to $V first"; exit 1; }
           [[ "$MAC" == "$V" ]] || { echo "Mac MARKETING_VERSION is $MAC; bump it to $V first"; exit 1; }
           if gh release view "v$V" >/dev/null 2>&1; then echo "Release v$V already exists"; exit 1; fi
           echo "version=$V" >> "$GITHUB_OUTPUT"

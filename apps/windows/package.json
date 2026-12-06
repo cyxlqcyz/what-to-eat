@@ -1,7 +1,7 @@
 {
   "name": "what-to-eat-windows",
   "private": true,
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "吃什么 · What to Eat for Windows: a Tauri shell around the one-page web build (../../index.html)",
   "scripts": {
     "web": "node -e \"const f=require('fs');f.mkdirSync('dist',{recursive:true});f.copyFileSync('../../index.html','dist/index.html')\"",

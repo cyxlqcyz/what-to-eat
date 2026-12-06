@@ -2,16 +2,16 @@ name: Mac app
 
 # Builds the Mac app (universal, ad-hoc signed, not notarized) as a zip.
 #  - Actions tab → "Mac app" → Run workflow: leave version empty for a test build
-#    (download it from the run's artifacts), or type a version like 1.1 to also
-#    publish a GitHub Release tagged mac-v1.1.
-#  - Or push a tag mac-vX.Y from your Mac.
+#    (download it from the run's artifacts), or type a version like 1.6.1 to also
+#    publish a GitHub Release tagged mac-v1.6.1.
+#  - Or push a tag mac-vX.Y.Z from your Mac.
 on:
   push:
     tags: ["mac-v*"]
   workflow_dispatch:
     inputs:
       version:
-        description: "Version for a GitHub Release (e.g. 1.1). Empty = build only."
+        description: "Version for a GitHub Release (X.Y.Z, e.g. 1.6.1). Empty = build only."
         required: false
         default: ""
   # Called by release.yml for a combined Mac + Windows release (publish: false; release.yml publishes).
