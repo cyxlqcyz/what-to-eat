@@ -195,7 +195,7 @@ struct TicketView: View {
     /// Opt.id is the style: "cu" cuisine, "hot", or a plain tag key.
     private func tags(_ d: Dish) -> [Opt] {
         let L = m.L
-        var out = [Opt(id: "cu", label: L.cu[d.c] ?? d.c), Opt(id: "price", label: String(repeating: m.region.cur, count: d.p))]
+        var out = [Opt(id: "cu", label: L.cu[d.c] ?? d.c)]
         if d.has("s") { out.append(Opt(id: "hot", label: L.tg["s"] ?? "")) }
         for k in ["l", "h", "v", "g", "p", "m"] where d.t.contains(k) && !(k == "v" && d.has("g")) {
             out.append(Opt(id: k, label: L.tg[k] ?? k))
@@ -300,11 +300,6 @@ struct FiltersCard: View {
             group(L["diet"]) {
                 ForEach(["l", "h", "v", "g", "p", "m"], id: \.self) { k in
                     Chip(label: L.tg[k] ?? k, on: m.s.diet.contains(k)) { m.s.diet = AppModel.toggled(m.s.diet, k) }
-                }
-            }
-            group(L["price"]) {
-                ForEach([1, 2, 3], id: \.self) { n in
-                    Chip(label: String(repeating: m.region.cur, count: n), on: m.s.price.contains(n)) { m.togglePrice(n) }
                 }
             }
             Button(L["reset"]) { m.resetFilters() }

@@ -180,10 +180,10 @@ final class AppModel: NSObject, ObservableObject {
     var allDishes: [Dish] {
         let base = DishData.builtIn.map { d -> Dish in
             guard let o = s.over[d.id] else { return d }
-            var x = d; x.c = o.c; x.t = o.t; x.p = o.p
+            var x = d; x.c = o.c; x.t = o.t
             return x
         }
-        let mine = s.mine.map { m in Dish(id: "m:" + m.k, en: m.en, zs: m.zs, zt: m.zs, c: m.c, t: m.t, p: m.p, mine: true) }
+        let mine = s.mine.map { m in Dish(id: "m:" + m.k, en: m.en, zs: m.zs, zt: m.zs, c: m.c, t: m.t, mine: true) }
         return base + mine
     }
 
@@ -203,7 +203,6 @@ final class AppModel: NSObject, ObservableObject {
             if s.spice == "mild" && d.has("s") { return false }
             if !s.cui.isEmpty && !s.cui.contains(d.c) { return false }
             for k in s.diet where !d.t.contains(k) { return false }
-            if !s.price.isEmpty && !s.price.contains(d.p) { return false }
             return true
         }
     }
@@ -280,32 +279,28 @@ final class AppModel: NSObject, ObservableObject {
     func unhide(_ id: String) { s.hidden.removeAll { $0 == id } }
 
     func resetFilters() {
-        s.meal = "any"; s.spice = "any"; s.cui = []; s.diet = []; s.price = []
+        s.meal = "any"; s.spice = "any"; s.cui = []; s.diet = []
     }
 
     static func toggled(_ arr: [String], _ v: String) -> [String] {
         arr.contains(v) ? arr.filter { $0 != v } : arr + [v]
     }
 
-    func togglePrice(_ p: Int) {
-        if let i = s.price.firstIndex(of: p) { s.price.remove(at: i) } else { s.price.append(p) }
-    }
-
-    /// Save from the editor. Built-in dishes only keep cuisine/tags/price overrides.
-    func saveDish(id: String?, en: String, zs: String, c: String, tags: String, p: Int) -> Bool {
+    /// Save from the editor. Built-in dishes only keep cuisine/tags overrides.
+    func saveDish(id: String?, en: String, zs: String, c: String, tags: String) -> Bool {
         var t = tags
         if t.contains("g") && !t.contains("v") { t += "v" }
         let existing = id.flatMap { byId($0) }
         if let d = existing, d.has("B"), t.contains("b") { t = t.replacingOccurrences(of: "b", with: "B") }
         if let d = existing, !d.mine {
-            s.over[d.id] = TagOverride(c: c, t: t, p: p)
+            s.over[d.id] = TagOverride(c: c, t: t)
         } else {
             let en = en.trimmingCharacters(in: .whitespaces), zs = zs.trimmingCharacters(in: .whitespaces)
             if en.isEmpty && zs.isEmpty { showToast(L["nameReq"]); return false }
             if let d = existing, let i = s.mine.firstIndex(where: { "m:" + $0.k == d.id }) {
-                s.mine[i] = MyDish(k: s.mine[i].k, en: en, zs: zs, c: c, t: t, p: p)
+                s.mine[i] = MyDish(k: s.mine[i].k, en: en, zs: zs, c: c, t: t)
             } else {
-                s.mine.append(MyDish(k: String(Int(Date().timeIntervalSince1970 * 1000), radix: 36), en: en, zs: zs, c: c, t: t, p: p))
+                s.mine.append(MyDish(k: String(Int(Date().timeIntervalSince1970 * 1000), radix: 36), en: en, zs: zs, c: c, t: t))
             }
         }
         if let cur = current { current = byId(cur.id) }

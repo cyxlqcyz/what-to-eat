@@ -60,13 +60,12 @@ python3 -m unittest discover -s tools/tests -v   # data tests; must pass before 
 
 ## Dish data format (`tools/dishes.py`)
 
-`English | 简体 | cuisine | tags | price`
+`English | 简体 | cuisine | tags`  (no price: removed 2026-12-06 at the owner's request, since price levels don't match across cities)
 
 | Field | Values |
 |---|---|
 | cuisine | `cn` Chinese · `us` American · `mx` Tex-Mex · `jp` Japanese · `kr` Korean · `sea` SE Asian · `west` Western & other |
 | tags | `s` spicy · `l` light 清淡 · `h` healthy · `v` vegetarian · `g` vegan (must also have `v`) · `p` high protein · `m` halal-style · `b` good for breakfast · `B` breakfast only · `n` late-night 宵夜 |
-| price | `1` cheap · `2` normal · `3` treat |
 
 - English and Chinese names must both be unique (script asserts this).
 - Traditional names come from OpenCC `s2tw` plus manual fixes in the script (面→麵, 幹炒→乾炒, 總彙→總匯, 卷→捲). **Check new Traditional names by eye.**
@@ -77,21 +76,24 @@ python3 -m unittest discover -s tools/tests -v   # data tests; must pass before 
 
 1. Location from GPS → reverse geocode (BigDataCloud client API) → region; offline bounding-box fallback; then time-zone fallback; manual city picker. Any city works.
 2. Language follows location: CN → 简体, HK/TW → 繁體, elsewhere → English. Both names always shown; manual Auto / 中 / EN toggle.
-3. Filters: meal, spice, cuisine (multi), diet (multi, AND), price (multi). Saved in localStorage, so they act as "always on" defaults.
+3. Filters: meal, spice, cuisine (multi), diet (multi, AND). No price filter (removed). Saved in localStorage, so they act as "always on" defaults.
 4. Pick with short shuffle animation; "Not this" re-roll; no repeats of last 6 picks.
 5. Dine-in / Delivery buttons per region (`REG` and `A` objects in the template):
 
 | Region | Dine-in | Delivery | Search language |
 |---|---|---|---|
 | US | Google Maps · Apple Maps · Yelp | DoorDash · Uber Eats | English |
-| CN | 大众点评 (search if city is SH/BJ/GZ/SZ, else copy) · 高德 · Apple Maps | 美团外卖 · 饿了么 (copy name, paste) | 简体 |
-| HK | OpenRice · Google Maps | foodpanda · Keeta (copy) | 繁體 |
-| TW | Google Maps · Apple Maps | foodpanda (copy) · Uber Eats | 繁體 |
-| JP | Tabelog · Google Maps | Uber Eats · 出前館 (copy) | English |
-| KR | Naver Map · Google Maps | 배달의민족 · Coupang Eats (copy) | English |
-| GB | Google Maps · Apple Maps | Deliveroo · Uber Eats · Just Eat | English |
-| CA / AU | Google Maps + Yelp / Apple Maps | DoorDash · Uber Eats | English |
-| Other | Google Maps · Apple Maps | Uber Eats | English |
+| CA | Google Maps · Yelp | DoorDash · Uber Eats | English |
+| AU | Google Maps · Apple Maps | Uber Eats · DoorDash | English |
+| CN | 大众点评 (search if city is SH/BJ/GZ/SZ, else copy) · 高德 · Apple Maps · Google Maps | 美团外卖 · 饿了么 (copy name, paste) · DoorDash · Uber Eats | 简体 |
+| HK | OpenRice · Google Maps | foodpanda · Keeta (copy) · DoorDash · Uber Eats | 繁體 |
+| TW | Google Maps · Apple Maps | foodpanda (copy) · Uber Eats · DoorDash | 繁體 |
+| JP | Tabelog · Google Maps | Uber Eats · 出前館 (copy) · DoorDash | English |
+| KR | Naver Map · Google Maps | 배달의민족 · Coupang Eats (copy) · DoorDash · Uber Eats | English |
+| GB | Google Maps · Apple Maps | Deliveroo · Uber Eats · Just Eat · DoorDash | English |
+| Other | Google Maps · Apple Maps | Uber Eats · DoorDash | English |
+
+2026-12-06 (owner decision): every region offers Google Maps (dine-in) and DoorDash + Uber Eats (delivery), appended after the local apps. Tests enforce it.
 
 6. Copy name, Edit tags (overrides stored per dish), Never show (hidden list with undo), My dishes (add/edit/delete), History (last 10).
 

@@ -63,7 +63,6 @@ struct DishEditor: View {
     @State private var zh = ""
     @State private var cu = "cn"
     @State private var tags: Set<String> = []
-    @State private var price = 1
     @State private var builtin = false
     @State private var isMine = false
     @State private var loaded = false
@@ -87,10 +86,6 @@ struct DishEditor: View {
                     Picker(L["cuS"], selection: $cu) {
                         ForEach(DishData.cuisines, id: \.self) { k in Text(L.cu[k] ?? k).tag(k) }
                     }
-                    Picker(L["prL"], selection: $price) {
-                        ForEach([1, 2, 3], id: \.self) { n in Text(String(repeating: m.region.cur, count: n)).tag(n) }
-                    }
-                    .pickerStyle(.segmented)
                 }
                 Section(L["tagsL"]) {
                     ForEach(tagKeys, id: \.self) { k in
@@ -122,7 +117,7 @@ struct DishEditor: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L["save"]) {
                         let t = tagKeys.filter { tags.contains($0) }.joined()
-                        if m.saveDish(id: dishId, en: en, zs: zh, c: cu, tags: t, p: price) { dismiss() }
+                        if m.saveDish(id: dishId, en: en, zs: zh, c: cu, tags: t) { dismiss() }
                     }
                     .fontWeight(.bold)
                 }
@@ -144,7 +139,6 @@ struct DishEditor: View {
         en = d.en
         zh = d.mine ? d.zs : m.zhOf(d)
         cu = d.c
-        price = d.p
         var t = Set(d.t.map { String($0) })
         if t.contains("B") { t.remove("B"); t.insert("b") }
         tags = t

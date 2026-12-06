@@ -17,7 +17,7 @@ sys.path.insert(0, TOOLS)
 import dishes  # noqa: E402
 
 ROWS = dishes.build()
-EN, ZS, ZT, CU, TG, PR = range(6)
+EN, ZS, ZT, CU, TG = range(5)
 
 
 def read(*parts):
@@ -64,11 +64,11 @@ class Fields(unittest.TestCase):
     def test_count_is_sane(self):
         self.assertGreater(len(ROWS), 200)
 
-    def test_rows_have_six_fields_of_the_right_type(self):
+    def test_rows_have_five_string_fields(self):
+        # [English, 简体, 繁體, cuisine, tags]. No price: it can't match across cities.
         for r in ROWS:
-            self.assertEqual(len(r), 6, r)
-            self.assertTrue(all(isinstance(x, str) for x in r[:5]), r)
-            self.assertIsInstance(r[PR], int, r)
+            self.assertEqual(len(r), 5, r)
+            self.assertTrue(all(isinstance(x, str) for x in r), r)
 
     def test_names_are_present_and_clean(self):
         for r in ROWS:
@@ -91,10 +91,6 @@ class Fields(unittest.TestCase):
     def test_cuisine_is_known(self):
         for r in ROWS:
             self.assertIn(r[CU], dishes.CUISINES, r)
-
-    def test_price_is_1_to_3(self):
-        for r in ROWS:
-            self.assertIn(r[PR], (1, 2, 3), r)
 
     def test_tags_are_known_and_not_repeated(self):
         for r in ROWS:
@@ -231,14 +227,14 @@ class WebAndAppAgree(unittest.TestCase):
         body = re.search(r'const REG = \{(.*?)\n\};', self.web, re.S).group(1)
         out = {}
         for cc, lang, dine, deliv in re.findall(
-                r"(\w+):\{cur:'[^']*',l:'(\w+)',dine:\[([^\]]*)\],deliv:\[([^\]]*)\]\}", body):
+                r"(\w+):\{l:'(\w+)',dine:\[([^\]]*)\],deliv:\[([^\]]*)\]\}", body):
             out[cc] = (lang, self.keys(dine), self.keys(deliv))
         return out
 
     def swift_regions(self):
         out = {}
         for cc, lang, dine, deliv in re.findall(
-                r'"(\w+)": Region\(cur: "[^"]*", lang: \.(\w+), dine: \[([^\]]*)\], deliv: \[([^\]]*)\]\)', self.swift):
+                r'"(\w+)": Region\(lang: \.(\w+), dine: \[([^\]]*)\], deliv: \[([^\]]*)\]\)', self.swift):
             out[cc] = (lang, self.keys(dine), self.keys(deliv))
         return out
 
@@ -252,6 +248,16 @@ class WebAndAppAgree(unittest.TestCase):
         swift = set(re.findall(r'^\s+"(\w+)": LinkApp\(', self.swift, re.M))
         self.assertGreater(len(web), 15)
         self.assertEqual(web, swift)
+
+    def test_every_region_offers_google_maps_doordash_and_uber_eats(self):
+        for cc, (_, dine, deliv) in self.web_regions().items():
+            self.assertIn('gmaps', dine, cc)
+            self.assertIn('dd', deliv, cc)
+            self.assertIn('ue', deliv, cc)
+
+    def test_no_price_left_in_web_page(self):
+        for word in ('fPrice', 'ePr', 'S.price', '.cur'):
+            self.assertNotIn(word, self.web)
 
     def test_country_map_matches(self):
         web = dict(re.findall(r"(\w+):'(\w+)'", re.search(r'const CC = \{([^}]*)\}', self.web).group(1)))

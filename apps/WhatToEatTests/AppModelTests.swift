@@ -108,10 +108,10 @@ final class AppModelTests: XCTestCase {
     func testLinksFollowRegionAndMode() {
         m.setLocation("Shanghai")
         m.s.mode = "dine"
-        XCTAssertEqual(m.links().map(\.id), ["dp", "amap", "amaps"])
+        XCTAssertEqual(m.links().map(\.id), ["dp", "amap", "amaps", "gmaps"])
         XCTAssertTrue(m.links().allSatisfy { $0.url == nil }, "no URLs before a dish is picked")
         m.s.mode = "deliv"
-        XCTAssertEqual(m.links().map(\.id), ["mt", "ele"])
+        XCTAssertEqual(m.links().map(\.id), ["mt", "ele", "dd", "ue"])
 
         m.setLocation("Houston")
         m.s.mode = "deliv"
@@ -170,19 +170,9 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(m.pool.count, DishData.builtIn.filter { $0.has("v") && $0.has("h") }.count)
     }
 
-    func testPriceFilter() {
-        m.s.price = [3]
-        XCTAssertFalse(m.pool.isEmpty)
-        XCTAssertTrue(m.pool.allSatisfy { $0.p == 3 })
-        m.togglePrice(1)
-        XCTAssertEqual(Set(m.s.price), [1, 3])
-        m.togglePrice(3)
-        XCTAssertEqual(m.s.price, [1])
-    }
-
     func testFiltersCombineAndReset() {
-        m.s.meal = "late"; m.s.spice = "hot"; m.s.cui = ["cn"]; m.s.price = [1]
-        XCTAssertTrue(m.pool.allSatisfy { $0.has("n") && $0.has("s") && $0.c == "cn" && $0.p == 1 })
+        m.s.meal = "late"; m.s.spice = "hot"; m.s.cui = ["cn"]
+        XCTAssertTrue(m.pool.allSatisfy { $0.has("n") && $0.has("s") && $0.c == "cn" })
         m.resetFilters()
         XCTAssertEqual(m.pool.count, DishData.builtIn.count)
     }
@@ -191,7 +181,6 @@ final class AppModelTests: XCTestCase {
         m.s.diet = ["g"]
         m.s.spice = "hot"
         m.s.cui = ["kr"]
-        m.s.price = [3]
         XCTAssertTrue(m.pool.isEmpty)
         m.pick(reduceMotion: true)
         XCTAssertNil(m.current)
@@ -243,10 +232,9 @@ final class AppModelTests: XCTestCase {
     // MARK: Editing
 
     func testEditBuiltInStoresOverride() {
-        XCTAssertTrue(m.saveDish(id: "Mapo Tofu", en: "", zs: "", c: "cn", tags: "sg", p: 2))
+        XCTAssertTrue(m.saveDish(id: "Mapo Tofu", en: "", zs: "", c: "cn", tags: "sg"))
         let o = m.s.over["Mapo Tofu"]!
         XCTAssertEqual(o.t, "sgv", "vegan adds vegetarian")
-        XCTAssertEqual(o.p, 2)
         let d = m.byId("Mapo Tofu")!
         XCTAssertTrue(d.has("v"))
         XCTAssertEqual(d.zs, "麻婆豆腐", "names of built-in dishes don't change")
@@ -255,25 +243,25 @@ final class AppModelTests: XCTestCase {
     }
 
     func testBreakfastOnlyStaysBreakfastOnly() {
-        XCTAssertTrue(m.saveDish(id: "Jianbing", en: "", zs: "", c: "cn", tags: "b", p: 1))
+        XCTAssertTrue(m.saveDish(id: "Jianbing", en: "", zs: "", c: "cn", tags: "b"))
         XCTAssertEqual(m.s.over["Jianbing"]?.t, "B")
     }
 
     func testMyDishesAddEditDelete() {
-        XCTAssertFalse(m.saveDish(id: nil, en: "  ", zs: "", c: "cn", tags: "", p: 1), "needs a name")
+        XCTAssertFalse(m.saveDish(id: nil, en: "  ", zs: "", c: "cn", tags: ""), "needs a name")
         XCTAssertTrue(m.s.mine.isEmpty)
 
-        XCTAssertTrue(m.saveDish(id: nil, en: "Mom's Noodles", zs: "妈妈面", c: "cn", tags: "l", p: 1))
+        XCTAssertTrue(m.saveDish(id: nil, en: "Mom's Noodles", zs: "妈妈面", c: "cn", tags: "l"))
         XCTAssertEqual(m.s.mine.count, 1)
         let id = "m:" + m.s.mine[0].k
         XCTAssertEqual(m.byId(id)?.en, "Mom's Noodles")
         XCTAssertTrue(m.byId(id)!.mine)
         XCTAssertEqual(m.pool.count, DishData.builtIn.count + 1)
 
-        XCTAssertTrue(m.saveDish(id: id, en: "Mom's Noodles", zs: "妈妈的面", c: "cn", tags: "l", p: 2))
+        XCTAssertTrue(m.saveDish(id: id, en: "Mom's Noodles", zs: "妈妈的面", c: "cn", tags: "h"))
         XCTAssertEqual(m.s.mine.count, 1)
         XCTAssertEqual(m.byId(id)?.zs, "妈妈的面")
-        XCTAssertEqual(m.byId(id)?.p, 2)
+        XCTAssertEqual(m.byId(id)?.t, "h")
 
         m.deleteMine(id)
         XCTAssertNil(m.byId(id))
@@ -292,11 +280,13 @@ final class AppModelTests: XCTestCase {
     }
 
     func testSettingsDecodeTolerantly() throws {
-        let json = #"{"lang":"zh","cui":["cn"],"price":[1,2],"somethingNew":true,"meal":42}"#
+        // "price" is from older versions: it must be ignored, not break loading.
+        let json = #"{"lang":"zh","cui":["cn"],"price":[1,2],"somethingNew":true,"meal":42,"mine":[{"k":"a","en":"X","zs":"","c":"cn","t":"","p":2}],"over":{"Mapo Tofu":{"c":"cn","t":"s","p":1}}}"#
         let s = try JSONDecoder().decode(Settings.self, from: Data(json.utf8))
         XCTAssertEqual(s.lang, "zh")
         XCTAssertEqual(s.cui, ["cn"])
-        XCTAssertEqual(s.price, [1, 2])
+        XCTAssertEqual(s.mine.first?.en, "X", "old saved dishes with a price still load")
+        XCTAssertEqual(s.over["Mapo Tofu"]?.t, "s")
         XCTAssertEqual(s.meal, "any", "a bad value falls back to the default")
         XCTAssertEqual(s.loc, "auto")
         XCTAssertTrue(s.hidden.isEmpty)

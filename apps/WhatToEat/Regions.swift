@@ -3,7 +3,6 @@ import Foundation
 enum Lang: String { case en, zhs, zht }
 
 struct Region {
-    let cur: String
     let lang: Lang
     let dine: [String]
     let deliv: [String]
@@ -62,16 +61,16 @@ enum Regions {
     ]
 
     static let regions: [String: Region] = [
-        "US": Region(cur: "$", lang: .en, dine: ["gmaps", "amaps", "yelp"], deliv: ["dd", "ue"]),
-        "CA": Region(cur: "$", lang: .en, dine: ["gmaps", "yelp"], deliv: ["dd", "ue"]),
-        "AU": Region(cur: "$", lang: .en, dine: ["gmaps", "amaps"], deliv: ["ue", "dd"]),
-        "CN": Region(cur: "¥", lang: .zhs, dine: ["dp", "amap", "amaps"], deliv: ["mt", "ele"]),
-        "HK": Region(cur: "$", lang: .zht, dine: ["or", "gmaps"], deliv: ["fphk", "keeta"]),
-        "TW": Region(cur: "$", lang: .zht, dine: ["gmaps", "amaps"], deliv: ["fptw", "ue"]),
-        "JP": Region(cur: "¥", lang: .en, dine: ["tabe", "gmaps"], deliv: ["ue", "demae"]),
-        "KR": Region(cur: "₩", lang: .en, dine: ["naver", "gmaps"], deliv: ["baemin", "coup"]),
-        "GB": Region(cur: "£", lang: .en, dine: ["gmaps", "amaps"], deliv: ["droo", "ue", "je"]),
-        "XX": Region(cur: "$", lang: .en, dine: ["gmaps", "amaps"], deliv: ["ue"]),
+        "US": Region(lang: .en, dine: ["gmaps", "amaps", "yelp"], deliv: ["dd", "ue"]),
+        "CA": Region(lang: .en, dine: ["gmaps", "yelp"], deliv: ["dd", "ue"]),
+        "AU": Region(lang: .en, dine: ["gmaps", "amaps"], deliv: ["ue", "dd"]),
+        "CN": Region(lang: .zhs, dine: ["dp", "amap", "amaps", "gmaps"], deliv: ["mt", "ele", "dd", "ue"]),
+        "HK": Region(lang: .zht, dine: ["or", "gmaps"], deliv: ["fphk", "keeta", "dd", "ue"]),
+        "TW": Region(lang: .zht, dine: ["gmaps", "amaps"], deliv: ["fptw", "ue", "dd"]),
+        "JP": Region(lang: .en, dine: ["tabe", "gmaps"], deliv: ["ue", "demae", "dd"]),
+        "KR": Region(lang: .en, dine: ["naver", "gmaps"], deliv: ["baemin", "coup", "dd", "ue"]),
+        "GB": Region(lang: .en, dine: ["gmaps", "amaps"], deliv: ["droo", "ue", "je", "dd"]),
+        "XX": Region(lang: .en, dine: ["gmaps", "amaps"], deliv: ["ue", "dd"]),
     ]
 
     /// ISO country code → app region.

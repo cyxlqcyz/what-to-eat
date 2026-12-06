@@ -91,7 +91,6 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:900;cursor:p
 .cks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 10px;margin-top:6px}
 .cks label{display:flex;gap:8px;align-items:center;font-weight:500;margin:0;min-height:36px}
 .cks input{width:20px;height:20px;accent-color:#c62a1f}
-.prow{display:flex;gap:8px;margin-top:6px}
 .acts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .acts button{flex:1;min-height:48px;border-radius:12px;font-weight:900;border:1.5px solid #cfc4b8;background:#fff;color:var(--ink)}
 .acts .ok{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -138,7 +137,6 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:900;cursor:p
       <div class="fg"><div class="fl" id="lSpice"></div><div class="chips" id="fSpice"></div></div>
       <div class="fg"><div class="fl" id="lCui"></div><div class="chips" id="fCui"></div></div>
       <div class="fg"><div class="fl" id="lDiet"></div><div class="chips" id="fDiet"></div></div>
-      <div class="fg"><div class="fl" id="lPrice"></div><div class="chips" id="fPrice"></div></div>
       <button class="reset" id="resetBtn" type="button"></button>
       <details id="dMine"><summary id="sMine"></summary><ul class="list" id="mineList"></ul><button class="add" id="addBtn" type="button"></button></details>
       <details id="dHid"><summary id="sHid"></summary><ul class="list" id="hidList"></ul></details>
@@ -162,7 +160,6 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:900;cursor:p
   <label for="eZh" id="lZh"></label><input type="text" id="eZh" autocomplete="off">
   <label for="eCu" id="lCu"></label><select id="eCu"></select>
   <label id="lTg"></label><div class="cks" id="eTags"></div>
-  <label id="lPr"></label><div class="prow chips" id="ePr"></div>
   <div class="acts"><button id="edCancel" type="button"></button><button id="edDel" type="button"></button><button class="ok" id="edSave" type="button"></button></div>
 </div></div>
 
@@ -173,13 +170,13 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:900;cursor:p
 const DATA = __DATA__;
 
 const T = {
- en:{pick:'Pick for me',again:'Not this',copy:'Copy name',edit:'Edit tags',hide:'Never show',dine:'Dine-in',deliv:'Delivery',find:'Where to get it',pickFirst:'Pick a dish first.',searches:'Searches “%s”',copies:'Copies “%s” — paste in search',filters:'Filters',meal:'Meal',any:'Any',bfast:'Breakfast',main:'Lunch & dinner',late:'Late-night',spice:'Spice',hot:'Spicy',mild:'Not spicy',cui:'Cuisine',diet:'Diet',price:'Price',reset:'Reset filters',match:'%n dishes match',none:'Nothing matches',noneSub:'Loosen a filter or reset them.',mine:'My dishes',add:'Add a dish',hidden:'Hidden dishes',unhide:'Show again',hist:'Recent picks',ready:'Tap the button — your dish prints here',readySub:'Filters on the right are remembered.',loc:'Location',gps:'Use my current location',locating:'Locating…',vGps:'GPS',vTz:'time zone',vMan:'set by you',auto:'Auto',locSel:'Or choose a place',done:'Done',locFail:'Location unavailable — using time zone',edAdd:'Add a dish',edEdit:'Edit dish',en:'English name',zh:'Chinese name 中文名',cuS:'Cuisine',tagsL:'Tags',prL:'Price',save:'Save',cancel:'Cancel',del:'Delete',copied:'Copied',empty:'Nothing here yet.',note:'Diet tags are a best guess — recipes vary by restaurant. Filters and your dishes are saved on this phone.',hiddenT:'Hidden. Undo under Hidden dishes.',nameReq:'Enter at least one name.',
+ en:{pick:'Pick for me',again:'Not this',copy:'Copy name',edit:'Edit tags',hide:'Never show',dine:'Dine-in',deliv:'Delivery',find:'Where to get it',pickFirst:'Pick a dish first.',searches:'Searches “%s”',copies:'Copies “%s” — paste in search',filters:'Filters',meal:'Meal',any:'Any',bfast:'Breakfast',main:'Lunch & dinner',late:'Late-night',spice:'Spice',hot:'Spicy',mild:'Not spicy',cui:'Cuisine',diet:'Diet',reset:'Reset filters',match:'%n dishes match',none:'Nothing matches',noneSub:'Loosen a filter or reset them.',mine:'My dishes',add:'Add a dish',hidden:'Hidden dishes',unhide:'Show again',hist:'Recent picks',ready:'Tap the button — your dish prints here',readySub:'Filters on the right are remembered.',loc:'Location',gps:'Use my current location',locating:'Locating…',vGps:'GPS',vTz:'time zone',vMan:'set by you',auto:'Auto',locSel:'Or choose a place',done:'Done',locFail:'Location unavailable — using time zone',edAdd:'Add a dish',edEdit:'Edit dish',en:'English name',zh:'Chinese name 中文名',cuS:'Cuisine',tagsL:'Tags',save:'Save',cancel:'Cancel',del:'Delete',copied:'Copied',empty:'Nothing here yet.',note:'Diet tags are a best guess — recipes vary by restaurant. Filters and your dishes are saved on this phone.',hiddenT:'Hidden. Undo under Hidden dishes.',nameReq:'Enter at least one name.',
   cu:{cn:'Chinese',us:'American',mx:'Tex-Mex',jp:'Japanese',kr:'Korean',sea:'SE Asian',west:'Western & other'},
   tg:{s:'Spicy',l:'Light',h:'Healthy',v:'Vegetarian',g:'Vegan',p:'High protein',m:'Halal-style',b:'Breakfast',n:'Late-night'}},
- zhs:{pick:'帮我选',again:'换一个',copy:'复制菜名',edit:'改标签',hide:'不再推荐',dine:'堂食',deliv:'外卖',find:'去哪吃',pickFirst:'先选一道菜。',searches:'搜索“%s”',copies:'已复制“%s”，粘贴到搜索',filters:'筛选',meal:'餐段',any:'不限',bfast:'早餐',main:'正餐',late:'宵夜',spice:'辣度',hot:'要辣',mild:'不辣',cui:'菜系',diet:'饮食',price:'价位',reset:'重置筛选',match:'符合 %n 道',none:'没有符合的菜',noneSub:'放宽或重置筛选条件。',mine:'我的菜',add:'添加菜品',hidden:'已隐藏',unhide:'恢复',hist:'最近选过',ready:'点按钮，今天吃什么就印在这里',readySub:'右侧筛选会自动记住。',loc:'位置',gps:'使用当前位置',locating:'定位中…',vGps:'GPS',vTz:'按时区',vMan:'手动',auto:'自动',locSel:'或选择地点',done:'完成',locFail:'无法定位，按时区判断',edAdd:'添加菜品',edEdit:'编辑菜品',en:'英文名 English name',zh:'中文名',cuS:'菜系',tagsL:'标签',prL:'价位',save:'保存',cancel:'取消',del:'删除',copied:'已复制',empty:'暂无。',note:'饮食标签仅供参考，各店做法不同。筛选和你的菜保存在本机。',hiddenT:'已隐藏，可在“已隐藏”中恢复。',nameReq:'请至少填写一个名称。',
+ zhs:{pick:'帮我选',again:'换一个',copy:'复制菜名',edit:'改标签',hide:'不再推荐',dine:'堂食',deliv:'外卖',find:'去哪吃',pickFirst:'先选一道菜。',searches:'搜索“%s”',copies:'已复制“%s”，粘贴到搜索',filters:'筛选',meal:'餐段',any:'不限',bfast:'早餐',main:'正餐',late:'宵夜',spice:'辣度',hot:'要辣',mild:'不辣',cui:'菜系',diet:'饮食',reset:'重置筛选',match:'符合 %n 道',none:'没有符合的菜',noneSub:'放宽或重置筛选条件。',mine:'我的菜',add:'添加菜品',hidden:'已隐藏',unhide:'恢复',hist:'最近选过',ready:'点按钮，今天吃什么就印在这里',readySub:'右侧筛选会自动记住。',loc:'位置',gps:'使用当前位置',locating:'定位中…',vGps:'GPS',vTz:'按时区',vMan:'手动',auto:'自动',locSel:'或选择地点',done:'完成',locFail:'无法定位，按时区判断',edAdd:'添加菜品',edEdit:'编辑菜品',en:'英文名 English name',zh:'中文名',cuS:'菜系',tagsL:'标签',save:'保存',cancel:'取消',del:'删除',copied:'已复制',empty:'暂无。',note:'饮食标签仅供参考，各店做法不同。筛选和你的菜保存在本机。',hiddenT:'已隐藏，可在“已隐藏”中恢复。',nameReq:'请至少填写一个名称。',
   cu:{cn:'中餐',us:'美式',mx:'墨西哥',jp:'日料',kr:'韩餐',sea:'东南亚',west:'西餐及其他'},
   tg:{s:'辣',l:'清淡',h:'健康',v:'素食',g:'纯素',p:'高蛋白',m:'清真',b:'早餐',n:'宵夜'}},
- zht:{pick:'幫我選',again:'換一個',copy:'複製菜名',edit:'改標籤',hide:'不再推薦',dine:'堂食',deliv:'外賣',find:'去哪吃',pickFirst:'先選一道菜。',searches:'搜尋「%s」',copies:'已複製「%s」，貼到搜尋',filters:'篩選',meal:'餐段',any:'不限',bfast:'早餐',main:'正餐',late:'宵夜',spice:'辣度',hot:'要辣',mild:'不辣',cui:'菜系',diet:'飲食',price:'價位',reset:'重置篩選',match:'符合 %n 道',none:'沒有符合的菜',noneSub:'放寬或重置篩選條件。',mine:'我的菜',add:'新增菜品',hidden:'已隱藏',unhide:'恢復',hist:'最近選過',ready:'按一下，今天吃什麼就印在這裡',readySub:'右側篩選會自動記住。',loc:'位置',gps:'使用目前位置',locating:'定位中…',vGps:'GPS',vTz:'按時區',vMan:'手動',auto:'自動',locSel:'或選擇地點',done:'完成',locFail:'無法定位，按時區判斷',edAdd:'新增菜品',edEdit:'編輯菜品',en:'英文名 English name',zh:'中文名',cuS:'菜系',tagsL:'標籤',prL:'價位',save:'儲存',cancel:'取消',del:'刪除',copied:'已複製',empty:'暫無。',note:'飲食標籤僅供參考，各店做法不同。篩選和你的菜儲存在本機。',hiddenT:'已隱藏，可在「已隱藏」中恢復。',nameReq:'請至少填寫一個名稱。',
+ zht:{pick:'幫我選',again:'換一個',copy:'複製菜名',edit:'改標籤',hide:'不再推薦',dine:'堂食',deliv:'外賣',find:'去哪吃',pickFirst:'先選一道菜。',searches:'搜尋「%s」',copies:'已複製「%s」，貼到搜尋',filters:'篩選',meal:'餐段',any:'不限',bfast:'早餐',main:'正餐',late:'宵夜',spice:'辣度',hot:'要辣',mild:'不辣',cui:'菜系',diet:'飲食',reset:'重置篩選',match:'符合 %n 道',none:'沒有符合的菜',noneSub:'放寬或重置篩選條件。',mine:'我的菜',add:'新增菜品',hidden:'已隱藏',unhide:'恢復',hist:'最近選過',ready:'按一下，今天吃什麼就印在這裡',readySub:'右側篩選會自動記住。',loc:'位置',gps:'使用目前位置',locating:'定位中…',vGps:'GPS',vTz:'按時區',vMan:'手動',auto:'自動',locSel:'或選擇地點',done:'完成',locFail:'無法定位，按時區判斷',edAdd:'新增菜品',edEdit:'編輯菜品',en:'英文名 English name',zh:'中文名',cuS:'菜系',tagsL:'標籤',save:'儲存',cancel:'取消',del:'刪除',copied:'已複製',empty:'暫無。',note:'飲食標籤僅供參考，各店做法不同。篩選和你的菜儲存在本機。',hiddenT:'已隱藏，可在「已隱藏」中恢復。',nameReq:'請至少填寫一個名稱。',
   cu:{cn:'中餐',us:'美式',mx:'墨西哥',jp:'日料',kr:'韓餐',sea:'東南亞',west:'西餐及其他'},
   tg:{s:'辣',l:'清淡',h:'健康',v:'素食',g:'純素',p:'高蛋白',m:'清真',b:'早餐',n:'宵夜'}}
 };
@@ -209,16 +206,16 @@ const A = {
  je:{n:'Just Eat',u:()=>'https://www.just-eat.co.uk/',only:1}
 };
 const REG = {
- US:{cur:'$',l:'en',dine:['gmaps','amaps','yelp'],deliv:['dd','ue']},
- CA:{cur:'$',l:'en',dine:['gmaps','yelp'],deliv:['dd','ue']},
- AU:{cur:'$',l:'en',dine:['gmaps','amaps'],deliv:['ue','dd']},
- CN:{cur:'¥',l:'zhs',dine:['dp','amap','amaps'],deliv:['mt','ele']},
- HK:{cur:'$',l:'zht',dine:['or','gmaps'],deliv:['fphk','keeta']},
- TW:{cur:'$',l:'zht',dine:['gmaps','amaps'],deliv:['fptw','ue']},
- JP:{cur:'¥',l:'en',dine:['tabe','gmaps'],deliv:['ue','demae']},
- KR:{cur:'₩',l:'en',dine:['naver','gmaps'],deliv:['baemin','coup']},
- GB:{cur:'£',l:'en',dine:['gmaps','amaps'],deliv:['droo','ue','je']},
- XX:{cur:'$',l:'en',dine:['gmaps','amaps'],deliv:['ue']}
+ US:{l:'en',dine:['gmaps','amaps','yelp'],deliv:['dd','ue']},
+ CA:{l:'en',dine:['gmaps','yelp'],deliv:['dd','ue']},
+ AU:{l:'en',dine:['gmaps','amaps'],deliv:['ue','dd']},
+ CN:{l:'zhs',dine:['dp','amap','amaps','gmaps'],deliv:['mt','ele','dd','ue']},
+ HK:{l:'zht',dine:['or','gmaps'],deliv:['fphk','keeta','dd','ue']},
+ TW:{l:'zht',dine:['gmaps','amaps'],deliv:['fptw','ue','dd']},
+ JP:{l:'en',dine:['tabe','gmaps'],deliv:['ue','demae','dd']},
+ KR:{l:'en',dine:['naver','gmaps'],deliv:['baemin','coup','dd','ue']},
+ GB:{l:'en',dine:['gmaps','amaps'],deliv:['droo','ue','je','dd']},
+ XX:{l:'en',dine:['gmaps','amaps'],deliv:['ue','dd']}
 };
 const CC = {US:'US',CA:'CA',AU:'AU',CN:'CN',HK:'HK',MO:'HK',TW:'TW',JP:'JP',KR:'KR',GB:'GB',IE:'GB'};
 const PRESETS = [['Houston','US'],['Shanghai','CN'],['Beijing','CN'],['Hong Kong','HK'],['Taipei','TW'],['Tokyo','JP'],['Seoul','KR'],['London','GB'],['Toronto','CA'],['Sydney','AU'],['Other','XX']];
@@ -226,7 +223,7 @@ const CITY_ZH = {Houston:'休斯顿',Shanghai:'上海',Beijing:'北京','Hong Ko
 const CN_NAME = {US:'United States',CA:'Canada',AU:'Australia',CN:'China',HK:'Hong Kong',TW:'Taiwan',JP:'Japan',KR:'Korea',GB:'United Kingdom',XX:'Elsewhere'};
 
 const KEY = 'wte-v1';
-const DEF = {loc:'auto',lang:'auto',mode:'dine',meal:'any',spice:'any',cui:[],diet:[],price:[],hidden:[],mine:[],over:{},hist:[],no:0,geo:null};
+const DEF = {loc:'auto',lang:'auto',mode:'dine',meal:'any',spice:'any',cui:[],diet:[],hidden:[],mine:[],over:{},hist:[],no:0,geo:null};
 let S = {...DEF};
 try{const j = JSON.parse(localStorage.getItem(KEY)||'null'); if(j) S = {...DEF,...j};}catch(e){}
 const save = ()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -283,7 +280,7 @@ const qOf = d => (geo.cc==='CN') ? (d.zs||d.en) : (geo.cc==='HK'||geo.cc==='TW')
 const cityLabel = ()=>{const c=geo.city; if(lang()!=='en'&&CITY_ZH[c]) return CITY_ZH[c]; return c || (lang()==='en'?CN_NAME[geo.cc]:({US:'美国',CA:'加拿大',AU:'澳大利亚',CN:'中国',HK:'香港',TW:'台湾',JP:'日本',KR:'韩国',GB:'英国',XX:'其他地区'})[geo.cc]);};
 
 function all(){
-  const base = DATA.map(r=>{const d={id:r[0],en:r[0],zs:r[1],zt:r[2],c:r[3],t:r[4],p:r[5]}; const o=S.over[d.id]; return o?{...d,...o}:d;});
+  const base = DATA.map(r=>{const d={id:r[0],en:r[0],zs:r[1],zt:r[2],c:r[3],t:r[4]}; const o=S.over[d.id]; return o?{...d,...o}:d;});
   const mine = S.mine.map(m=>({...m,id:'m:'+m.k,zt:m.zs,mine:1}));
   return base.concat(mine);
 }
@@ -298,7 +295,6 @@ function pool(){
     if(S.spice==='mild'&&t.includes('s')) return false;
     if(S.cui.length&&!S.cui.includes(d.c)) return false;
     for(const k of S.diet) if(!t.includes(k)) return false;
-    if(S.price.length&&!S.price.includes(d.p)) return false;
     return true;
   });
 }
@@ -334,7 +330,6 @@ function renderTicket(empty){
     const [a,b]=nameParts(cur); $('d1').textContent=a; $('d2').textContent=b;
     const t=cur.t, tg=[];
     tg.push('<span class="tag cu">'+esc(l.cu[cur.c]||cur.c)+'</span>');
-    tg.push('<span class="tag">'+esc(R().cur.repeat(cur.p))+'</span>');
     if(t.includes('s')) tg.push('<span class="tag hot">'+esc(l.tg.s)+'</span>');
     for(const k of 'lhvgpm') if(t.includes(k)&&!(k==='v'&&t.includes('g'))) tg.push('<span class="tag">'+esc(l.tg[k])+'</span>');
     if(/[bB]/.test(t)) tg.push('<span class="tag">'+esc(l.tg.b)+'</span>');
@@ -358,12 +353,11 @@ const tog=(arr,v)=>arr.includes(v)?arr.filter(x=>x!==v):arr.concat(v);
 function renderFilters(){
   const l=L();
   $('filtH').textContent=l.filters; $('count').textContent=l.match.replace('%n',pool().length);
-  $('lMeal').textContent=l.meal; $('lSpice').textContent=l.spice; $('lCui').textContent=l.cui; $('lDiet').textContent=l.diet; $('lPrice').textContent=l.price;
+  $('lMeal').textContent=l.meal; $('lSpice').textContent=l.spice; $('lCui').textContent=l.cui; $('lDiet').textContent=l.diet;
   chips($('fMeal'),[['any',l.any],['bfast',l.bfast],['main',l.main],['late',l.late]],v=>S.meal===v,v=>S.meal=v);
   chips($('fSpice'),[['any',l.any],['hot',l.hot],['mild',l.mild]],v=>S.spice===v,v=>S.spice=v);
   chips($('fCui'),Object.keys(l.cu).map(k=>[k,l.cu[k]]),v=>S.cui.includes(v),v=>S.cui=tog(S.cui,v));
   chips($('fDiet'),'lhvgpm'.split('').map(k=>[k,l.tg[k]]),v=>S.diet.includes(v),v=>S.diet=tog(S.diet,v));
-  chips($('fPrice'),[1,2,3].map(n=>[String(n),R().cur.repeat(n)]),v=>S.price.includes(+v),v=>S.price=tog(S.price.map(String),v).map(Number));
   $('resetBtn').textContent=l.reset;
 }
 
@@ -405,14 +399,12 @@ $('gpsBtn').onclick=()=>{S.loc='auto'; S.geo=null; save(); $('locSheet').classLi
 /* editor */
 let edId=null;
 function openEd(id){
-  const l=L(); edId=id; const d=id?byId(id):{en:'',zs:'',c:'cn',t:'',p:1};
+  const l=L(); edId=id; const d=id?byId(id):{en:'',zs:'',c:'cn',t:''};
   const builtin=id&&!d.mine;
-  $('edH').textContent=id?l.edEdit:l.edAdd; $('lEn').textContent=l.en; $('lZh').textContent=l.zh; $('lCu').textContent=l.cuS; $('lTg').textContent=l.tagsL; $('lPr').textContent=l.prL;
+  $('edH').textContent=id?l.edEdit:l.edAdd; $('lEn').textContent=l.en; $('lZh').textContent=l.zh; $('lCu').textContent=l.cuS; $('lTg').textContent=l.tagsL;
   $('eEn').value=d.en||''; $('eZh').value=(builtin?zhOf(d):d.zs)||''; $('eEn').disabled=$('eZh').disabled=!!builtin;
   $('eCu').innerHTML=Object.keys(l.cu).map(k=>'<option value="'+k+'">'+esc(l.cu[k])+'</option>').join(''); $('eCu').value=d.c;
   $('eTags').innerHTML='slhvgpmbn'.split('').map(k=>'<label><input type="checkbox" value="'+k+'"'+((k==='b'?/[bB]/.test(d.t):d.t.includes(k))?' checked':'')+'>'+esc(l.tg[k])+'</label>').join('');
-  $('ePr').innerHTML=[1,2,3].map(n=>'<button type="button" class="chip" data-v="'+n+'" aria-pressed="'+(d.p===n)+'" style="color:var(--ink);border-color:#cfc4b8">'+esc(R().cur.repeat(n))+'</button>').join('');
-  $('ePr').onclick=e=>{const b=e.target.closest('button'); if(b) for(const x of $('ePr').children) x.setAttribute('aria-pressed',x===b);};
   $('edCancel').textContent=l.cancel; $('edSave').textContent=l.save; $('edDel').textContent=l.del; $('edDel').style.display=(id&&d.mine)?'':'none';
   $('edSheet').classList.add('on');
 }
@@ -422,13 +414,13 @@ $('edSave').onclick=()=>{
   let t=[...$('eTags').querySelectorAll('input:checked')].map(i=>i.value).join('');
   if(t.includes('g')&&!t.includes('v')) t+='v';
   if(d&&d.t.includes('B')&&t.includes('b')) t=t.replace('b','B');
-  const p=+(($('ePr').querySelector('[aria-pressed=true]')||{}).dataset||{}).v||1, c=$('eCu').value;
-  if(d&&!d.mine){S.over[d.id]={c,t,p};}
+  const c=$('eCu').value;
+  if(d&&!d.mine){S.over[d.id]={c,t};}
   else{
     const en=$('eEn').value.trim(), zs=$('eZh').value.trim();
     if(!en&&!zs){toast(L().nameReq); return;}
-    if(d){const m=S.mine.find(x=>'m:'+x.k===d.id); Object.assign(m,{en,zs,c,t,p});}
-    else S.mine.push({k:Date.now().toString(36),en,zs,c,t,p});
+    if(d){const m=S.mine.find(x=>'m:'+x.k===d.id); Object.assign(m,{en,zs,c,t});}
+    else S.mine.push({k:Date.now().toString(36),en,zs,c,t});
   }
   save(); $('edSheet').classList.remove('on'); render();
 };
@@ -439,7 +431,7 @@ $('pickBtn').onclick=pick; $('againBtn').onclick=pick;
 $('copyBtn').onclick=()=>cur&&copy(qOf(cur));
 $('editBtn').onclick=()=>cur&&openEd(cur.id);
 $('hideBtn').onclick=()=>{if(!cur) return; S.hidden=S.hidden.concat(cur.id); cur=null; save(); render(); toast(L().hiddenT);};
-$('resetBtn').onclick=()=>{S.meal='any';S.spice='any';S.cui=[];S.diet=[];S.price=[]; save(); render();};
+$('resetBtn').onclick=()=>{S.meal='any';S.spice='any';S.cui=[];S.diet=[]; save(); render();};
 $('addBtn').onclick=()=>openEd(null);
 $('mineList').onclick=e=>{const b=e.target.closest('[data-ed]'); if(b) openEd(b.dataset.ed);};
 $('hidList').onclick=e=>{const b=e.target.closest('[data-un]'); if(b){S.hidden=S.hidden.filter(x=>x!==b.dataset.un); save(); render();}};

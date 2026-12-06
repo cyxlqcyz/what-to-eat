@@ -14,7 +14,7 @@ It picks a **dish**, not a restaurant: 247 Chinese, American, Tex-Mex, Japanese,
 
 - **Knows where you are.** GPS → city and country → region; offline bounding boxes and then your time zone as fallbacks; or pick a city by hand.
 - **Speaks your language.** China → 简体, Hong Kong / Taiwan → 繁體, elsewhere → English. Both names are always shown, with an Auto / 中 / EN switch.
-- **Filters that stick:** meal (breakfast, lunch & dinner, late-night 宵夜), spice, cuisine, diet (vegetarian, vegan, light, healthy, high protein, halal-style) and price. They're saved, so they act as your defaults.
+- **Filters that stick:** meal (breakfast, lunch & dinner, late-night 宵夜), spice, cuisine, and diet (vegetarian, vegan, light, healthy, high protein, halal-style). They're saved, so they act as your defaults.
 - **No repeats** of your last 6 picks; "Not this" re-rolls.
 - **Make it yours:** edit any dish's tags, hide dishes you never want, add your own dishes, see your last 10 picks.
 - **Where to get it,** by region:
@@ -22,14 +22,17 @@ It picks a **dish**, not a restaurant: 247 Chinese, American, Tex-Mex, Japanese,
 | Region | Dine-in | Delivery | Searches in |
 |---|---|---|---|
 | US | Google Maps · Apple Maps · Yelp | DoorDash · Uber Eats | English |
-| China | 大众点评 · 高德 · Apple Maps | 美团外卖 · 饿了么 | 简体 |
-| Hong Kong | OpenRice · Google Maps | foodpanda · Keeta | 繁體 |
-| Taiwan | Google Maps · Apple Maps | foodpanda · Uber Eats | 繁體 |
-| Japan | Tabelog · Google Maps | Uber Eats · 出前館 | English |
-| Korea | Naver Map · Google Maps | 배달의민족 · Coupang Eats | English |
-| UK | Google Maps · Apple Maps | Deliveroo · Uber Eats · Just Eat | English |
-| Canada / Australia | Google Maps · Yelp / Apple Maps | DoorDash · Uber Eats | English |
-| Elsewhere | Google Maps · Apple Maps | Uber Eats | English |
+| Canada | Google Maps · Yelp | DoorDash · Uber Eats | English |
+| Australia | Google Maps · Apple Maps | Uber Eats · DoorDash | English |
+| China | 大众点评 · 高德 · Apple Maps · Google Maps | 美团外卖 · 饿了么 · DoorDash · Uber Eats | 简体 |
+| Hong Kong | OpenRice · Google Maps | foodpanda · Keeta · DoorDash · Uber Eats | 繁體 |
+| Taiwan | Google Maps · Apple Maps | foodpanda · Uber Eats · DoorDash | 繁體 |
+| Japan | Tabelog · Google Maps | Uber Eats · 出前館 · DoorDash | English |
+| Korea | Naver Map · Google Maps | 배달의민족 · Coupang Eats · DoorDash · Uber Eats | English |
+| UK | Google Maps · Apple Maps | Deliveroo · Uber Eats · Just Eat · DoorDash | English |
+| Elsewhere | Google Maps · Apple Maps | Uber Eats · DoorDash | English |
+
+Every region offers Google Maps, DoorDash and Uber Eats; local apps come first (Google is blocked in mainland China, and DoorDash / Uber Eats don't deliver there, but they're kept for planning ahead).
 
 Apps that can't take a search keyword (美团, 饿了么, foodpanda and others) copy the dish name so you can paste it.
 
@@ -59,13 +62,12 @@ Apps that can't take a search keyword (美团, 饿了么, foodpanda and others) 
 
 ### Add or change a dish
 
-Each line in `RAW` is `English | 简体 | cuisine | tags | price`:
+Each line in `RAW` is `English | 简体 | cuisine | tags`:
 
 | Field | Values |
 |---|---|
 | cuisine | `cn` Chinese · `us` American · `mx` Tex-Mex · `jp` Japanese · `kr` Korean · `sea` SE Asian · `west` Western & other |
 | tags | `s` spicy · `l` light 清淡 · `h` healthy · `v` vegetarian · `g` vegan (also needs `v`) · `p` high protein · `m` halal-style · `b` good for breakfast · `B` breakfast only · `n` late-night 宵夜 |
-| price | `1` cheap · `2` normal · `3` treat |
 
 Traditional names are made with OpenCC (`s2tw`) plus a few fixes (面→麵 and others): check them by eye. Diet tags are conservative: if the common version has meat or lard (麻婆豆腐, 鱼香茄子), it isn't vegetarian.
 
@@ -100,7 +102,7 @@ The app uses no third-party services: Core Location → Apple's geocoder (works 
 
 | Suite | Checks | Run |
 |---|---|---|
-| Dish data (`tools/tests/test_dishes.py`) | Unique English / 简体 / 繁體 names, valid cuisine, tags and price; 繁體 fully converted (麵, not 面); no meat in vegetarian dishes, no egg or dairy in vegan, no pork in halal-style; `index.html` and the app's `dishes.json` match the source; web and app region tables agree | `python3 -m unittest discover -s tools/tests -v` |
+| Dish data (`tools/tests/test_dishes.py`) | Unique English / 简体 / 繁體 names, valid cuisine and tags; 繁體 fully converted (麵, not 面); no meat in vegetarian dishes, no egg or dairy in vegan, no pork in halal-style; `index.html` and the app's `dishes.json` match the source; web and app region tables agree; every region has Google Maps, DoorDash and Uber Eats | `python3 -m unittest discover -s tools/tests -v` |
 | Web page (`tools/tests/web.test.mjs`) | `index.html` loads offline, picks a real dish, shows the right language and apps for the US, China and Taiwan, filters count and persist | `npm install --prefix tools/tests && npx --prefix tools/tests playwright install chromium && npm test --prefix tools/tests` |
 | Swift (`apps/WhatToEatTests/`) | Region from location and time zone, language rules, search keywords and links per region, every filter, no-repeat picking, history, hiding, editing and saved settings | ⌘U in Xcode, or `xcodebuild test` above |
 
