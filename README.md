@@ -7,7 +7,7 @@ It picks a **dish**, not a restaurant: 247 Chinese, American, Tex-Mex, Japanese,
 | | |
 |---|---|
 | **Apps** | Mac · iPhone / iPad (SwiftUI) · Windows (Tauri) · one-page web build |
-| **Download** | [Releases](https://github.com/cyxlqcyz/what-to-eat/releases) (Mac zip, Windows installer or portable exe) |
+| **Download** | [Releases](https://github.com/cyxlqcyz/what-to-eat/releases) (Mac zip, Windows exe) |
 | **Status** | [![CI](https://github.com/cyxlqcyz/what-to-eat/actions/workflows/ci.yml/badge.svg)](https://github.com/cyxlqcyz/what-to-eat/actions/workflows/ci.yml) |
 
 ## What it does
@@ -40,9 +40,7 @@ Apps that can't take a search keyword (美团, 饿了么, foodpanda and others) 
 
 **Mac** (macOS 14+, Apple silicon or Intel): download `WhatToEat-macOS-*.zip` from [Releases](https://github.com/cyxlqcyz/what-to-eat/releases), unzip, move to Applications. It isn't notarized yet, so the first time go to System Settings → Privacy & Security → **Open Anyway**.
 
-**Windows** (10 / 11): download the `…_x64-setup.exe` from [Releases](https://github.com/cyxlqcyz/what-to-eat/releases) and run it (per-user, no admin). It isn't code-signed, so SmartScreen says "Windows protected your PC": click **More info → Run anyway**. For location, turn on Settings → Privacy & security → Location, including desktop apps.
-
-**Windows, no install:** download `WhatToEat-portable.exe` instead and run it from anywhere (Desktop, a USB stick). Same app, nothing installed and no Start menu entry. It needs the Microsoft Edge WebView2 Runtime, which Windows 11 and up-to-date Windows 10 already have; if it doesn't open, install the runtime from [Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/). Your filters and history are kept in `%LOCALAPPDATA%\com.cyxlqcyz.whattoeat`, not next to the exe.
+**Windows** (10 / 11): download `WhatToEat-portable.exe` from [Releases](https://github.com/cyxlqcyz/what-to-eat/releases) and double-click it. There's no installer; keep it anywhere (Desktop, a USB stick). It isn't code-signed, so SmartScreen says "Windows protected your PC": click **More info → Run anyway**. For location, turn on Settings → Privacy & security → Location, including desktop apps. It needs the Microsoft Edge WebView2 Runtime, which Windows 11 and up-to-date Windows 10 already have; if it doesn't open, install the runtime from [Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/). Your filters and history are kept in `%LOCALAPPDATA%\com.cyxlqcyz.whattoeat`, not next to the exe.
 
 **iPhone / iPad**: build from Xcode for now (below). TestFlight comes once the Apple Developer Program membership is active.
 
@@ -112,8 +110,8 @@ The app uses no third-party services: Core Location → Apple's geocoder (works 
 |---|---|---|
 | **CI** (`ci.yml`) | Every push and pull request (not docs-only) | Dish-data tests · web smoke test · Swift tests on macOS · iOS Simulator build · universal Mac Release build |
 | **Mac app** (`macos.yml`) | Run it from the Actions tab, or push a tag `mac-vX.Y` | Universal Mac app, ad-hoc signed, zipped. With a version (or tag) it publishes a GitHub Release `mac-vX.Y`; without, the zip is a downloadable build artifact |
-| **Release** (`release.yml`) | Run it from the Actions tab with a version (e.g. `1.2`) | Builds both apps and publishes one GitHub Release `v1.2` with the Mac zip, Windows installer, `.msi` and portable `.exe` |
-| **Windows app** (`windows.yml`) | Run it from the Actions tab, or push a tag `win-vX.Y.Z` | Windows `setup.exe` + `.msi` + `WhatToEat-portable.exe`. With a tag it publishes a GitHub Release; from the Actions tab the files are a build artifact |
+| **Release** (`release.yml`) | Run it from the Actions tab with a version (e.g. `1.2`) | Builds both apps and publishes one GitHub Release `v1.2` with the Mac zip and `WhatToEat-portable.exe` |
+| **Windows app** (`windows.yml`) | Run it from the Actions tab, or push a tag `win-vX.Y.Z` | `WhatToEat-portable.exe`. With a tag it publishes a GitHub Release; from the Actions tab the files are a build artifact |
 
 ### Releasing
 

@@ -38,7 +38,7 @@ python3 -m unittest discover -s tools/tests -v   # data tests; must pass before 
 - `apps/WhatToEatTests/` (XCTest, hosted in the app, folder-synced): Regions + AppModel logic. `AppModel(defaults:)` takes a throwaway UserDefaults suite in tests.
 - `.github/workflows/ci.yml`: all three suites + iOS Simulator build + universal Mac Release build, on every push/PR (macos-latest, ad-hoc signing via `CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=`; tests also need `ENABLE_HARDENED_RUNTIME=NO`).
 - `.github/workflows/macos.yml`: Mac zip. Run from the Actions tab with a version (e.g. 1.1) to publish Release `mac-v1.1` (the workflow creates the tag), or empty for an artifact only. Tag pushes `mac-v*` also work. The cloud container can't push tags (proxy 403), so use workflow_dispatch (`gh api -X POST repos/cyxlqcyz/what-to-eat/actions/workflows/macos.yml/dispatches -f ref=main -f inputs[version]=1.1`).
-- `.github/workflows/release.yml`: the normal release. Dispatch with version X.Y → checks Mac MARKETING_VERSION == X.Y and Windows version == X.Y.0, calls macos.yml + windows.yml (workflow_call) and publishes one Release `vX.Y` (tag made server-side) with Mac zip, setup.exe, .msi, portable exe. Releases before v1.3 were deleted on 2026-12-06 when history was rewritten for going public; v1.3 is the oldest.
+- `.github/workflows/release.yml`: the normal release. Dispatch with version X.Y → checks Mac MARKETING_VERSION == X.Y and Windows version == X.Y.0, calls macos.yml + windows.yml (workflow_call) and publishes one Release `vX.Y` (tag made server-side) with the Mac zip and WhatToEat-portable.exe (no Windows installer, by the owner's choice). Releases before v1.3 were deleted on 2026-12-06 when history was rewritten for going public; v1.3 is the oldest.
 - CI skips docs-only pushes (macOS runners are slow; minutes are free once the repo is public).
 
 ## Native app
@@ -52,7 +52,7 @@ python3 -m unittest discover -s tools/tests -v   # data tests; must pass before 
 ## Windows app
 
 - Tauri 2 (WebView2) wrapping the generated `index.html`, so it gets dish edits automatically: rebuild `index.html`, then release.
-- Release: push a tag `win-vX.Y.Z` (bump `version` in `apps/windows/src-tauri/tauri.conf.json` and `package.json` first). The workflow builds the NSIS `setup.exe` (per-user, no admin) + `.msi` + `WhatToEat-portable.exe` (the raw release binary, page embedded; needs WebView2 Runtime) and attaches them to a GitHub Release. Manual run from the Actions tab gives the files as a build artifact only.
+- Release: push a tag `win-vX.Y.Z` (bump `version` in `apps/windows/src-tauri/tauri.conf.json` and `package.json` first). The workflow builds only `WhatToEat-portable.exe` (`tauri build --no-bundle`, `bundle.active: false`; page embedded; needs WebView2 Runtime). No setup.exe / .msi: the owner dropped installers on 2026-12-06. It attaches the exe to a GitHub Release. Manual run from the Actions tab gives the files as a build artifact only.
 - Not code-signed: SmartScreen shows "Windows protected your PC" → More info → Run anyway.
 - Location: `navigator.geolocation` via WebView2 → Windows location service (needs Settings → Privacy → Location on, incl. desktop apps), then the page's own bbox / time-zone / manual fallbacks. Origin is `https://tauri.localhost` (`useHttpsScheme`), so localStorage is separate from any browser copy.
 - External links: the template has a small hook that sends `http(s)` links to the default browser via `window.__TAURI__.opener` (only active inside the app).

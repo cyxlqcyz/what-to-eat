@@ -6,7 +6,7 @@
   "scripts": {
     "web": "node -e \"const f=require('fs');f.mkdirSync('dist',{recursive:true});f.copyFileSync('../../index.html','dist/index.html')\"",
     "dev": "npm run web && tauri dev",
-    "build": "npm run web && tauri build"
+    "build": "npm run web && tauri build --no-bundle"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.13.0"

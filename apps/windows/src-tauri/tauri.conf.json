@@ -25,8 +25,7 @@
     }
   },
   "bundle": {
-    "active": true,
-    "targets": ["nsis", "msi"],
+    "active": false,
     "publisher": "cyxlqcyz",
     "shortDescription": "Pick a dish, then find it nearby",
     "icon": [
@@ -34,14 +33,6 @@
       "icons/128x128.png",
       "icons/128x128@2x.png",
       "icons/icon.ico"
-    ],
-    "windows": {
-      "webviewInstallMode": { "type": "downloadBootstrapper" },
-      "nsis": {
-        "installMode": "currentUser",
-        "languages": ["English", "SimpChinese", "TradChinese"],
-        "displayLanguageSelector": false
-      }
-    }
+    ]
   }
 }
