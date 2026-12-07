@@ -72,7 +72,7 @@ python3 -m unittest discover -s tools/tests -v   # data tests; must pass before 
 - English and Chinese names must both be unique (script asserts this).
 - Traditional names come from OpenCC `s2tw` plus manual fixes in the script (面→麵, 幹炒→乾炒, 總彙→總匯, 卷→捲). **Check new Traditional names by eye.**
 - Diet tags are conservative: when a common version contains meat or lard (e.g. 麻婆豆腐, 鱼香茄子), it is not tagged vegetarian.
-- Current count: 377 dishes (cn 270, us 36, jp 17, sea 16, mx 14, west 14, kr 10).
+- Current count: 396 dishes (cn 289, us 36, jp 17, sea 16, mx 14, west 14, kr 10).
 
 ## Agreed functions
 

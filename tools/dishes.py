@@ -380,6 +380,25 @@ Braised Sea Cucumber with Scallion|葱烧海参|cn|p f
 Arctic Surf Clam Sashimi|刺身北极贝|jp|l h p f
 Salmon Sashimi|三文鱼刺身|jp|l h p f
 Sweet Shrimp Sashimi|甜虾刺身|jp|l h p f
+Chicken Stewed with Mushrooms|小鸡炖蘑菇|cn|p
+Sauerkraut & Pork Belly Stew|酸菜白肉|cn|
+Crispy Pork Strips in Sauce|溜肉段|cn|
+Northeastern Mixed Stew|东北乱炖|cn|
+Green Pepper & Dried Tofu|尖椒干豆腐|cn|s v g
+Braised Pork Spine|酱骨架|cn|p
+Pig-Slaughter Stew|杀猪菜|cn|
+Iron-Pot Stewed Goose|铁锅炖大鹅|cn|p
+Northeastern Mung Bean Sheet Salad|东北大拉皮|cn|l
+Pine Nut & Corn Stir-Fry|松仁玉米|cn|v
+Stir-Fried Pork Liver|熘肝尖|cn|
+Pork Skin Jelly|皮冻|cn|
+Candied Sweet Potato|拔丝地瓜|cn|v g k
+Snow-Coated Red Bean Fritters|雪衣豆沙|cn|v k
+Sticky Bean Buns|黏豆包|cn|b v g k
+Harbin Red Sausage|哈尔滨红肠|cn|k
+Shenyang Chicken Rack|沈阳鸡架|cn|n k
+Demoli Fish Stew|得莫利炖鱼|cn|p f
+Raw Vegetables with Dipping Sauce|蘸酱菜|cn|l h v
 """
 import json
 import os
@@ -395,7 +414,7 @@ INDEX = os.path.join(ROOT, 'index.html')
 CUISINES = ('cn', 'us', 'mx', 'jp', 'kr', 'sea', 'west')
 TAGS = 'bBnslhvgpfk'
 # OpenCC s2tw misses these food words; applied after conversion.
-TRAD_FIXES = [('面', '麵'), ('幹炒', '乾炒'), ('總彙', '總匯'), ('蝦卷', '蝦捲'), ('子卷', '子捲'), ('姜蔥', '薑蔥')]
+TRAD_FIXES = [('面', '麵'), ('幹炒', '乾炒'), ('總彙', '總匯'), ('蝦卷', '蝦捲'), ('子卷', '子捲'), ('姜蔥', '薑蔥'), ('幹豆腐', '乾豆腐')]
 
 
 def to_trad(zh, cc=None):
