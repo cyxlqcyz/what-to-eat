@@ -15,7 +15,7 @@ It picks a **dish**, not a restaurant: 269 Chinese, American, Tex-Mex, Japanese,
 
 - **Knows where you are.** GPS → city and country → region; offline bounding boxes and then your time zone as fallbacks; or pick a city by hand.
 - **Speaks your language.** China → 简体, Hong Kong / Taiwan → 繁體, elsewhere → English. Both names are always shown, with an Auto / 中 / EN switch.
-- **Filters that stick:** meal (breakfast, lunch & dinner, late-night 宵夜), spice, cuisine, and diet (vegetarian, vegan, light, healthy, high protein, halal-style). They're saved, so they act as your defaults.
+- **Filters that stick:** meal (breakfast, lunch & dinner, late-night 宵夜), spice, cuisine, and food tags (vegetarian, vegan, light, healthy, high protein, seafood, snack; picking several matches any of them). They're saved, so they act as your defaults.
 - **No repeats** of your last 6 picks; "Not this" re-rolls.
 - **Tap the dish name to copy it** (in the language shown), ready to paste into any app.
 - **Make it yours:** edit any dish's tags, hide dishes you never want, add your own dishes, see your last 10 picks.
@@ -67,7 +67,7 @@ Each line in `RAW` is `English | 简体 | cuisine | tags`:
 | Field | Values |
 |---|---|
 | cuisine | `cn` Chinese · `us` American · `mx` Tex-Mex · `jp` Japanese · `kr` Korean · `sea` SE Asian · `west` Western & other |
-| tags | `s` spicy · `l` light 清淡 · `h` healthy · `v` vegetarian · `g` vegan (also needs `v`) · `p` high protein · `m` halal-style · `b` good for breakfast · `B` breakfast only · `n` late-night 宵夜 |
+| tags | `s` spicy · `l` light 清淡 · `h` healthy · `v` vegetarian · `g` vegan (also needs `v`) · `p` high protein · `f` seafood · `k` snack · `b` good for breakfast · `B` breakfast only · `n` late-night 宵夜 |
 
 Traditional names are made with OpenCC (`s2tw`) plus a few fixes (面→麵 and others): check them by eye. Diet tags are conservative: if the common version has meat or lard (麻婆豆腐, 鱼香茄子), it isn't vegetarian.
 

@@ -85,7 +85,7 @@ struct Settings: Codable {
         meal = (try? c.decodeIfPresent(String.self, forKey: .meal)) ?? d.meal
         spice = (try? c.decodeIfPresent(String.self, forKey: .spice)) ?? d.spice
         cui = (try? c.decodeIfPresent([String].self, forKey: .cui)) ?? []
-        diet = (try? c.decodeIfPresent([String].self, forKey: .diet)) ?? []
+        diet = ((try? c.decodeIfPresent([String].self, forKey: .diet)) ?? []).filter { "lhvgpfk".contains($0) }  // drops retired tags (m = halal-style)
         hidden = (try? c.decodeIfPresent([String].self, forKey: .hidden)) ?? []
         mine = (try? c.decodeIfPresent([MyDish].self, forKey: .mine)) ?? []
         over = (try? c.decodeIfPresent([String: TagOverride].self, forKey: .over)) ?? [:]

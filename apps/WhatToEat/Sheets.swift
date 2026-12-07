@@ -67,7 +67,7 @@ struct DishEditor: View {
     @State private var isMine = false
     @State private var loaded = false
 
-    private let tagKeys = ["s", "l", "h", "v", "g", "p", "m", "b", "n"]
+    private let tagKeys = ["s", "l", "h", "v", "g", "p", "f", "k", "b", "n"]
 
     var body: some View {
         let L = m.L

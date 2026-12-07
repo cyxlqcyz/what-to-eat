@@ -118,7 +118,7 @@ final class RegionsTests: XCTestCase {
         XCTAssertEqual(Set(en.d.keys), Set(zht.d.keys))
         for s in [en, zhs, zht] {
             XCTAssertEqual(Set(s.cu.keys), Set(DishData.cuisines))
-            XCTAssertEqual(Set(s.tg.keys), Set("slhvgpmbn".map(String.init)))
+            XCTAssertEqual(Set(s.tg.keys), Set("slhvgpfkbn".map(String.init)))
         }
     }
 }
