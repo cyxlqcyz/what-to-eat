@@ -163,11 +163,12 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(m.pool.count, DishData.builtIn.filter { $0.c == "jp" || $0.c == "kr" }.count)
     }
 
-    func testDietFilterIsAnd() {
-        m.s.diet = ["v", "h"]
+    func testFoodTagFilterIsOr() {
+        m.s.diet = ["f", "k"]
         XCTAssertFalse(m.pool.isEmpty)
-        XCTAssertTrue(m.pool.allSatisfy { $0.has("v") && $0.has("h") })
-        XCTAssertEqual(m.pool.count, DishData.builtIn.filter { $0.has("v") && $0.has("h") }.count)
+        XCTAssertTrue(m.pool.allSatisfy { $0.has("f") || $0.has("k") })
+        XCTAssertEqual(m.pool.count, DishData.builtIn.filter { $0.has("f") || $0.has("k") }.count)
+        XCTAssertTrue(m.pool.contains { $0.has("f") && !$0.has("k") })
     }
 
     func testFiltersCombineAndReset() {

@@ -1,35 +1,36 @@
 # Dish database. Format: English | 简体 | cuisine | tags
 # tags: b=good for breakfast, B=breakfast only, n=late-night, s=spicy,
-#       l=light 清淡, h=healthy, v=vegetarian, g=vegan, p=high protein, m=halal-style
+#       l=light 清淡, h=healthy, v=vegetarian, g=vegan, p=high protein,
+#       f=seafood 海鲜 (fish & shellfish, incl. freshwater), k=snack 小吃
 RAW = """
-Grilled Fish|烤鱼|cn|s n p
+Grilled Fish|烤鱼|cn|s n p f
 Mala Hot Pot|麻辣火锅|cn|s n p
 Clear-Broth Hot Pot|清汤火锅|cn|l n p
 Chaoshan Beef Hot Pot|潮汕牛肉火锅|cn|l h p
 Malatang|麻辣烫|cn|s n
 Mapo Tofu|麻婆豆腐|cn|s
 Kung Pao Chicken|宫保鸡丁|cn|s p
-Boiled Fish in Chili Oil|水煮鱼|cn|s p
+Boiled Fish in Chili Oil|水煮鱼|cn|s p f
 Spicy Dry Pot|麻辣干锅|cn|s
 Dan Dan Noodles|担担面|cn|s
 Chongqing Noodles|重庆小面|cn|s b
-Spicy Crawfish|麻辣小龙虾|cn|s n
+Spicy Crawfish|麻辣小龙虾|cn|s n f
 Hunan Chili Pork|辣椒炒肉|cn|s
-Fish Head with Chopped Chili|剁椒鱼头|cn|s p
+Fish Head with Chopped Chili|剁椒鱼头|cn|s p f
 Twice-Cooked Pork|回锅肉|cn|s
 Saliva Chicken|口水鸡|cn|s p
-Xiaolongbao|小笼包|cn|b
-Shengjian Bao|生煎包|cn|b
+Xiaolongbao|小笼包|cn|b k
+Shengjian Bao|生煎包|cn|b k
 Scallion Oil Noodles|葱油拌面|cn|b
 Red-Braised Pork|红烧肉|cn|
 Sweet & Sour Spare Ribs|糖醋小排|cn|
 Wontons|馄饨|cn|b n l
-Jianbing|煎饼果子|cn|B
+Jianbing|煎饼果子|cn|B k
 Congee|粥|cn|b n l h
-Soy Milk & Youtiao|豆浆油条|cn|B v g
-Scallion Pancake|葱油饼|cn|b
+Soy Milk & Youtiao|豆浆油条|cn|B v g k
+Scallion Pancake|葱油饼|cn|b k
 Dim Sum|广式早茶|cn|b
-Rice Noodle Rolls|肠粉|cn|b l
+Rice Noodle Rolls|肠粉|cn|b l k
 Char Siu Rice|叉烧饭|cn|
 Roast Goose Rice|烧鹅饭|cn|
 Clay Pot Rice|煲仔饭|cn|
@@ -37,13 +38,13 @@ Wonton Noodles|云吞面|cn|n l
 Beef Chow Fun|干炒牛河|cn|n
 Peking Duck|北京烤鸭|cn|p
 Dumplings|饺子|cn|n
-Lanzhou Beef Noodles|兰州牛肉面|cn|b m p
-Lamb Skewers|羊肉串|cn|s n m p
-Big Plate Chicken|大盘鸡|cn|s m p
+Lanzhou Beef Noodles|兰州牛肉面|cn|b p
+Lamb Skewers|羊肉串|cn|s n p
+Big Plate Chicken|大盘鸡|cn|s p
 Oil-Splashed Noodles|油泼面|cn|s v g
-Rou Jia Mo|肉夹馍|cn|
+Rou Jia Mo|肉夹馍|cn|k
 Zha Jiang Mian|炸酱面|cn|
-Cumin Lamb|孜然羊肉|cn|s m p
+Cumin Lamb|孜然羊肉|cn|s p
 Chinese BBQ Skewers|烧烤撸串|cn|s n
 Tomato & Egg Rice|番茄炒蛋饭|cn|l v
 Yangzhou Fried Rice|扬州炒饭|cn|n
@@ -56,19 +57,19 @@ Crossing-the-Bridge Noodles|过桥米线|cn|l
 Hainanese Chicken Rice|海南鸡饭|sea|l h p
 Braised Beef Noodles|红烧牛肉面|cn|p
 Braised Pork Rice|卤肉饭|cn|
-Hairy Crab|大闸蟹|cn|l p
+Hairy Crab|大闸蟹|cn|l p f
 Drunken Chicken|醉鸡|cn|l p
 Shanghai Pork Chop|上海炸猪排|cn|
 Shanghai Fried Noodles|上海粗炒|cn|n
-Yellow Croaker Noodles|黄鱼面|cn|l
-Steamed Fish|清蒸鱼|cn|l h p
+Yellow Croaker Noodles|黄鱼面|cn|l f
+Steamed Fish|清蒸鱼|cn|l h p f
 White-Cut Chicken|白切鸡|cn|l h p
 Di San Xian|地三鲜|cn|v g
 Stir-Fried Greens|清炒时蔬|cn|l h v g
 Smashed Cucumber Salad|拍黄瓜|cn|l h v g
 Buddha's Delight|罗汉斋|cn|l h v g
 Steamed Egg Custard|鸡蛋羹|cn|l h v
-Savory Tofu Pudding|咸豆花|cn|B
+Savory Tofu Pudding|咸豆花|cn|B k
 Buffalo Wings|水牛城辣鸡翅|us|s n p
 Texas Brisket|德州烟熏牛胸肉|us|p
 Smoked Pork Ribs|烟熏猪肋排|us|p
@@ -81,86 +82,86 @@ Chicken Tenders|炸鸡柳|us|n
 Mac & Cheese|芝士通心粉|us|v
 Chicken-Fried Steak|乡村炸牛排|us|
 Philly Cheesesteak|费城芝士牛肉三明治|us|
-Hot Dog|热狗|us|n
+Hot Dog|热狗|us|n k
 Ribeye Steak|肋眼牛排|us|p
 Pancakes|美式松饼|us|B v
 Biscuits & Gravy|美式司康配肉汁|us|B
 Chicken & Waffles|炸鸡配华夫饼|us|b
-Bagel & Lox|三文鱼贝果|us|B
-Kolaches|捷克馅饼|us|B
+Bagel & Lox|三文鱼贝果|us|B f
+Kolaches|捷克馅饼|us|B k
 Avocado Toast|牛油果吐司|us|b l h v
 Club Sandwich|总汇三明治|us|
 Caesar Salad|凯撒沙拉|us|l
 Cobb Salad|科布沙拉|us|h p
-Grilled Salmon Salad|烤三文鱼沙拉|us|l h p
+Grilled Salmon Salad|烤三文鱼沙拉|us|l h p f
 Grilled Chicken Bowl|烤鸡肉饭碗|us|h p
 Veggie Burger|素食汉堡|us|h v
-Poke Bowl|夏威夷波奇饭|us|l h p
-Clam Chowder|蛤蜊浓汤|us|
-Lobster Roll|龙虾卷|us|p
+Poke Bowl|夏威夷波奇饭|us|l h p f
+Clam Chowder|蛤蜊浓汤|us|f
+Lobster Roll|龙虾卷|us|p f
 Pepperoni Pizza|意式辣香肠披萨|us|n
-Cajun Crawfish Boil|卡津小龙虾|us|s
+Cajun Crawfish Boil|卡津小龙虾|us|s f
 Gumbo|秋葵浓汤|us|s
-Shrimp Po' Boy|炸虾三明治|us|
-Shrimp & Grits|鲜虾玉米粥|us|
-Fried Catfish|炸鲶鱼|us|
+Shrimp Po' Boy|炸虾三明治|us|f
+Shrimp & Grits|鲜虾玉米粥|us|f
+Fried Catfish|炸鲶鱼|us|f
 Fajitas|铁板法士达|mx|p
 Tacos al Pastor|墨西哥烤肉塔可|mx|n
 Birria Tacos|墨西哥炖肉塔可|mx|s n
 Breakfast Tacos|早餐塔可|mx|B
 Cheese Enchiladas|芝士恩奇拉达|mx|v
-Queso & Chips|芝士酱玉米片|mx|n v
+Queso & Chips|芝士酱玉米片|mx|n v k
 Burrito|墨西哥卷饼|mx|n
 Bean & Rice Burrito|豆子米饭卷饼|mx|
 Cheese Quesadilla|墨西哥芝士薄饼|mx|n v
 Burrito Bowl|墨西哥饭碗|mx|h p
 Carne Asada|墨西哥烤牛排|mx|p
-Tamales|墨西哥粽子|mx|
+Tamales|墨西哥粽子|mx|k
 Tortilla Soup|墨西哥玉米饼汤|mx|l
 Tonkotsu Ramen|豚骨拉面|jp|n
-Sushi|寿司|jp|l h p
-Sashimi|刺身|jp|l h p
+Sushi|寿司|jp|l h p f
+Sashimi|刺身|jp|l h p f
 Tonkatsu|日式炸猪排|jp|
 Udon|乌冬面|jp|l
 Japanese Curry Rice|日式咖喱饭|jp|
 Gyudon|牛丼|jp|b n
-Yakitori|日式烤串|jp|n p
+Yakitori|日式烤串|jp|n p k
 Sukiyaki|寿喜烧|jp|p
-Unagi Don|鳗鱼饭|jp|p
+Unagi Don|鳗鱼饭|jp|p f
 Vegetable Tempura|蔬菜天妇罗|jp|v
-Onigiri|饭团|jp|b l
+Onigiri|饭团|jp|b l k
 Korean BBQ|韩式烤肉|kr|n p
 Korean Fried Chicken|韩式炸鸡|kr|n
 Bibimbap|石锅拌饭|kr|h
 Kimchi Stew|泡菜汤|kr|s
-Tteokbokki|辣炒年糕|kr|s n
+Tteokbokki|辣炒年糕|kr|s n k
 Army Stew|部队锅|kr|s n
 Soft Tofu Stew|嫩豆腐汤|kr|s l
 Naengmyeon|韩式冷面|kr|l
 Pho|越南河粉|sea|b n l h
 Banh Mi|越南法棍三明治|sea|b
-Viet-Cajun Crawfish|越式卡津小龙虾|sea|s
+Viet-Cajun Crawfish|越式卡津小龙虾|sea|s f
 Vermicelli Bowl|越南拌米粉|sea|l h
-Fresh Spring Rolls|越南鲜春卷|sea|l h
+Fresh Spring Rolls|越南鲜春卷|sea|l h k
 Pad Thai|泰式炒河粉|sea|
-Tom Yum Soup|冬阴功汤|sea|s l
+Tom Yum Soup|冬阴功汤|sea|s l f
 Green Curry|泰式绿咖喱|sea|s
 Pad Kra Pao|泰式打抛饭|sea|s
 Thai Papaya Salad|青木瓜沙拉|sea|s l h
 Laksa|叻沙|sea|s
-Nasi Lemak|椰浆饭|sea|m
-Satay|沙爹串|sea|m p
+Nasi Lemak|椰浆饭|sea|
+Satay|沙爹串|sea|p k
 Spaghetti Bolognese|肉酱意面|west|
 Carbonara|培根蛋酱意面|west|
 Margherita Pizza|玛格丽特披萨|west|v
 Lasagna|意式千层面|west|
 Mushroom Risotto|蘑菇烩饭|west|
 Pasta Primavera|时蔬意面|west|l v
-Fish & Chips|炸鱼薯条|west|
+Fish & Chips|炸鱼薯条|west|f
 Greek Salad|希腊沙拉|west|l h v
-Chicken Shawarma|鸡肉沙威玛|west|m p
-Lamb Kebab Plate|烤羊肉卡巴布|west|m p
-Falafel Wrap|鹰嘴豆丸子卷|west|h v g
+Chicken Shawarma|鸡肉沙威玛|west|p
+Lamb Kebab Plate|烤羊肉卡巴布|west|p
+Falafel Wrap|鹰嘴豆丸子卷|west|h v g k
 Hummus Plate|鹰嘴豆泥拼盘|west|l h v g
 Butter Chicken|印度黄油鸡|west|
 Chana Masala|印度咖喱鹰嘴豆|west|s v
@@ -172,105 +173,213 @@ Fish-Fragrant Shredded Pork|鱼香肉丝|cn|s
 Fish-Fragrant Eggplant|鱼香茄子|cn|s
 Dry-Fried Green Beans|干煸四季豆|cn|s
 Chuan Chuan Xiang|串串香|cn|s n
-Pickled-Cabbage Fish|酸菜鱼|cn|s p
+Pickled-Cabbage Fish|酸菜鱼|cn|s p f
 Mala Xiang Guo|麻辣香锅|cn|s
 Sichuan Cold Noodles|四川凉面|cn|s
 Wontons in Chili Oil|红油抄手|cn|s
 Zhong Dumplings|钟水饺|cn|s
 Spicy Rabbit Head|麻辣兔头|cn|s n
 Mao's Red-Braised Pork|毛氏红烧肉|cn|
-Changsha Stinky Tofu|长沙臭豆腐|cn|s n
+Changsha Stinky Tofu|长沙臭豆腐|cn|s n k
 Hunan Rice Noodles|湖南米粉|cn|s b
 Cured Pork with Garlic Sprouts|蒜苗炒腊肉|cn|s
-Shrimp Dumplings|虾饺|cn|b l
-Siu Mai|烧卖|cn|b
-Char Siu Bao|叉烧包|cn|b
-Egg Tarts|蛋挞|cn|b
-Salt & Pepper Shrimp|椒盐虾|cn|p
+Shrimp Dumplings|虾饺|cn|b l f k
+Siu Mai|烧卖|cn|b k
+Char Siu Bao|叉烧包|cn|b k
+Egg Tarts|蛋挞|cn|b k
+Salt & Pepper Shrimp|椒盐虾|cn|p f
 Crispy Roast Pork|脆皮烧肉|cn|p
 Soy Sauce Chicken|豉油鸡|cn|p
 Beef Brisket Noodles|牛腩面|cn|p
 Cantonese Slow-Cooked Soup|广式老火汤|cn|l h
 Steamed Ribs with Black Bean|豉汁蒸排骨|cn|b
-Pineapple Bun & Milk Tea|菠萝包配奶茶|cn|B
+Pineapple Bun & Milk Tea|菠萝包配奶茶|cn|B k
 Baked Pork Chop Rice|焗猪扒饭|cn|
-Typhoon Shelter Crab|避风塘炒蟹|cn|s p
+Typhoon Shelter Crab|避风塘炒蟹|cn|s p f
 Braised Lion's Head Meatballs|红烧狮子头|cn|
-Shanghai Smoked Fish|上海熏鱼|cn|
+Shanghai Smoked Fish|上海熏鱼|cn|f
 Shanghai Stir-Fried Rice Cakes|上海炒年糕|cn|
 Shanghai Vegetable Rice|菜饭|cn|
 Pork Belly with Preserved Greens|梅菜扣肉|cn|
 Dongpo Pork|东坡肉|cn|
-West Lake Fish in Vinegar|西湖醋鱼|cn|l p
-Squirrel-Shaped Mandarin Fish|松鼠鳜鱼|cn|
+West Lake Fish in Vinegar|西湖醋鱼|cn|l p f
+Squirrel-Shaped Mandarin Fish|松鼠鳜鱼|cn|f
 Beggar's Chicken|叫花鸡|cn|p
-Longjing Tea Shrimp|龙井虾仁|cn|l h p
+Longjing Tea Shrimp|龙井虾仁|cn|l h p f
 Pian'erchuan Noodles|片儿川|cn|l
 Nanjing Salted Duck|盐水鸭|cn|l p
-Duck Blood Vermicelli Soup|鸭血粉丝汤|cn|l
+Duck Blood Vermicelli Soup|鸭血粉丝汤|cn|l k
 Aozao Noodles|奥灶面|cn|b
-Sticky Rice Roll|粢饭团|cn|B
+Sticky Rice Roll|粢饭团|cn|B k
 Guo Bao Rou|锅包肉|cn|
 Pork Stewed with Vermicelli|猪肉炖粉条|cn|
-Copper-Pot Lamb Hot Pot|老北京涮羊肉|cn|l m p
-Lamb Paomo|羊肉泡馍|cn|m
-Liangpi Cold Noodles|凉皮|cn|s v
+Copper-Pot Lamb Hot Pot|老北京涮羊肉|cn|l p
+Lamb Paomo|羊肉泡馍|cn|
+Liangpi Cold Noodles|凉皮|cn|s v k
 Knife-Cut Noodles|刀削面|cn|
-Baozi|包子|cn|b
-Pot Stickers|锅贴|cn|b
-Donkey Meat Burger|驴肉火烧|cn|p
-Xinjiang Pilaf|新疆手抓饭|cn|m
-Xinjiang Lagman Noodles|新疆拌面|cn|m
-Roast Lamb Leg|烤羊腿|cn|n m p
-Guizhou Sour Fish Soup|酸汤鱼|cn|s p
+Baozi|包子|cn|b k
+Pot Stickers|锅贴|cn|b k
+Donkey Meat Burger|驴肉火烧|cn|p k
+Xinjiang Pilaf|新疆手抓饭|cn|
+Xinjiang Lagman Noodles|新疆拌面|cn|
+Roast Lamb Leg|烤羊腿|cn|n p
+Guizhou Sour Fish Soup|酸汤鱼|cn|s p f
 Yunnan Mushroom Hot Pot|云南菌子火锅|cn|l h
-Grilled Cold Noodles|烤冷面|cn|n
-Oyster Omelette|蚵仔煎|cn|n
-Taiwanese Popcorn Chicken|盐酥鸡|cn|n
+Grilled Cold Noodles|烤冷面|cn|n k
+Oyster Omelette|蚵仔煎|cn|n f k
+Taiwanese Popcorn Chicken|盐酥鸡|cn|n k
 Three-Cup Chicken|三杯鸡|cn|p
 Beef Ball Kway Teow|牛肉丸粿条|cn|l
 Hot & Sour Shredded Potatoes|酸辣土豆丝|cn|s v g
 Garlic Broccoli|蒜蓉西兰花|cn|l h v g
 Home-Style Tofu|家常豆腐|cn|
 Egg Fried Rice|蛋炒饭|cn|n v
-Garlic Vermicelli Scallops|蒜蓉粉丝蒸扇贝|cn|l p
+Garlic Vermicelli Scallops|蒜蓉粉丝蒸扇贝|cn|l p f
 Cola Chicken Wings|可乐鸡翅|cn|
-Braised Prawns|油焖大虾|cn|p
+Braised Prawns|油焖大虾|cn|p f
 Lotus Root & Pork Rib Soup|莲藕排骨汤|cn|l h
 Old Hen Chicken Soup|老母鸡汤|cn|l h p
 Wuhan Hot Dry Noodles|热干面|cn|b
-Spicy Braised Duck Neck|卤鸭脖|cn|s n
+Spicy Braised Duck Neck|卤鸭脖|cn|s n k
 Tomato Hot Pot|番茄火锅|cn|l
 Spiced Braised Beef|酱牛肉|cn|p
 Griddle Barbecue|炙子烤肉|cn|n p
 Braised Pork Knuckle|酱肘子|cn|p
-Fried Dough Twists|麻花|cn|
+Fried Dough Twists|麻花|cn|k
 Dragon Beard Noodles|龙须面|cn|l
 Minjian Noodles|抿尖面|cn|
 Cat's Ear Noodles|猫耳朵|cn|
-Taigu Cake|太谷饼|cn|b
-Mooncake|月饼|cn|
+Taigu Cake|太谷饼|cn|b k
+Mooncake|月饼|cn|k
 Soy-Braised Pork|酱肉|cn|p
-Roast Whole Lamb|烤全羊|cn|m p
-Smoked Pork Flatbread|熏肉大饼|cn|p
-Sesame Cake|麻饼|cn|
-Shaobing|烧饼|cn|b
-Zongzi|粽子|cn|b
+Roast Whole Lamb|烤全羊|cn|p
+Smoked Pork Flatbread|熏肉大饼|cn|p k
+Sesame Cake|麻饼|cn|k
+Shaobing|烧饼|cn|b k
+Zongzi|粽子|cn|b k
 Buddha Jumps Over the Wall|佛跳墙|cn|p
 Braised Whole Chicken|扒鸡|cn|p
 Hu La Tang|胡辣汤|cn|s b
-Soup-Filled Buns|灌汤包|cn|b
+Soup-Filled Buns|灌汤包|cn|b k
 Haozi Noodles|蒿子面|cn|
-Hand-Grabbed Mutton|手抓羊肉|cn|m p
-Nang Flatbread|馕|cn|b m
+Hand-Grabbed Mutton|手抓羊肉|cn|p
+Nang Flatbread|馕|cn|b k
 Texas Hot Links|德州烟熏香肠|us|p
 Breakfast Burrito|早餐卷饼|mx|B
 Bun Bo Hue|顺化牛肉粉|sea|s
 Broken Rice Plate|越南碎米饭|sea|
-Karaage|日式炸鸡块|jp|n
+Karaage|日式炸鸡块|jp|n k
 Okonomiyaki|大阪烧|jp|n
 Bulgogi|韩式烤牛肉|kr|p
 Samgyetang|参鸡汤|kr|l h p
+Yan Du Xian (Bamboo Shoot & Pork Soup)|腌笃鲜|cn|l
+Shanghai Oil-Fried River Shrimp|油爆虾|cn|p f
+Braised Kao Fu (Wheat Gluten)|四喜烤麸|cn|v g
+Braised Pork Intestines with Clover Sprouts|草头圈子|cn|
+Pork Chop with Rice Cakes|排骨年糕|cn|
+Eight-Treasure Spicy Sauce|八宝辣酱|cn|s
+Sizzling Eel Shreds|响油鳝丝|cn|p f
+Crab-Shell Sesame Pastry|蟹壳黄|cn|b k
+Fresh Pork Mooncake|鲜肉月饼|cn|b k
+Shanghai Borscht|罗宋汤|cn|
+Luzhu Huoshao (Beijing Offal Stew)|卤煮火烧|cn|n
+Beijing Quick-Boiled Tripe|爆肚|cn|p
+Chao Gan (Stewed Liver & Intestines)|炒肝|cn|b
+Shredded Pork in Beijing Sauce|京酱肉丝|cn|
+Douzhi & Jiaoquan|豆汁焦圈|cn|B v g k
+Door-Nail Beef Pie|门钉肉饼|cn|k
+Candied Hawthorn Skewers|糖葫芦|cn|v g k
+Rolling Donkey (Sticky Rice Roll)|驴打滚|cn|v g k
+Guobacai (Tianjin Pancake Strips in Gravy)|锅巴菜|cn|B k
+Tianjin Fried Rice Cake|炸糕|cn|b v g k
+Tianjin Pork Buns|天津包子|cn|b k
+Lao Bao San (Tianjin Pork Trio Stir-Fry)|老爆三|cn|
+Tianjin Crispy Carp|罾蹦鲤鱼|cn|p f
+Sampan Congee|艇仔粥|cn|b n
+Jidi Congee (Pork Offal Congee)|及第粥|cn|b
+Century Egg & Pork Congee|皮蛋瘦肉粥|cn|b n l
+Baiyun Pork Trotters|白云猪手|cn|
+Sizzling Chicken Claypot|啫啫鸡煲|cn|p
+Double-Skin Milk Pudding|双皮奶|cn|v k
+Cantonese Beef Offal Stew|牛杂|cn|n k
+Curry Fish Balls|咖喱鱼蛋|cn|s n f k
+Cart Noodles|车仔面|cn|n k
+Hong Kong French Toast|西多士|cn|b v k
+Egg Waffles|鸡蛋仔|cn|v k
+Luncheon Meat & Egg Noodles|餐蛋面|cn|B
+Imitation Shark Fin Soup|碗仔翅|cn|n k
+Zha Leung (Rice Roll with Youtiao)|炸两|cn|b k
+Steamed Chicken Feet|凤爪|cn|b k
+Lo Mai Gai (Sticky Rice in Lotus Leaf)|糯米鸡|cn|b k
+Turnip Cake|萝卜糕|cn|b k
+Custard Lava Bun|流沙包|cn|b v k
+Chaoshan Braised Goose|潮汕卤鹅|cn|p
+Hakka Stuffed Tofu|客家酿豆腐|cn|
+Hakka Salt-Baked Chicken|盐焗鸡|cn|p
+Longjiang Pork Knuckle Rice|隆江猪脚饭|cn|
+Chaoshan Seafood Claypot Congee|潮汕砂锅粥|cn|n l f
+Stir-Fried Spinach|清炒菠菜|cn|l h v g
+Spicy Stir-Fried Cabbage|炝炒卷心菜|cn|s v g
+Dry-Pot Cauliflower|干锅花菜|cn|s
+Lettuce in Oyster Sauce|蚝油生菜|cn|l h
+Blanched Choy Sum|白灼菜心|cn|l h v g
+Garlic Water Spinach|蒜蓉空心菜|cn|l h v g
+Vinegar-Glazed Napa Cabbage|醋溜白菜|cn|l v g
+Bok Choy with Shiitake|香菇油菜|cn|l h v g
+Stir-Fried Snow Peas|清炒荷兰豆|cn|l h v g
+Stir-Fried Pea Shoots|清炒豆苗|cn|l h v g
+Braised Eggplant|红烧茄子|cn|v g
+Braised Spring Bamboo Shoots|油焖笋|cn|v g
+Wood Ear Mushroom Salad|凉拌木耳|cn|l h v g
+Celery & Lily Bulb Stir-Fry|西芹百合|cn|l h v g
+Kelp Salad|凉拌海带丝|cn|l h v g
+Stir-Fried Luffa|清炒丝瓜|cn|l h v g
+Garlic Amaranth Greens|蒜蓉苋菜|cn|l h v g
+Stir-Fried Lotus Root|清炒藕片|cn|l h v g
+Blistered Green Peppers|虎皮青椒|cn|s v g
+Gai Lan with Ginger|姜汁芥兰|cn|l h v g
+Stir-Fried Baby Bok Choy (Jimaocai)|清炒鸡毛菜|cn|l h v g
+Malantou with Pressed Tofu|马兰头拌香干|cn|l h v g
+Qiang Bing (Thick Scallion Flatbread)|羌饼|cn|b k
+Egg-Filled Pancake|鸡蛋灌饼|cn|b v k
+Hand-Pulled Flatbread|手抓饼|cn|b k
+Pork Buns|鲜肉包|cn|b k
+Vegetable Buns|菜包|cn|b v k
+Red Bean Buns|豆沙包|cn|b v g k
+Custard Buns|奶黄包|cn|b v k
+Chive Pockets|韭菜盒子|cn|b v k
+Radish Fritters|油墩子|cn|b k
+Fried Sticky Rice Cake|粢饭糕|cn|B v g k
+Roasted Sweet Potato|烤红薯|cn|h v g k
+Hot & Sour Sweet Potato Noodles|酸辣粉|cn|s n k
+Crab-Stuffed Orange|蟹酿橙|cn|l p f
+Crab Roe & Fat Rice (Tu Huang You)|秃黄油拌饭|cn|f
+Crab Roe Noodles|蟹黄拌面|cn|f
+Crab Xiaolongbao|蟹粉小笼|cn|b f k
+Crab Roe Tofu|蟹粉豆腐|cn|f
+Crab Meat Lion's Head|蟹粉狮子头|cn|f
+Drunken Crab|醉蟹|cn|f
+Shanghai Batter-Fried Crab|面拖蟹|cn|f
+Steamed Swimming Crab|清蒸梭子蟹|cn|l h p f
+Swimming Crab with Rice Cakes|年糕炒梭子蟹|cn|f
+Spicy Crab|香辣蟹|cn|s n f
+Ginger-Scallion Mud Crab|姜葱炒肉蟹|cn|p f
+Poached Greasyback Shrimp|白灼基围虾|cn|l h p f
+Salt & Pepper Mantis Shrimp|椒盐皮皮虾|cn|n f
+Steamed Grouper|清蒸石斑鱼|cn|l h p f
+Braised Hairtail|红烧带鱼|cn|p f
+Yellow Croaker & Pickled Greens Soup|雪菜大汤黄鱼|cn|l p f
+Crucian Carp & Radish Soup|萝卜丝鲫鱼汤|cn|l h f
+Garlic Grilled Oysters|蒜蓉烤生蚝|cn|n p f
+Steamed Abalone with Garlic|蒜蓉蒸鲍鱼|cn|p f
+Razor Clams with Scallion Oil|葱油蛏子|cn|l f
+Spicy Stir-Fried Clams|辣炒花蛤|cn|s n f
+Teppan Squid|铁板鱿鱼|cn|n f k
+Lobster in Superior Stock|上汤焗龙虾|cn|p f
+Braised Sea Cucumber with Scallion|葱烧海参|cn|p f
+Arctic Surf Clam Sashimi|刺身北极贝|jp|l h p f
+Salmon Sashimi|三文鱼刺身|jp|l h p f
+Sweet Shrimp Sashimi|甜虾刺身|jp|l h p f
 """
 import json
 import os
@@ -284,9 +393,9 @@ TEMPLATE = os.path.join(HERE, 'app.template.html')
 INDEX = os.path.join(ROOT, 'index.html')
 
 CUISINES = ('cn', 'us', 'mx', 'jp', 'kr', 'sea', 'west')
-TAGS = 'bBnslhvgpm'
+TAGS = 'bBnslhvgpfk'
 # OpenCC s2tw misses these food words; applied after conversion.
-TRAD_FIXES = [('面', '麵'), ('幹炒', '乾炒'), ('總彙', '總匯'), ('蝦卷', '蝦捲'), ('子卷', '子捲')]
+TRAD_FIXES = [('面', '麵'), ('幹炒', '乾炒'), ('總彙', '總匯'), ('蝦卷', '蝦捲'), ('子卷', '子捲'), ('姜蔥', '薑蔥')]
 
 
 def to_trad(zh, cc=None):

@@ -21,7 +21,7 @@ struct Strings {
         "dine": "Dine-in", "deliv": "Delivery", "find": "Where to get it", "pickFirst": "Pick a dish first.",
         "searches": "Searches “%s”", "copies": "Copies “%s” — paste in search", "filters": "Filters", "meal": "Meal",
         "any": "Any", "bfast": "Breakfast", "main": "Lunch & dinner", "late": "Late-night", "spice": "Spice",
-        "hot": "Spicy", "mild": "Not spicy", "cui": "Cuisine", "diet": "Diet", "reset": "Reset filters",
+        "hot": "Spicy", "mild": "Not spicy", "cui": "Cuisine", "diet": "Food", "reset": "Reset filters",
         "match": "%n dishes match", "none": "Nothing matches", "noneSub": "Loosen a filter or reset them.",
         "mine": "My dishes", "add": "Add a dish", "hidden": "Hidden dishes", "unhide": "Show again", "hist": "Recent picks",
         "ready": "Tap the button — your dish prints here", "readySub": "Your filters are remembered.",
@@ -33,14 +33,14 @@ struct Strings {
         "note": "Diet tags are a best guess — recipes vary by restaurant. Filters and your dishes are saved on this device.",
         "hiddenT": "Hidden. Undo under Hidden dishes.", "nameReq": "Enter at least one name.",
     ], cu: ["cn": "Chinese", "us": "American", "mx": "Tex-Mex", "jp": "Japanese", "kr": "Korean", "sea": "SE Asian", "west": "Western & other"],
-       tg: ["s": "Spicy", "l": "Light", "h": "Healthy", "v": "Vegetarian", "g": "Vegan", "p": "High protein", "m": "Halal-style", "b": "Breakfast", "n": "Late-night"])
+       tg: ["s": "Spicy", "l": "Light", "h": "Healthy", "v": "Vegetarian", "g": "Vegan", "p": "High protein", "f": "Seafood", "k": "Snack", "b": "Breakfast", "n": "Late-night"])
 
     static let zhs = Strings(d: [
         "pick": "帮我选", "again": "换一个", "copy": "复制菜名", "edit": "改标签", "hide": "不再推荐",
         "dine": "堂食", "deliv": "外卖", "find": "去哪吃", "pickFirst": "先选一道菜。",
         "searches": "搜索“%s”", "copies": "已复制“%s”，粘贴到搜索", "filters": "筛选", "meal": "餐段",
         "any": "不限", "bfast": "早餐", "main": "正餐", "late": "宵夜", "spice": "辣度",
-        "hot": "要辣", "mild": "不辣", "cui": "菜系", "diet": "饮食", "reset": "重置筛选",
+        "hot": "要辣", "mild": "不辣", "cui": "菜系", "diet": "食物", "reset": "重置筛选",
         "match": "符合 %n 道", "none": "没有符合的菜", "noneSub": "放宽或重置筛选条件。",
         "mine": "我的菜", "add": "添加菜品", "hidden": "已隐藏", "unhide": "恢复", "hist": "最近选过",
         "ready": "点按钮，今天吃什么就印在这里", "readySub": "筛选会自动记住。",
@@ -52,14 +52,14 @@ struct Strings {
         "note": "饮食标签仅供参考，各店做法不同。筛选和你的菜保存在本机。",
         "hiddenT": "已隐藏，可在“已隐藏”中恢复。", "nameReq": "请至少填写一个名称。",
     ], cu: ["cn": "中餐", "us": "美式", "mx": "墨西哥", "jp": "日料", "kr": "韩餐", "sea": "东南亚", "west": "西餐及其他"],
-       tg: ["s": "辣", "l": "清淡", "h": "健康", "v": "素食", "g": "纯素", "p": "高蛋白", "m": "清真", "b": "早餐", "n": "宵夜"])
+       tg: ["s": "辣", "l": "清淡", "h": "健康", "v": "素食", "g": "纯素", "p": "高蛋白", "f": "海鲜", "k": "小吃", "b": "早餐", "n": "宵夜"])
 
     static let zht = Strings(d: [
         "pick": "幫我選", "again": "換一個", "copy": "複製菜名", "edit": "改標籤", "hide": "不再推薦",
         "dine": "堂食", "deliv": "外賣", "find": "去哪吃", "pickFirst": "先選一道菜。",
         "searches": "搜尋「%s」", "copies": "已複製「%s」，貼到搜尋", "filters": "篩選", "meal": "餐段",
         "any": "不限", "bfast": "早餐", "main": "正餐", "late": "宵夜", "spice": "辣度",
-        "hot": "要辣", "mild": "不辣", "cui": "菜系", "diet": "飲食", "reset": "重置篩選",
+        "hot": "要辣", "mild": "不辣", "cui": "菜系", "diet": "食物", "reset": "重置篩選",
         "match": "符合 %n 道", "none": "沒有符合的菜", "noneSub": "放寬或重置篩選條件。",
         "mine": "我的菜", "add": "新增菜品", "hidden": "已隱藏", "unhide": "恢復", "hist": "最近選過",
         "ready": "按一下，今天吃什麼就印在這裡", "readySub": "篩選會自動記住。",
@@ -71,5 +71,5 @@ struct Strings {
         "note": "飲食標籤僅供參考，各店做法不同。篩選和你的菜儲存在本機。",
         "hiddenT": "已隱藏，可在「已隱藏」中恢復。", "nameReq": "請至少填寫一個名稱。",
     ], cu: ["cn": "中餐", "us": "美式", "mx": "墨西哥", "jp": "日料", "kr": "韓餐", "sea": "東南亞", "west": "西餐及其他"],
-       tg: ["s": "辣", "l": "清淡", "h": "健康", "v": "素食", "g": "純素", "p": "高蛋白", "m": "清真", "b": "早餐", "n": "宵夜"])
+       tg: ["s": "辣", "l": "清淡", "h": "健康", "v": "素食", "g": "純素", "p": "高蛋白", "f": "海鮮", "k": "小吃", "b": "早餐", "n": "宵夜"])
 }

@@ -34,7 +34,7 @@ python3 -m unittest discover -s tools/tests -v   # data tests; must pass before 
 
 ## Tests and CI
 
-- `tools/tests/test_dishes.py` (stdlib unittest): unique EN/简/繁 names, valid fields, 繁體 fully converted (s2tw idempotent, 麵 not 面), diet tags conservative (meat words vs `v`, egg/dairy vs `g`, pork vs `m`, known lard/meat dishes like 麻婆豆腐 not `v`), generated files in sync, the "Current count" line below matches, and the web template's REG/A/CC/PRESETS tables equal `Regions.swift`. When adding a dish trips a word-list false positive (e.g. 希腊 contains 腊), add the phrase to the `*_OK` list.
+- `tools/tests/test_dishes.py` (stdlib unittest): unique EN/简/繁 names, valid fields, 繁體 fully converted (s2tw idempotent, 麵 not 面), diet tags conservative (meat words vs `v`, egg/dairy vs `g`, seafood `f` never `v`, known lard/meat dishes like 麻婆豆腐 not `v`), generated files in sync, the "Current count" line below matches, and the web template's REG/A/CC/PRESETS tables equal `Regions.swift`. When adding a dish trips a word-list false positive (e.g. 希腊 contains 腊), add the phrase to the `*_OK` list.
 - `tools/tests/web.test.mjs`: Playwright smoke test of `index.html` (offline, US/CN/TW). `npm install --prefix tools/tests && npm test --prefix tools/tests`.
 - `apps/WhatToEatTests/` (XCTest, hosted in the app, folder-synced): Regions + AppModel logic. `AppModel(defaults:)` takes a throwaway UserDefaults suite in tests.
 - `.github/workflows/ci.yml`: all three suites + iOS Simulator build + universal Mac Release build, on every push/PR (macos-latest, ad-hoc signing via `CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=`; tests also need `ENABLE_HARDENED_RUNTIME=NO`).
@@ -67,18 +67,18 @@ python3 -m unittest discover -s tools/tests -v   # data tests; must pass before 
 | Field | Values |
 |---|---|
 | cuisine | `cn` Chinese · `us` American · `mx` Tex-Mex · `jp` Japanese · `kr` Korean · `sea` SE Asian · `west` Western & other |
-| tags | `s` spicy · `l` light 清淡 · `h` healthy · `v` vegetarian · `g` vegan (must also have `v`) · `p` high protein · `m` halal-style · `b` good for breakfast · `B` breakfast only · `n` late-night 宵夜 |
+| tags | `s` spicy · `l` light 清淡 · `h` healthy · `v` vegetarian · `g` vegan (must also have `v`) · `p` high protein · `f` seafood 海鲜 (fish & shellfish, freshwater too) · `k` snack 小吃 · `b` good for breakfast · `B` breakfast only · `n` late-night 宵夜 |
 
 - English and Chinese names must both be unique (script asserts this).
 - Traditional names come from OpenCC `s2tw` plus manual fixes in the script (面→麵, 幹炒→乾炒, 總彙→總匯, 卷→捲). **Check new Traditional names by eye.**
 - Diet tags are conservative: when a common version contains meat or lard (e.g. 麻婆豆腐, 鱼香茄子), it is not tagged vegetarian.
-- Current count: 269 dishes (cn 165, us 36, sea 16, mx 14, jp 14, west 14, kr 10).
+- Current count: 377 dishes (cn 270, us 36, jp 17, sea 16, mx 14, west 14, kr 10).
 
 ## Agreed functions
 
 1. Location from GPS → reverse geocode (BigDataCloud client API) → region; offline bounding-box fallback; then time-zone fallback; manual city picker. Any city works.
 2. Language follows location: CN → 简体, HK/TW → 繁體, elsewhere → English. Both names always shown; manual Auto / 中 / EN toggle.
-3. Filters: meal, spice, cuisine (multi), diet (multi, AND). No price filter (removed). Saved in localStorage, so they act as "always on" defaults.
+3. Filters: meal, spice, cuisine (multi), food tags (multi, OR: any selected tag matches; label Food/食物; 清真 halal-style tag removed 2026-12-07). No price filter (removed). Saved in localStorage, so they act as "always on" defaults.
 4. Pick with short shuffle animation; "Not this" re-roll; no repeats of last 6 picks.
 5. Dine-in / Delivery buttons per region (`REG` and `A` objects in the template):
 

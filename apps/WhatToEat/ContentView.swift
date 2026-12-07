@@ -202,7 +202,7 @@ struct TicketView: View {
         let L = m.L
         var out = [Opt(id: "cu", label: L.cu[d.c] ?? d.c)]
         if d.has("s") { out.append(Opt(id: "hot", label: L.tg["s"] ?? "")) }
-        for k in ["l", "h", "v", "g", "p", "m"] where d.t.contains(k) && !(k == "v" && d.has("g")) {
+        for k in ["l", "h", "v", "g", "p", "f", "k"] where d.t.contains(k) && !(k == "v" && d.has("g")) {
             out.append(Opt(id: k, label: L.tg[k] ?? k))
         }
         if d.has("b") || d.has("B") { out.append(Opt(id: "b", label: L.tg["b"] ?? "")) }
@@ -303,7 +303,7 @@ struct FiltersCard: View {
                 }
             }
             group(L["diet"]) {
-                ForEach(["l", "h", "v", "g", "p", "m"], id: \.self) { k in
+                ForEach(["l", "h", "v", "g", "p", "f", "k"], id: \.self) { k in
                     Chip(label: L.tg[k] ?? k, on: m.s.diet.contains(k)) { m.s.diet = AppModel.toggled(m.s.diet, k) }
                 }
             }

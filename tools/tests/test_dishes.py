@@ -36,7 +36,7 @@ def strip(text, phrases):
 # (牛油果 = avocado, 鸡蛋 = egg, 希腊 = Greece).
 MEAT_ZH = ['肉', '鸡', '鸭', '鹅', '鱼', '虾', '蟹', '牛', '羊', '猪', '排骨', '火腿', '培根', '腊', '肠',
            '蚝', '贝', '鳗', '鱿', '蛤', '螺', '海鲜', '叉烧', '卤', '骨', '鲍', '参']
-MEAT_ZH_OK = ['牛油果', '鸡蛋', '贝果', '希腊']
+MEAT_ZH_OK = ['牛油果', '鸡蛋', '贝果', '希腊', '鸡毛菜']
 MEAT_EN = ['chicken', 'beef', 'pork', 'lamb', 'mutton', 'fish', 'shrimp', 'prawn', 'crab', 'crawfish', 'lobster',
            'duck', 'goose', 'bacon', 'ham', 'sausage', 'brisket', 'ribs?', 'lox', 'salmon', 'tuna', 'eel', 'oyster',
            'clam', 'squid', 'octopus', 'turkey', 'chorizo', 'pepperoni', 'meat', 'anchov(y|ies)', 'steak',
@@ -48,8 +48,6 @@ NOT_VEGAN_ZH = ['蛋', '奶', '芝士', '黄油', '酸奶', '蜂蜜', '奶酪', 
 NOT_VEGAN_EN = ['egg', 'cheese', 'milk', 'butter', 'cream', 'yogurt', 'paneer', 'ghee', 'honey', 'queso',
                 'custard', 'pancakes?', 'tarts?']
 NOT_VEGAN_EN_OK = ['soy milk', 'oat milk', 'coconut milk']
-PORK = ['猪', '叉烧', '培根', '火腿', '腊肠', 'pork', 'bacon', 'ham', 'char siu', 'carnitas', 'chorizo',
-        'pepperoni', 'tonkotsu']
 
 # Common versions use meat or lard, so they must stay untagged (see CLAUDE.md).
 KNOWN_NOT_VEG = ['麻婆豆腐', '鱼香茄子', '干煸四季豆', '家常豆腐', '麻辣香锅',
@@ -146,7 +144,7 @@ class Traditional(unittest.TestCase):
 
 
 class DietTags(unittest.TestCase):
-    """Conservative diet tags: no meat in vegetarian dishes, no egg/dairy in vegan, no pork in halal-style."""
+    """Conservative diet tags: no meat in vegetarian dishes, no egg/dairy in vegan, no seafood in vegetarian."""
 
     def test_vegan_implies_vegetarian(self):
         for r in ROWS:
@@ -168,12 +166,14 @@ class DietTags(unittest.TestCase):
             self.assertEqual([w for w in NOT_VEGAN_ZH if w in r[ZS]], [], r)
             self.assertEqual(has_word(strip(r[EN].lower(), NOT_VEGAN_EN_OK), NOT_VEGAN_EN), [], r)
 
-    def test_halal_style_has_no_pork(self):
+    def test_seafood_is_not_vegetarian(self):
         for r in ROWS:
-            if 'm' not in r[TG]:
-                continue
-            self.assertEqual([w for w in PORK if w in r[ZS]], [], r)
-            self.assertEqual(has_word(r[EN], PORK), [], r)
+            if 'f' in r[TG]:
+                self.assertNotIn('v', r[TG], r)
+
+    def test_halal_tag_is_gone(self):
+        # m (halal-style) was removed at the owner's request on 2026-12-07.
+        self.assertNotIn('m', dishes.TAGS)
 
     def test_known_meat_based_dishes_are_not_vegetarian(self):
         by_zh = {r[ZS]: r for r in ROWS}
@@ -184,7 +184,7 @@ class DietTags(unittest.TestCase):
         self.assertIn('鱼香茄子', by_zh)
 
     def test_some_of_every_diet_tag(self):
-        for t in 'vgpm':
+        for t in 'vgpfk':
             self.assertTrue(any(t in r[TG] for r in ROWS), t)
 
 

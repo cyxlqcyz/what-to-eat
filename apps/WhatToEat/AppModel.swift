@@ -202,7 +202,7 @@ final class AppModel: NSObject, ObservableObject {
             if s.spice == "hot" && !d.has("s") { return false }
             if s.spice == "mild" && d.has("s") { return false }
             if !s.cui.isEmpty && !s.cui.contains(d.c) { return false }
-            for k in s.diet where !d.t.contains(k) { return false }
+            if !s.diet.isEmpty && !s.diet.contains(where: { d.t.contains($0) }) { return false }
             return true
         }
     }
