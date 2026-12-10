@@ -12,6 +12,7 @@ It picks a **dish** (not a restaurant), then opens the right map or delivery app
 |---|---|
 | `index.html` | The whole app: one self-contained page (HTML + CSS + JS + dish data). **Generated, don't hand-edit the data in it.** |
 | `tools/app.template.html` | Source of the page; `__DATA__` is replaced with the dish JSON |
+| `manifest.webmanifest`, `sw.js`, `icons/` | Installable PWA for the web version (relative paths, scope `/what-to-eat/`). `sw.js`: network-first for the page, cache-first for Google Fonts, nothing else cached; registered only on http(s), not in the Windows app or from file://. Icons are made from the app's `icon-ios-1024.png` (maskable one shrunk into the safe zone). Bump `CACHE` in `sw.js` only if the cached file list changes |
 | `tools/dishes.py` | Dish list (`RAW` block) + validation + Simplified→Traditional conversion + writes all generated files |
 | `tools/dishes.json` | Build output (gitignored) |
 | `apps/WhatToEat.xcodeproj` | Native app, one multiplatform SwiftUI target (iOS 17+, iPadOS, macOS 14+). Folder-synced group: new files in `apps/WhatToEat/` are picked up automatically |
@@ -35,7 +36,7 @@ python3 -m unittest discover -s tools/tests -v   # data tests; must pass before 
 ## Tests and CI
 
 - `tools/tests/test_dishes.py` (stdlib unittest): unique EN/简/繁 names, valid fields, 繁體 fully converted (s2tw idempotent, 麵 not 面), diet tags conservative (meat words vs `v`, egg/dairy vs `g`, seafood `f` never `v`, known lard/meat dishes like 麻婆豆腐 not `v`), generated files in sync, the "Current count" line below matches, and the web template's REG/A/CC/PRESETS tables equal `Regions.swift`. When adding a dish trips a word-list false positive (e.g. 希腊 contains 腊), add the phrase to the `*_OK` list.
-- `tools/tests/web.test.mjs`: Playwright smoke test of `index.html` (offline, US/CN/TW). `npm install --prefix tools/tests && npm test --prefix tools/tests`.
+- `tools/tests/web.test.mjs`: Playwright smoke test of `index.html` (offline, US/CN/TW), plus a PWA check: serves the repo under `/what-to-eat/`, asserts Chrome reports no installability errors, the service-worker scope, icons, apple-touch-icon, and that the page loads offline. `npm install --prefix tools/tests && npm test --prefix tools/tests`.
 - `apps/WhatToEatTests/` (XCTest, hosted in the app, folder-synced): Regions + AppModel logic. `AppModel(defaults:)` takes a throwaway UserDefaults suite in tests.
 - `.github/workflows/ci.yml`: all three suites + iOS Simulator build + universal Mac Release build, on every push/PR (macos-latest, ad-hoc signing via `CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=`; tests also need `ENABLE_HARDENED_RUNTIME=NO`).
 - `.github/workflows/macos.yml`: Mac zip. Run from the Actions tab with a version (e.g. 1.6.1) to publish Release `mac-v1.6.1` (the workflow creates the tag), or empty for an artifact only. Tag pushes `mac-v*` also work. The cloud container can't push tags (proxy 403), so use workflow_dispatch (`gh api -X POST repos/cyxlqcyz/what-to-eat/actions/workflows/macos.yml/dispatches -f ref=main -f inputs[version]=1.6.1`).

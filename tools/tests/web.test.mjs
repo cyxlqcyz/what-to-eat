@@ -2,7 +2,9 @@
 // Run from the repo root: node --test tools/tests/   (needs Playwright + Chromium)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { extname, join, normalize } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 
@@ -67,5 +69,49 @@ test('filters narrow the pool and are remembered', async () => {
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
+  }
+});
+
+// Installable PWA: serve the repo under /what-to-eat/ like GitHub Pages and ask Chrome.
+test('installs as a PWA and works offline', async () => {
+  const types = { '.html': 'text/html', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
+  const server = createServer((req, res) => {
+    const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (!path.startsWith('/what-to-eat/')) { res.writeHead(404).end(); return; }
+    let file = normalize(join(root, path.slice('/what-to-eat/'.length) || 'index.html'));
+    if (!file.startsWith(root) || !existsSync(file)) { res.writeHead(404).end(); return; }
+    res.writeHead(200, { 'content-type': types[extname(file)] || 'application/octet-stream' }).end(readFileSync(file));
+  });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const base = `http://localhost:${server.address().port}/what-to-eat/`;
+  const browser = await chromium.launch();
+  try {
+    const ctx = await browser.newContext({ timezoneId: 'America/Chicago', locale: 'en-US' });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(String(e)));
+    await page.route(/^https?:\/\/(?!localhost)/, r => r.abort());
+    await page.goto(base);
+    const scope = await page.evaluate(() => navigator.serviceWorker.ready.then(r => r.scope));
+    assert.equal(scope, base, 'service worker scope is the app folder');
+    const cdp = await ctx.newCDPSession(page);
+    const { installabilityErrors } = await cdp.send('Page.getInstallabilityErrors');
+    assert.deepEqual(installabilityErrors, []);
+    const { url, errors: manifestErrors } = await cdp.send('Page.getAppManifest');
+    assert.equal(url, base + 'manifest.webmanifest');
+    assert.deepEqual(manifestErrors, []);
+    const manifest = JSON.parse(readFileSync(root + 'manifest.webmanifest', 'utf8'));
+    for (const i of manifest.icons) assert.ok(existsSync(root + i.src), i.src);
+    assert.ok(manifest.icons.some(i => i.sizes === '192x192') && manifest.icons.some(i => i.sizes === '512x512'));
+    const touch = await page.getAttribute('link[rel="apple-touch-icon"]', 'href');
+    assert.ok(existsSync(root + touch), 'apple-touch-icon exists');
+    await page.reload();
+    await ctx.setOffline(true);
+    await page.reload();
+    assert.equal(Number((await page.textContent('#count')).match(/\d+/)[0]), dishes.length, 'loads offline');
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+    server.close();
   }
 });

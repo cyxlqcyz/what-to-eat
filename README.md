@@ -45,6 +45,7 @@ Apps that can't take a search keyword (美团, 淘宝闪购, foodpanda and other
 **Windows** (10 / 11): download `WhatToEat-portable.exe` from [Releases](https://github.com/cyxlqcyz/what-to-eat/releases) and double-click it. There's no installer; keep it anywhere (Desktop, a USB stick). It isn't code-signed, so SmartScreen says "Windows protected your PC": click **More info → Run anyway**. For location, turn on Settings → Privacy & security → Location, including desktop apps. It needs the Microsoft Edge WebView2 Runtime, which Windows 11 and up-to-date Windows 10 already have; if it doesn't open, install the runtime from [Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/). Your filters and history are kept in `%LOCALAPPDATA%\com.cyxlqcyz.whattoeat`, not next to the exe.
 
 **iPhone / iPad**: no App Store or TestFlight build yet; build it from Xcode (below).
+Or install the web version: open the link above in Safari → Share → **Add to Home Screen**. It runs full-screen and works offline (Chrome / Edge: the install icon in the address bar).
 
 ## Repository
 
