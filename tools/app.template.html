@@ -7,6 +7,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="吃什么">
 <meta name="theme-color" content="#c62a1f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <title>吃什么 What to Eat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
@@ -441,6 +444,8 @@ $('mineList').onclick=e=>{const b=e.target.closest('[data-ed]'); if(b) openEd(b.
 $('hidList').onclick=e=>{const b=e.target.closest('[data-un]'); if(b){S.hidden=S.hidden.filter(x=>x!==b.dataset.un); save(); render();}};
 $('links').addEventListener('click',e=>{const a=e.target.closest('a.lk'); if(!a||!cur) return; const x=A[a.dataset.k]; if(typeof x.only==='function'?x.only(geo.city):x.only) copy(qOf(cur));});
 // Windows app (Tauri): open web links in the default browser instead of a new in-app window.
+// Web only: offline + installable (PWA). Not in the Windows app or when opened as a file.
+if('serviceWorker' in navigator && location.protocol.startsWith('http') && !window.__TAURI__ && location.hostname!=='tauri.localhost') addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 if(window.__TAURI__&&window.__TAURI__.opener) document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]'); if(!a) return; e.preventDefault(); window.__TAURI__.opener.openUrl(a.href).catch(()=>{});});
 for(const s of ['locSheet','edSheet']) $(s).addEventListener('click',e=>{if(e.target.id===s) $(s).classList.remove('on');});
 document.addEventListener('keydown',e=>{if(e.key==='Escape') for(const s of ['locSheet','edSheet']) $(s).classList.remove('on');});

@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "吃什么 What to Eat",
+  "short_name": "吃什么",
+  "description": "Picks a dish for you, then opens the right map or delivery app for where you are.",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#c62a1f",
+  "theme_color": "#c62a1f",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
