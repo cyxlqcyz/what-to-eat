@@ -157,6 +157,20 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(hot + m.pool.count, DishData.builtIn.count)
     }
 
+    func testFoodOrDrinkFilter() {
+        let drinks = DishData.builtIn.filter { $0.has("d") }.count
+        XCTAssertGreaterThan(drinks, 0)
+        m.s.kind = "drink"
+        XCTAssertEqual(m.pool.count, drinks)
+        XCTAssertTrue(m.pool.allSatisfy { $0.has("d") })
+        m.s.kind = "food"
+        XCTAssertEqual(m.pool.count, DishData.builtIn.count - drinks)
+        XCTAssertTrue(m.pool.allSatisfy { !$0.has("d") })
+        m.resetFilters()
+        XCTAssertEqual(m.s.kind, "any")
+        XCTAssertEqual(m.pool.count, DishData.builtIn.count)
+    }
+
     func testCuisineFilterIsOr() {
         m.s.cui = ["jp", "kr"]
         XCTAssertTrue(m.pool.allSatisfy { ["jp", "kr"].contains($0.c) })

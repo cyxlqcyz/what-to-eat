@@ -193,6 +193,8 @@ final class AppModel: NSObject, ObservableObject {
         let hidden = Set(s.hidden)
         return allDishes.filter { d in
             if hidden.contains(d.id) { return false }
+            if s.kind == "food" && d.has("d") { return false }
+            if s.kind == "drink" && !d.has("d") { return false }
             switch s.meal {
             case "bfast": if !(d.has("b") || d.has("B")) { return false }
             case "main": if d.has("B") { return false }
@@ -279,7 +281,7 @@ final class AppModel: NSObject, ObservableObject {
     func unhide(_ id: String) { s.hidden.removeAll { $0 == id } }
 
     func resetFilters() {
-        s.meal = "any"; s.spice = "any"; s.cui = []; s.diet = []
+        s.kind = "any"; s.meal = "any"; s.spice = "any"; s.cui = []; s.diet = []
     }
 
     static func toggled(_ arr: [String], _ v: String) -> [String] {

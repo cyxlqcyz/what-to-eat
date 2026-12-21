@@ -8,7 +8,7 @@ struct Dish: Identifiable, Hashable {
     var zs: String      // 简体
     var zt: String      // 繁體
     var c: String       // cuisine: cn us mx jp kr sea west
-    var t: String       // tags: s l h v g p m b B n
+    var t: String       // tags: s l h v g p f k d b B n (d = drink)
     var mine = false
 
     func has(_ tag: Character) -> Bool { t.contains(tag) }
@@ -62,6 +62,7 @@ struct Settings: Codable {
     var loc = "auto"        // "auto" or a preset city name
     var lang = "auto"       // auto / zh / en
     var mode = "dine"       // dine / deliv
+    var kind = "any"        // any / food / drink
     var meal = "any"        // any / bfast / main / late
     var spice = "any"       // any / hot / mild
     var cui: [String] = []
@@ -82,6 +83,7 @@ struct Settings: Codable {
         loc = (try? c.decodeIfPresent(String.self, forKey: .loc)) ?? d.loc
         lang = (try? c.decodeIfPresent(String.self, forKey: .lang)) ?? d.lang
         mode = (try? c.decodeIfPresent(String.self, forKey: .mode)) ?? d.mode
+        kind = (try? c.decodeIfPresent(String.self, forKey: .kind)).flatMap { ["any", "food", "drink"].contains($0) ? $0 : nil } ?? d.kind
         meal = (try? c.decodeIfPresent(String.self, forKey: .meal)) ?? d.meal
         spice = (try? c.decodeIfPresent(String.self, forKey: .spice)) ?? d.spice
         cui = (try? c.decodeIfPresent([String].self, forKey: .cui)) ?? []

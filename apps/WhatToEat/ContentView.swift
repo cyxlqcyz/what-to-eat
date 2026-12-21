@@ -202,6 +202,7 @@ struct TicketView: View {
         let L = m.L
         var out = [Opt(id: "cu", label: L.cu[d.c] ?? d.c)]
         if d.has("s") { out.append(Opt(id: "hot", label: L.tg["s"] ?? "")) }
+        if d.has("d") { out.append(Opt(id: "d", label: L.tg["d"] ?? "")) }
         for k in ["l", "h", "v", "g", "p", "f", "k"] where d.t.contains(k) && !(k == "v" && d.has("g")) {
             out.append(Opt(id: k, label: L.tg[k] ?? k))
         }
@@ -285,6 +286,11 @@ struct FiltersCard: View {
                 Spacer()
                 Text(L["match"].replacingOccurrences(of: "%n", with: String(m.pool.count)))
                     .font(.system(size: 14, weight: .bold)).foregroundStyle(th.dim)
+            }
+            group(L["kind"]) {
+                ForEach([Opt(id: "any", label: L["both"]), Opt(id: "food", label: L["food"]), Opt(id: "drink", label: L["drink"])]) { o in
+                    Chip(label: o.label, on: m.s.kind == o.id) { m.s.kind = o.id }
+                }
             }
             group(L["meal"]) {
                 ForEach([Opt(id: "any", label: L["any"]), Opt(id: "bfast", label: L["bfast"]),
