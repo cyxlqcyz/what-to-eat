@@ -1,7 +1,8 @@
 # Dish database. Format: English | 简体 | cuisine | tags
 # tags: b=good for breakfast, B=breakfast only, n=late-night, s=spicy,
 #       l=light 清淡, h=healthy, v=vegetarian, g=vegan, p=high protein,
-#       f=seafood 海鲜 (fish & shellfish, incl. freshwater), k=snack 小吃
+#       f=seafood 海鲜 (fish & shellfish, incl. freshwater), k=snack 小吃,
+#       d=drink 饮品 (anything without d is food)
 RAW = """
 Grilled Fish|烤鱼|cn|s n p f
 Mala Hot Pot|麻辣火锅|cn|s n p
@@ -399,6 +400,53 @@ Harbin Red Sausage|哈尔滨红肠|cn|k
 Shenyang Chicken Rack|沈阳鸡架|cn|n k
 Demoli Fish Stew|得莫利炖鱼|cn|p f
 Raw Vegetables with Dipping Sauce|蘸酱菜|cn|l h v
+Bubble Milk Tea|珍珠奶茶|cn|d v n
+Brown Sugar Boba Milk|黑糖珍珠鲜奶|cn|d v
+Cheese Foam Tea|芝士奶盖茶|cn|d v
+Fresh Fruit Tea|鲜果茶|cn|d l v g
+Hong Kong Milk Tea|港式奶茶|cn|d v b
+Yuenyeung Coffee Tea|港式鸳鸯|cn|d v b
+Iced Lemon Tea|港式冻柠茶|cn|d l v g
+Soy Milk|豆浆|cn|d b l h v g
+Sour Plum Drink|酸梅汤|cn|d l v g n
+Herbal Tea|凉茶|cn|d l h v g
+Chrysanthemum Tea|菊花茶|cn|d l h v g
+Longjing Green Tea|龙井茶|cn|d l h v g
+Oolong Tea|乌龙茶|cn|d l h v g
+Pu-erh Tea|普洱茶|cn|d l h v g
+Coconut Latte|生椰拿铁|cn|d v g b
+Walnut Drink|核桃露|cn|d v g b
+Grass Jelly Drink|烧仙草|cn|d v
+Mango Pomelo Sago|杨枝甘露|cn|d v
+Beibingyang Orange Soda|北冰洋汽水|cn|d v g
+Americano|美式咖啡|us|d v g b
+Cold Brew|冷萃咖啡|us|d v g b
+Milkshake|奶昔|us|d v n
+Lemonade|柠檬水|us|d l v g
+Southern Sweet Tea|南方甜茶|us|d v g
+Fruit Smoothie|水果冰沙|us|d h v
+Hot Chocolate|热巧克力|us|d v n
+Root Beer Float|沙士冰淇淋|us|d v
+Horchata|墨西哥米浆|mx|d v
+Agua Fresca|墨西哥鲜果水|mx|d l v g
+Matcha Latte|抹茶拿铁|jp|d v
+Ramune Soda|弹珠汽水|jp|d v g
+Banana Milk|香蕉牛奶|kr|d v b
+Sikhye|韩式甜米露|kr|d v g
+Dalgona Coffee|韩式泡沫咖啡|kr|d v
+Thai Iced Tea|泰式奶茶|sea|d v
+Vietnamese Iced Coffee|越南冰咖啡|sea|d v b
+Coconut Water|椰子水|sea|d l h v g
+Teh Tarik|拉茶|sea|d v
+Sugarcane Juice|甘蔗汁|sea|d l v g
+Latte|拿铁|west|d v b
+Cappuccino|卡布奇诺|west|d v b
+Espresso|意式浓缩咖啡|west|d v g b
+Fresh Orange Juice|鲜榨橙汁|west|d h v g b
+Cold-Pressed Green Juice|冷压蔬果汁|west|d l h v g
+Kombucha|康普茶|west|d h v g
+Mango Lassi|芒果拉西|west|d v
+Masala Chai|印度香料奶茶|west|d v
 """
 import json
 import os
@@ -412,7 +460,7 @@ TEMPLATE = os.path.join(HERE, 'app.template.html')
 INDEX = os.path.join(ROOT, 'index.html')
 
 CUISINES = ('cn', 'us', 'mx', 'jp', 'kr', 'sea', 'west')
-TAGS = 'bBnslhvgpfk'
+TAGS = 'bBnslhvgpfkd'
 # OpenCC s2tw misses these food words; applied after conversion.
 TRAD_FIXES = [('面', '麵'), ('幹炒', '乾炒'), ('總彙', '總匯'), ('蝦卷', '蝦捲'), ('子卷', '子捲'), ('姜蔥', '薑蔥'), ('幹豆腐', '乾豆腐')]
 

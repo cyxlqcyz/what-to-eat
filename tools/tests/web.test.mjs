@@ -66,6 +66,18 @@ test('filters narrow the pool and are remembered', async () => {
     assert.equal(await count(), veg, 'filter saved in localStorage');
     await page.click('#resetBtn');
     assert.equal(await count(), all);
+    const drinks = dishes.filter(d => d[4].includes('d')).length;
+    assert.ok(drinks > 0, 'some drinks in the list');
+    await page.click('#fKind [data-v="drink"]');
+    assert.equal(await count(), drinks, 'Drinks only');
+    await page.click('#fKind [data-v="food"]');
+    assert.equal(await count(), all - drinks, 'Food only');
+    await page.click('#pickBtn');
+    await page.waitForTimeout(1500);
+    const d1 = (await page.textContent('#d1')).trim();
+    assert.ok(dishes.some(d => d.slice(0, 3).includes(d1) && !d[4].includes('d')), `Food only picks food: ${d1}`);
+    await page.click('#resetBtn');
+    assert.equal(await count(), all);
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
