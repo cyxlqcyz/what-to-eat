@@ -195,6 +195,9 @@ final class AppModel: NSObject, ObservableObject {
             if hidden.contains(d.id) { return false }
             if s.kind == "food" && d.has("d") { return false }
             if s.kind == "drink" && !d.has("d") { return false }
+            // Iced / hot only applies to drinks: picking one means you want a drink served that way.
+            if s.kind != "food" && s.temp == "iced" && !d.has("i") { return false }
+            if s.kind != "food" && s.temp == "hot" && !d.has("w") { return false }
             switch s.meal {
             case "bfast": if !(d.has("b") || d.has("B")) { return false }
             case "main": if d.has("B") { return false }
@@ -281,7 +284,7 @@ final class AppModel: NSObject, ObservableObject {
     func unhide(_ id: String) { s.hidden.removeAll { $0 == id } }
 
     func resetFilters() {
-        s.kind = "any"; s.meal = "any"; s.spice = "any"; s.cui = []; s.diet = []
+        s.kind = "any"; s.temp = "any"; s.meal = "any"; s.spice = "any"; s.cui = []; s.diet = []
     }
 
     static func toggled(_ arr: [String], _ v: String) -> [String] {

@@ -35,7 +35,7 @@ python3 -m unittest discover -s tools/tests -v   # data tests; must pass before 
 
 ## Tests and CI
 
-- `tools/tests/test_dishes.py` (stdlib unittest): unique EN/简/繁 names, valid fields, 繁體 fully converted (s2tw idempotent, 麵 not 面), diet tags conservative (meat words vs `v`, egg/dairy vs `g`, seafood `f` never `v`, known lard/meat dishes like 麻婆豆腐 not `v`), generated files in sync, the "Current count" line below matches, and the web template's REG/A/CC/PRESETS tables equal `Regions.swift`. When adding a dish trips a word-list false positive (e.g. 希腊 contains 腊), add the phrase to the `*_OK` list.
+- `tools/tests/test_dishes.py` (stdlib unittest): unique EN/简/繁 names, valid fields, 繁體 fully converted (s2tw idempotent, 麵 not 面), diet tags conservative (meat words vs `v`, egg/dairy vs `g`, seafood `f` never `v`, known lard/meat dishes like 麻婆豆腐 not `v`), generated files in sync, the "Current count" line below matches, and the web template's REG/A/CC/PRESETS tables equal `Regions.swift`. When adding a dish trips a word-list false positive (e.g. 希腊 contains 腊, 牛奶 contains 牛), add the phrase to the `*_OK` list.
 - `tools/tests/web.test.mjs`: Playwright smoke test of `index.html` (offline, US/CN/TW), plus a PWA check: serves the repo under `/what-to-eat/`, asserts Chrome reports no installability errors, the service-worker scope, icons, apple-touch-icon, and that the page loads offline. `npm install --prefix tools/tests && npm test --prefix tools/tests`.
 - `apps/WhatToEatTests/` (XCTest, hosted in the app, folder-synced): Regions + AppModel logic. `AppModel(defaults:)` takes a throwaway UserDefaults suite in tests.
 - `.github/workflows/ci.yml`: all three suites + iOS Simulator build + universal Mac Release build, on every push/PR (macos-latest, ad-hoc signing via `CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=`; tests also need `ENABLE_HARDENED_RUNTIME=NO`).
@@ -68,18 +68,18 @@ python3 -m unittest discover -s tools/tests -v   # data tests; must pass before 
 | Field | Values |
 |---|---|
 | cuisine | `cn` Chinese · `us` American · `mx` Tex-Mex · `jp` Japanese · `kr` Korean · `sea` SE Asian · `west` Western & other |
-| tags | `s` spicy · `l` light 清淡 · `h` healthy · `v` vegetarian · `g` vegan (must also have `v`) · `p` high protein · `f` seafood 海鲜 (fish & shellfish, freshwater too) · `k` snack 小吃 · `b` good for breakfast · `B` breakfast only · `n` late-night 宵夜 · `d` drink 饮品 (no `d` = food; drinks never get `s p f k B`) |
+| tags | `s` spicy · `l` light 清淡 · `h` healthy · `v` vegetarian · `g` vegan (must also have `v`) · `p` high protein · `f` seafood 海鲜 (fish & shellfish, freshwater too) · `k` snack 小吃 · `b` good for breakfast · `B` breakfast only · `n` late-night 宵夜 · `d` drink 饮品 (no `d` = food; drinks never get `s p f k B`) · `i` served iced · `w` served hot (drinks only; every drink has `i`, `w` or both) |
 
 - English and Chinese names must both be unique (script asserts this).
 - Traditional names come from OpenCC `s2tw` plus manual fixes in the script (面→麵, 幹炒→乾炒, 總彙→總匯, 卷→捲). **Check new Traditional names by eye.**
 - Diet tags are conservative: when a common version contains meat or lard (e.g. 麻婆豆腐, 鱼香茄子), it is not tagged vegetarian.
-- Current count: 443 dishes (cn 308, us 44, west 22, sea 21, jp 19, mx 16, kr 13), of which 47 are drinks (tag `d`).
+- Current count: 508 dishes (cn 342, us 64, west 30, jp 22, sea 21, mx 16, kr 13), of which 112 are drinks (tag `d`).
 
 ## Agreed functions
 
 1. Location from GPS → reverse geocode (BigDataCloud client API) → region; offline bounding-box fallback; then time-zone fallback; manual city picker. Any city works.
 2. Language follows location: CN → 简体, HK/TW → 繁體, elsewhere → English. Both names always shown; manual Auto / 中 / EN toggle.
-3. Filters: type (Both / Food only / Drinks only, from tag `d`; default Both; added 2026-12-21), meal, spice, cuisine (multi), food tags (multi, OR: any selected tag matches; label Food/食物; 清真 halal-style tag removed 2026-12-07). No price filter (removed). Saved in localStorage, so they act as "always on" defaults.
+3. Filters: type (Both / Food only / Drinks only, from tag `d`; default Both; added 2026-12-21), iced/hot for drinks (Any / Iced / Hot from tags `i`/`w`; hidden on Food only; choosing one shows only drinks), meal, spice, cuisine (multi), food tags (multi, OR: any selected tag matches; label Food/食物; 清真 halal-style tag removed 2026-12-07). No price filter (removed). Saved in localStorage, so they act as "always on" defaults.
 4. Pick with short shuffle animation; "Not this" re-roll; no repeats of last 6 picks.
 5. Dine-in / Delivery buttons per region (`REG` and `A` objects in the template):
 

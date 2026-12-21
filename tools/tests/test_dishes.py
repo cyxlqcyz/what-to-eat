@@ -36,7 +36,7 @@ def strip(text, phrases):
 # (牛油果 = avocado, 鸡蛋 = egg, 希腊 = Greece).
 MEAT_ZH = ['肉', '鸡', '鸭', '鹅', '鱼', '虾', '蟹', '牛', '羊', '猪', '排骨', '火腿', '培根', '腊', '肠',
            '蚝', '贝', '鳗', '鱿', '蛤', '螺', '海鲜', '叉烧', '卤', '骨', '鲍', '参']
-MEAT_ZH_OK = ['牛油果', '鸡蛋', '贝果', '希腊', '鸡毛菜', '牛奶']
+MEAT_ZH_OK = ['牛油果', '鸡蛋', '贝果', '希腊', '鸡毛菜', '牛奶', '鸭屎香']
 MEAT_EN = ['chicken', 'beef', 'pork', 'lamb', 'mutton', 'fish', 'shrimp', 'prawn', 'crab', 'crawfish', 'lobster',
            'duck', 'goose', 'bacon', 'ham', 'sausage', 'brisket', 'ribs?', 'lox', 'salmon', 'tuna', 'eel', 'oyster',
            'clam', 'squid', 'octopus', 'turkey', 'chorizo', 'pepperoni', 'meat', 'anchov(y|ies)', 'steak',
@@ -200,6 +200,17 @@ class Drinks(unittest.TestCase):
         for r in ROWS:
             if 'd' in r[TG]:
                 self.assertFalse(set(r[TG]) & set('spfkB'), r)
+
+    def test_every_drink_is_iced_or_hot_and_only_drinks_are(self):
+        for r in ROWS:
+            if 'd' in r[TG]:
+                self.assertTrue(set(r[TG]) & set('iw'), r)
+            else:
+                self.assertFalse(set(r[TG]) & set('iw'), r)
+
+    def test_web_and_app_know_the_iced_hot_filter(self):
+        self.assertIn("S.temp==='iced'", read('tools', 'app.template.html'))
+        self.assertIn('s.temp == "iced"', read('apps', 'WhatToEat', 'AppModel.swift'))
 
     def test_web_and_app_know_the_drink_filter(self):
         html = read('tools', 'app.template.html')
