@@ -70,7 +70,12 @@ test('filters narrow the pool and are remembered', async () => {
     assert.ok(drinks > 0, 'some drinks in the list');
     await page.click('#fKind [data-v="drink"]');
     assert.equal(await count(), drinks, 'Drinks only');
+    await page.click('#fTemp [data-v="iced"]');
+    assert.equal(await count(), dishes.filter(d => d[4].includes('d') && d[4].includes('i')).length, 'Iced drinks');
+    await page.click('#fTemp [data-v="hot"]');
+    assert.equal(await count(), dishes.filter(d => d[4].includes('d') && d[4].includes('w')).length, 'Hot drinks');
     await page.click('#fKind [data-v="food"]');
+    assert.ok(await page.isHidden('#gTemp'), 'iced/hot is hidden for Food only');
     assert.equal(await count(), all - drinks, 'Food only');
     await page.click('#pickBtn');
     await page.waitForTimeout(1500);

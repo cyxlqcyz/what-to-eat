@@ -2,7 +2,7 @@
 # tags: b=good for breakfast, B=breakfast only, n=late-night, s=spicy,
 #       l=light 清淡, h=healthy, v=vegetarian, g=vegan, p=high protein,
 #       f=seafood 海鲜 (fish & shellfish, incl. freshwater), k=snack 小吃,
-#       d=drink 饮品 (anything without d is food)
+#       d=drink 饮品 (anything without d is food), i=served iced, w=served hot (drinks only)
 RAW = """
 Grilled Fish|烤鱼|cn|s n p f
 Mala Hot Pot|麻辣火锅|cn|s n p
@@ -400,53 +400,118 @@ Harbin Red Sausage|哈尔滨红肠|cn|k
 Shenyang Chicken Rack|沈阳鸡架|cn|n k
 Demoli Fish Stew|得莫利炖鱼|cn|p f
 Raw Vegetables with Dipping Sauce|蘸酱菜|cn|l h v
-Bubble Milk Tea|珍珠奶茶|cn|d v n
-Brown Sugar Boba Milk|黑糖珍珠鲜奶|cn|d v
-Cheese Foam Tea|芝士奶盖茶|cn|d v
-Fresh Fruit Tea|鲜果茶|cn|d l v g
-Hong Kong Milk Tea|港式奶茶|cn|d v b
-Yuenyeung Coffee Tea|港式鸳鸯|cn|d v b
-Iced Lemon Tea|港式冻柠茶|cn|d l v g
-Soy Milk|豆浆|cn|d b l h v g
-Sour Plum Drink|酸梅汤|cn|d l v g n
-Herbal Tea|凉茶|cn|d l h v g
-Chrysanthemum Tea|菊花茶|cn|d l h v g
-Longjing Green Tea|龙井茶|cn|d l h v g
-Oolong Tea|乌龙茶|cn|d l h v g
-Pu-erh Tea|普洱茶|cn|d l h v g
-Coconut Latte|生椰拿铁|cn|d v g b
-Walnut Drink|核桃露|cn|d v g b
-Grass Jelly Drink|烧仙草|cn|d v
-Mango Pomelo Sago|杨枝甘露|cn|d v
-Beibingyang Orange Soda|北冰洋汽水|cn|d v g
-Americano|美式咖啡|us|d v g b
-Cold Brew|冷萃咖啡|us|d v g b
-Milkshake|奶昔|us|d v n
-Lemonade|柠檬水|us|d l v g
-Southern Sweet Tea|南方甜茶|us|d v g
-Fruit Smoothie|水果冰沙|us|d h v
-Hot Chocolate|热巧克力|us|d v n
-Root Beer Float|沙士冰淇淋|us|d v
-Horchata|墨西哥米浆|mx|d v
-Agua Fresca|墨西哥鲜果水|mx|d l v g
-Matcha Latte|抹茶拿铁|jp|d v
-Ramune Soda|弹珠汽水|jp|d v g
-Banana Milk|香蕉牛奶|kr|d v b
-Sikhye|韩式甜米露|kr|d v g
-Dalgona Coffee|韩式泡沫咖啡|kr|d v
-Thai Iced Tea|泰式奶茶|sea|d v
-Vietnamese Iced Coffee|越南冰咖啡|sea|d v b
-Coconut Water|椰子水|sea|d l h v g
-Teh Tarik|拉茶|sea|d v
-Sugarcane Juice|甘蔗汁|sea|d l v g
-Latte|拿铁|west|d v b
-Cappuccino|卡布奇诺|west|d v b
-Espresso|意式浓缩咖啡|west|d v g b
-Fresh Orange Juice|鲜榨橙汁|west|d h v g b
-Cold-Pressed Green Juice|冷压蔬果汁|west|d l h v g
-Kombucha|康普茶|west|d h v g
-Mango Lassi|芒果拉西|west|d v
-Masala Chai|印度香料奶茶|west|d v
+Taro Boba Milk Tea|芋泥波波奶茶|cn|d v i w
+Pudding Milk Tea|布丁奶茶|cn|d i w
+Coconut Jelly Milk Tea|椰果奶茶|cn|d v i w
+Red Bean Milk Tea|红豆奶茶|cn|d v i w
+Grass Jelly Milk Tea|仙草奶茶|cn|d v i w
+Three-Topping Milk Tea|三兄弟奶茶|cn|d i w
+Jasmine Milk Tea|茉莉奶绿|cn|d v i w
+Osmanthus Oolong Milk Tea|桂花乌龙奶茶|cn|d v i w
+Tieguanyin Milk Tea|铁观音奶茶|cn|d v i w
+Black Tea Latte|红茶拿铁|cn|d v i w
+Grape Fruit Tea with Cheese Foam|芝士葡萄果茶|cn|d v i
+Strawberry Fruit Tea with Cheese Foam|芝士草莓果茶|cn|d v i
+Hand-Pounded Lemon Tea|手打柠檬茶|cn|d l v g i
+Yashixiang Lemon Tea|鸭屎香柠檬茶|cn|d l v g i
+Fresh Lemon Water|冰鲜柠檬水|cn|d l v g i
+Passion Fruit Tea|百香果茶|cn|d l v g i
+Grapefruit Fruit Tea|西柚果茶|cn|d l v g i
+Fresh Watermelon Juice|鲜榨西瓜汁|cn|d l h v g i
+Mango Slush|芒果冰沙|cn|d v g i
+Strawberry Fresh Milk|草莓鲜奶|cn|d v i
+Winter Melon Tea|冬瓜茶|cn|d l v g i
+Bubble Milk Tea|珍珠奶茶|cn|d v n i w
+Brown Sugar Boba Milk|黑糖珍珠鲜奶|cn|d v i w
+Cheese Foam Tea|芝士奶盖茶|cn|d v i
+Fresh Fruit Tea|鲜果茶|cn|d l v g i
+Hong Kong Milk Tea|港式奶茶|cn|d v b i w
+Yuenyeung Coffee Tea|港式鸳鸯|cn|d v b i w
+Iced Lemon Tea|港式冻柠茶|cn|d l v g i
+Soy Milk|豆浆|cn|d b l h v g i w
+Sour Plum Drink|酸梅汤|cn|d l v g n i
+Herbal Tea|凉茶|cn|d l h v g i w
+Chrysanthemum Tea|菊花茶|cn|d l h v g i w
+Longjing Green Tea|龙井茶|cn|d l h v g w
+Oolong Tea|乌龙茶|cn|d l h v g i w
+Pu-erh Tea|普洱茶|cn|d l h v g w
+Coconut Latte|生椰拿铁|cn|d v g b i w
+Walnut Drink|核桃露|cn|d v g b i w
+Grass Jelly Drink|烧仙草|cn|d v i w
+Mango Pomelo Sago|杨枝甘露|cn|d v i
+Beibingyang Orange Soda|北冰洋汽水|cn|d v g i
+Americano|美式咖啡|us|d v g b i w
+Cold Brew|冷萃咖啡|us|d v g b i
+Milkshake|奶昔|us|d v n i
+Lemonade|柠檬水|us|d l v g i
+Southern Sweet Tea|南方甜茶|us|d v g i
+Fruit Smoothie|水果冰沙|us|d h v i
+Hot Chocolate|热巧克力|us|d v n w
+Root Beer Float|沙士冰淇淋|us|d v i
+Horchata|墨西哥米浆|mx|d v i
+Agua Fresca|墨西哥鲜果水|mx|d l v g i
+Matcha Latte|抹茶拿铁|jp|d v i w
+Ramune Soda|弹珠汽水|jp|d v g i
+Banana Milk|香蕉牛奶|kr|d v b i
+Sikhye|韩式甜米露|kr|d v g i
+Dalgona Coffee|韩式泡沫咖啡|kr|d v i
+Thai Iced Tea|泰式奶茶|sea|d v i
+Vietnamese Iced Coffee|越南冰咖啡|sea|d v b i w
+Coconut Water|椰子水|sea|d l h v g i
+Teh Tarik|拉茶|sea|d v i w
+Sugarcane Juice|甘蔗汁|sea|d l v g i
+Latte|拿铁|west|d v b i w
+Cappuccino|卡布奇诺|west|d v b w
+Espresso|意式浓缩咖啡|west|d v g b w
+Fresh Orange Juice|鲜榨橙汁|west|d h v g b i
+Cold-Pressed Green Juice|冷压蔬果汁|west|d l h v g i
+Kombucha|康普茶|west|d h v g i
+Mango Lassi|芒果拉西|west|d v i
+Masala Chai|印度香料奶茶|west|d v w
+Flat White|澳白|west|d v b i w
+Cortado|可塔朵|west|d v b w
+Caramel Macchiato|焦糖玛奇朵|us|d v b i w
+Cafe Mocha|摩卡|us|d v i w
+White Chocolate Mocha|白巧克力摩卡|us|d v i w
+Peppermint Mocha|薄荷摩卡|us|d v w
+Vanilla Latte|香草拿铁|us|d v b i w
+Hazelnut Latte|榛果拿铁|us|d v b i w
+Caramel Latte|焦糖拿铁|us|d v i w
+Pumpkin Spice Latte|南瓜拿铁|us|d v w
+Chestnut Latte|栗子拿铁|cn|d v w
+Oat Milk Latte|燕麦拿铁|west|d v g b i w
+Brown Sugar Oat Milk Shaken Espresso|黑糖燕麦摇摇冻|us|d v g i
+Cafe au Lait|欧蕾咖啡|west|d v b w
+Drip Coffee|滴滤咖啡|us|d v g b w
+Pour-Over Coffee|手冲咖啡|jp|d v g b i w
+Nitro Cold Brew|氮气冷萃|us|d v g i
+Vanilla Sweet Cream Cold Brew|香草甜奶油冷萃|us|d v i
+Coconut Cold Brew|椰子冷萃|cn|d v g i
+Orange Americano|橙汁美式|cn|d v g i
+Coconut Cloud Latte|椰云拿铁|cn|d v g i
+Velvet Latte|丝绒拿铁|cn|d v i w
+Thick Milk Latte|厚乳拿铁|cn|d v i w
+Fresh Cheese Latte|生酪拿铁|cn|d v i w
+Ice Bock Latte|冰博克拿铁|cn|d v i
+Dirty Coffee|脏脏咖啡|cn|d v i
+Osmanthus Latte|桂花拿铁|cn|d v i w
+Jasmine Latte|茉莉拿铁|cn|d v i w
+Rose Latte|玫瑰拿铁|cn|d v i w
+Honey Oat Latte|蜂蜜燕麦拿铁|west|d v i w
+Mocha Frappe|摩卡冰沙|us|d v i
+Caramel Frappe|焦糖咖啡冰沙|us|d v i
+Matcha Frappe|抹茶冰沙|jp|d v i
+London Fog|伦敦雾伯爵茶拿铁|west|d v w
+Chai Latte|香料茶拿铁|west|d v i w
+Hojicha Latte|焙茶拿铁|jp|d v i w
+Strawberry Acai Refresher|草莓巴西莓清爽饮|us|d l v g i
+Mango Dragonfruit Refresher|芒果火龙果清爽饮|us|d l v g i
+Pink Drink|粉红饮|us|d v g i
+Iced Black Tea|冰红茶|us|d l v g i
+Arnold Palmer|半茶半柠檬水|us|d l v g i
+White Peach Oolong Tea|白桃乌龙茶|cn|d l v g i w
+Earl Grey Tea|伯爵红茶|west|d l v g w
+Vanilla Steamed Milk|香草热牛奶|us|d v w
 """
 import json
 import os
@@ -460,9 +525,9 @@ TEMPLATE = os.path.join(HERE, 'app.template.html')
 INDEX = os.path.join(ROOT, 'index.html')
 
 CUISINES = ('cn', 'us', 'mx', 'jp', 'kr', 'sea', 'west')
-TAGS = 'bBnslhvgpfkd'
+TAGS = 'bBnslhvgpfkdiw'
 # OpenCC s2tw misses these food words; applied after conversion.
-TRAD_FIXES = [('面', '麵'), ('幹炒', '乾炒'), ('總彙', '總匯'), ('蝦卷', '蝦捲'), ('子卷', '子捲'), ('姜蔥', '薑蔥'), ('幹豆腐', '乾豆腐')]
+TRAD_FIXES = [('面', '麵'), ('幹炒', '乾炒'), ('總彙', '總匯'), ('蝦卷', '蝦捲'), ('子卷', '子捲'), ('姜蔥', '薑蔥'), ('幹豆腐', '乾豆腐'), ('手衝', '手沖')]
 
 
 def to_trad(zh, cc=None):
